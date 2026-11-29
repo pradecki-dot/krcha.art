@@ -3,6 +3,21 @@
 <html lang="pl"><head><meta charset="utf-8"/>
 <title>Ciemna galeria · Maria Krcha · wariant 42 rozbudowany</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="description" content="Reprodukcje prac Marii Krcha. Ceny na zapytanie."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://krcha.art/"/>
+<meta property="og:title" content="Maria Krcha · Ciemna galeria"/>
+<meta property="og:description" content="Reprodukcje prac Marii Krcha. Ceny na zapytanie."/>
+<meta property="og:image" content="https://krcha.art/zasoby-w42/og/spirala-og-1200x630.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Spirala — obraz Marii Krcha"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Maria Krcha · Ciemna galeria"/>
+<meta name="twitter:image" content="https://krcha.art/zasoby-w42/og/spirala-og-1200x630.jpg"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="zasoby-w42/og/favicon-32.png"/>
+<link rel="apple-touch-icon" href="zasoby-w42/og/apple-touch-icon.png"/>
 <style>@font-face{font-family:'Playfair Display';src:url('zasoby-w42/fonts/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:block}
 @font-face{font-family:'Playfair Display';src:url('zasoby-w42/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:block}
 @font-face{font-family:'Cormorant Garamond';src:url('zasoby-w42/fonts/CormorantGaramond-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:block}
@@ -101,7 +116,7 @@ nav.menu a{opacity:.88;border-bottom:1px solid transparent}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .grid-olej{grid-template-columns:repeat(4,1fr)}
 .grid-rysunki{grid-template-columns:repeat(2,1fr);gap:28px 32px}
-.card.rys .card-img .photo,.card.rys .card-img{object-fit:contain;background:#f3eee6}
+.card.rys .card-img .photo,.card.rys .card-img{object-fit:contain;background-color:#f3eee6;background-size:contain;background-position:center;background-repeat:no-repeat}
 .card{background:var(--panel);border-radius:var(--radius,4px);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .card-img{aspect-ratio:4/3;overflow:hidden;background:#222}
 .card-img img,.card-img .photo{width:100%;height:100%;object-fit:cover}
@@ -390,8 +405,11 @@ button, .card button, .feat-item button, .btn-main, .btn-ghost{cursor:pointer!im
 .form-note,.insp-disclaimer{
   border:1px solid rgba(196,165,116,.45);background:rgba(196,165,116,.08);
   padding:12px 16px;font-size:15px}
-.form-ok{display:none;margin-top:12px;color:var(--accent)}
-.form-ok.is-on{display:block}
+.form-ok,.form-err{display:none;margin-top:12px}
+.form-ok{color:var(--accent)}
+.form-err{color:#e2b4a2}
+.form-ok.is-on,.form-err.is-on{display:block}
+.hp-field{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 
 /* Inspiracje AI — galeria, nie sklep */
 .insp-disclaimer{margin:0 0 28px}
@@ -412,9 +430,9 @@ button, .card button, .feat-item button, .btn-main, .btn-ghost{cursor:pointer!im
 
 /* Strona produktu (ten sam plik) */
 #produkt-view{
-  display:none;position:relative;z-index:8;background:var(--paper);color:var(--ink);min-height:100svh;padding:24px 0 80px}
+  display:none;position:fixed;inset:0;z-index:50;overflow:auto;background:var(--paper);color:var(--ink);padding:24px 0 80px}
 body.produkt-otwarty #produkt-view{display:block}
-body.produkt-otwarty .shop-main,body.produkt-otwarty .catalog-tools,body.produkt-otwarty footer.site{display:none}
+body.produkt-otwarty .shop-main,body.produkt-otwarty .catalog-tools,body.produkt-otwarty footer.site{/* remain in layout under the fixed overlay so scroll position is kept */}
 .pv-wrap{width:min(1100px,calc(100% - 48px));margin:0 auto}
 .pv-back{background:transparent;color:inherit;border:1px solid currentColor;padding:8px 14px;margin-bottom:24px}
 .pv-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
@@ -550,7 +568,8 @@ section[id], #akwarela-kredka, #katalog-narzedzia, #o-artystce, #inspiracje-ai{s
   .insp-lb-prev,.insp-lb-next{width:40px;height:52px;font-size:26px}
   .insp-lb{padding:8px 8px 16px}
 }
-body.insp-lb-open{overflow:hidden}
+body.insp-lb-open,body.produkt-otwarty,body.page-scroll-lock{overflow:hidden}
+body.page-scroll-lock{position:fixed;left:0;right:0;width:100%}
 
 /* Sticky page chrome: header must not live inside a short positioned head-band */
 .site-chrome{position:sticky;top:0;z-index:40;background:rgba(12,10,8,.96)}
@@ -563,6 +582,31 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
   border-bottom-color:var(--accent);color:var(--accent);opacity:1}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+}
+
+/* Section content above decorative collage/wash — otherwise cards (esp. rysunki) are covered */
+.sec > .wrap, .hero > .wrap, .sec > *:not(.collage):not(.wash){
+  position:relative;z-index:2}
+.pv-close{
+  position:fixed;top:12px;right:12px;z-index:51;
+  width:48px;height:48px;font-size:28px;line-height:1;
+  background:transparent;color:inherit;border:1px solid currentColor;cursor:pointer}
+.pv-close:hover{border-color:var(--accent);color:var(--accent)}
+.pv-counter{margin:0 0 18px;letter-spacing:.08em;font-size:14px;opacity:.85}
+.pv-photo-wrap{position:relative}
+.pv-prev,.pv-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:48px;height:64px;font-size:32px;line-height:1;
+  background:rgba(8,6,5,.45);color:#f3eadc;border:1px solid rgba(243,234,220,.4);
+  cursor:pointer;z-index:2}
+.pv-prev{left:8px}
+.pv-next{right:8px}
+.pv-prev:hover,.pv-next:hover{border-color:var(--accent);color:var(--accent)}
+.pv-prev:focus-visible,.pv-next:focus-visible,.pv-close:focus-visible,.pv-back:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px}
+.insp-lb-counter{margin:0;padding:8px 8px 0;text-align:center;font-size:14px;opacity:.85;letter-spacing:.08em}
+@media (max-width:700px){
+  .pv-prev,.pv-next{width:40px;height:52px;font-size:26px}
 }
 </style><meta content="Maria Krcha — malarka i scenografka. Jej dziadkiem stryjecznym był malarz Emil Krcha, brat dziadka artystki. Ciemna galeria — reprodukcje prac Marii Krcha." data-i18n-content="doc.desc" name="description"/><script id="krcha-boot">(function(){try{var q=new URLSearchParams(location.search);var demo=q.get("demo")==="1"||q.get("demo")==="true";if(demo)document.documentElement.classList.add("demo-fx");var lang=(q.get("lang")||(localStorage.getItem("krcha-lang")||"pl")).toLowerCase();var map={pl:"pl",en:"en",de:"de",fr:"fr",zh:"zh-Hans","zh-hans":"zh-Hans","zh-cn":"zh-Hans"};document.documentElement.lang=map[lang]||"pl";}catch(e){}})();</script></head>
 <body class="gallery">
@@ -1243,21 +1287,9 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </div>
 </article></div>
-<div class="grid-2" style="margin-top:22px"><article class="card" data-demo-eur="35" data-filters="grafika rysunki" data-id="perspektywa-jablko" data-price="35" data-section="olowek" data-title="Jabłko-brama">
-<div class="card-img"><div aria-label="Jabłko-brama" class="photo bg-m-perspektywa-jablko" role="img" style="aspect-ratio:479/470"></div></div>
-<div class="card-body">
-<div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
-<h3 data-i18n="title.jablko-brama" role="link" tabindex="0" title="Otwórz kartę pracy">Jabłko-brama</h3>
-<p class="meta js-tech-text">Rysunek perspektywiczny · Rysunek tuszem</p>
-<p class="src js-tech-text">Kompozycja z jabłkiem i szachownicą</p>
-<div class="card-foot">
-<span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
-<button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
-</div>
-</div>
-</article></div></div></section><section class="sec sec-rysunki shop-main" id="rysunki"><div aria-hidden="true" class="collage"><i class="bg-m-rys-galeria-z-jablkami-i-zegarami-kolor" style="left:79%;top:56%;width:46%;height:26%;transform:rotate(-12deg);z-index:0;clip-path:polygon(0% 4%,10% 5%,20% 0%,30% 8%,40% 10%,50% 6%,60% 4%,70% 7%,80% 2%,90% 6%,100% 98%,90% 94%,80% 94%,70% 100%,60% 91%,50% 100%,40% 96%,30% 90%,20% 97%,10% 93%);background-position:48% 58%"></i><i class="bg-m-rys-korytarz-z-zegarami-kolor" style="left:43%;top:21%;width:34%;height:64%;transform:rotate(14deg);z-index:4;clip-path:polygon(0% 0%,10% 2%,20% 2%,30% 3%,40% 5%,50% 2%,60% 0%,70% 0%,80% 3%,90% 3%,100% 91%,90% 100%,80% 93%,70% 93%,60% 98%,50% 94%,40% 90%,30% 100%,20% 95%,10% 100%);background-position:56% 33%"></i><i class="bg-m-rys-biala-hala-z-drzewami-kolor" style="left:24%;top:65%;width:28%;height:64%;transform:rotate(-13deg);z-index:2;clip-path:polygon(0% 5%,10% 7%,20% 5%,30% 9%,40% 0%,50% 2%,60% 8%,70% 2%,80% 9%,90% 0%,100% 92%,90% 100%,80% 95%,70% 96%,60% 96%,50% 93%,40% 97%,30% 100%,20% 98%,10% 94%);background-position:71% 23%"></i><i class="bg-m-rys-szachy-w-kolumnadzie-kolor" style="left:73%;top:30%;width:34%;height:64%;transform:rotate(17deg);z-index:2;clip-path:polygon(0% 2%,10% 8%,20% 0%,30% 9%,40% 10%,50% 8%,60% 2%,70% 9%,80% 5%,90% 9%,100% 92%,90% 100%,80% 96%,70% 92%,60% 95%,50% 100%,40% 100%,30% 98%,20% 100%,10% 100%);background-position:77% 76%"></i><i class="bg-m-rys-jablko-z-lukiem-kolor" style="left:2%;top:72%;width:40%;height:40%;transform:rotate(-12deg);z-index:4;clip-path:polygon(0% 2%,10% 2%,20% 9%,30% 9%,40% 3%,50% 10%,60% 10%,70% 10%,80% 8%,90% 0%,100% 97%,90% 97%,80% 98%,70% 91%,60% 93%,50% 100%,40% 100%,30% 99%,20% 99%,10% 100%);background-position:45% 46%"></i><i class="bg-m-rys-galeria-z-jablkami-i-zegarami" style="left:12%;top:15%;width:34%;height:64%;transform:rotate(-7deg);z-index:0;clip-path:polygon(0% 2%,10% 2%,20% 0%,30% 5%,40% 5%,50% 5%,60% 10%,70% 7%,80% 0%,90% 8%,100% 98%,90% 95%,80% 100%,70% 99%,60% 100%,50% 99%,40% 100%,30% 90%,20% 99%,10% 94%);background-position:39% 52%"></i><i class="bg-m-rys-korytarz-z-zegarami" style="left:59%;top:65%;width:28%;height:40%;transform:rotate(-8deg);z-index:1;clip-path:polygon(0% 0%,10% 4%,20% 5%,30% 2%,40% 10%,50% 2%,60% 8%,70% 0%,80% 0%,90% 0%,100% 94%,90% 92%,80% 100%,70% 100%,60% 100%,50% 100%,40% 91%,30% 94%,20% 91%,10% 92%);background-position:75% 53%"></i><i class="bg-m-rys-jablko-z-lukiem" style="left:81%;top:8%;width:46%;height:32%;transform:rotate(14deg);z-index:1;clip-path:polygon(0% 1%,10% 9%,20% 0%,30% 0%,40% 4%,50% 8%,60% 3%,70% 4%,80% 0%,90% 4%,100% 94%,90% 100%,80% 98%,70% 94%,60% 100%,50% 98%,40% 92%,30% 100%,20% 96%,10% 96%);background-position:63% 52%"></i><i class="bg-m-rys-galeria-z-jablkami-i-zegarami-kolor" style="left:9%;top:25%;width:20%;height:26%;transform:rotate(-13deg);z-index:2;clip-path:polygon(0% 4%,10% 4%,20% 9%,30% 10%,40% 2%,50% 5%,60% 0%,70% 0%,80% 3%,90% 7%,100% 99%,90% 100%,80% 97%,70% 99%,60% 93%,50% 94%,40% 93%,30% 98%,20% 95%,10% 100%);background-position:53% 66%"></i><i class="bg-m-rys-korytarz-z-zegarami-kolor" style="left:29%;top:24%;width:46%;height:64%;transform:rotate(-5deg);z-index:4;clip-path:polygon(0% 0%,10% 2%,20% 2%,30% 10%,40% 3%,50% 4%,60% 10%,70% 0%,80% 10%,90% 5%,100% 94%,90% 100%,80% 98%,70% 98%,60% 98%,50% 98%,40% 94%,30% 98%,20% 92%,10% 90%);background-position:50% 59%"></i><i class="bg-m-rys-biala-hala-z-drzewami-kolor" style="left:88%;top:32%;width:34%;height:56%;transform:rotate(12deg);z-index:0;clip-path:polygon(0% 10%,10% 0%,20% 10%,30% 9%,40% 1%,50% 7%,60% 3%,70% 9%,80% 0%,90% 7%,100% 98%,90% 98%,80% 98%,70% 100%,60% 95%,50% 98%,40% 100%,30% 100%,20% 94%,10% 100%);background-position:33% 23%"></i><i class="bg-m-rys-szachy-w-kolumnadzie-kolor" style="left:68%;top:21%;width:34%;height:48%;transform:rotate(5deg);z-index:4;clip-path:polygon(0% 7%,10% 7%,20% 9%,30% 0%,40% 4%,50% 5%,60% 4%,70% 10%,80% 0%,90% 7%,100% 100%,90% 97%,80% 93%,70% 98%,60% 97%,50% 98%,40% 99%,30% 97%,20% 92%,10% 97%);background-position:77% 71%"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(28,18,16,.42),rgba(16,10,10,.55));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.rys.kicker">Rysunki perspektywiczne</p>
+</div></section><section class="sec sec-rysunki shop-main" id="rysunki"><div aria-hidden="true" class="collage"><i class="bg-m-rys-galeria-z-jablkami-i-zegarami-kolor" style="left:79%;top:56%;width:46%;height:26%;transform:rotate(-12deg);z-index:0;clip-path:polygon(0% 4%,10% 5%,20% 0%,30% 8%,40% 10%,50% 6%,60% 4%,70% 7%,80% 2%,90% 6%,100% 98%,90% 94%,80% 94%,70% 100%,60% 91%,50% 100%,40% 96%,30% 90%,20% 97%,10% 93%);background-position:48% 58%"></i><i class="bg-m-rys-korytarz-z-zegarami-kolor" style="left:43%;top:21%;width:34%;height:64%;transform:rotate(14deg);z-index:4;clip-path:polygon(0% 0%,10% 2%,20% 2%,30% 3%,40% 5%,50% 2%,60% 0%,70% 0%,80% 3%,90% 3%,100% 91%,90% 100%,80% 93%,70% 93%,60% 98%,50% 94%,40% 90%,30% 100%,20% 95%,10% 100%);background-position:56% 33%"></i><i class="bg-m-rys-biala-hala-z-drzewami-kolor" style="left:24%;top:65%;width:28%;height:64%;transform:rotate(-13deg);z-index:2;clip-path:polygon(0% 5%,10% 7%,20% 5%,30% 9%,40% 0%,50% 2%,60% 8%,70% 2%,80% 9%,90% 0%,100% 92%,90% 100%,80% 95%,70% 96%,60% 96%,50% 93%,40% 97%,30% 100%,20% 98%,10% 94%);background-position:71% 23%"></i><i class="bg-m-rys-szachy-w-kolumnadzie-kolor" style="left:73%;top:30%;width:34%;height:64%;transform:rotate(17deg);z-index:2;clip-path:polygon(0% 2%,10% 8%,20% 0%,30% 9%,40% 10%,50% 8%,60% 2%,70% 9%,80% 5%,90% 9%,100% 92%,90% 100%,80% 96%,70% 92%,60% 95%,50% 100%,40% 100%,30% 98%,20% 100%,10% 100%);background-position:77% 76%"></i><i class="bg-m-rys-jablko-z-lukiem-kolor" style="left:2%;top:72%;width:40%;height:40%;transform:rotate(-12deg);z-index:4;clip-path:polygon(0% 2%,10% 2%,20% 9%,30% 9%,40% 3%,50% 10%,60% 10%,70% 10%,80% 8%,90% 0%,100% 97%,90% 97%,80% 98%,70% 91%,60% 93%,50% 100%,40% 100%,30% 99%,20% 99%,10% 100%);background-position:45% 46%"></i><i class="bg-m-rys-galeria-z-jablkami-i-zegarami" style="left:12%;top:15%;width:34%;height:64%;transform:rotate(-7deg);z-index:0;clip-path:polygon(0% 2%,10% 2%,20% 0%,30% 5%,40% 5%,50% 5%,60% 10%,70% 7%,80% 0%,90% 8%,100% 98%,90% 95%,80% 100%,70% 99%,60% 100%,50% 99%,40% 100%,30% 90%,20% 99%,10% 94%);background-position:39% 52%"></i><i class="bg-m-rys-korytarz-z-zegarami" style="left:59%;top:65%;width:28%;height:40%;transform:rotate(-8deg);z-index:1;clip-path:polygon(0% 0%,10% 4%,20% 5%,30% 2%,40% 10%,50% 2%,60% 8%,70% 0%,80% 0%,90% 0%,100% 94%,90% 92%,80% 100%,70% 100%,60% 100%,50% 100%,40% 91%,30% 94%,20% 91%,10% 92%);background-position:75% 53%"></i><i class="bg-m-rys-jablko-z-lukiem" style="left:81%;top:8%;width:46%;height:32%;transform:rotate(14deg);z-index:1;clip-path:polygon(0% 1%,10% 9%,20% 0%,30% 0%,40% 4%,50% 8%,60% 3%,70% 4%,80% 0%,90% 4%,100% 94%,90% 100%,80% 98%,70% 94%,60% 100%,50% 98%,40% 92%,30% 100%,20% 96%,10% 96%);background-position:63% 52%"></i><i class="bg-m-rys-galeria-z-jablkami-i-zegarami-kolor" style="left:9%;top:25%;width:20%;height:26%;transform:rotate(-13deg);z-index:2;clip-path:polygon(0% 4%,10% 4%,20% 9%,30% 10%,40% 2%,50% 5%,60% 0%,70% 0%,80% 3%,90% 7%,100% 99%,90% 100%,80% 97%,70% 99%,60% 93%,50% 94%,40% 93%,30% 98%,20% 95%,10% 100%);background-position:53% 66%"></i><i class="bg-m-rys-korytarz-z-zegarami-kolor" style="left:29%;top:24%;width:46%;height:64%;transform:rotate(-5deg);z-index:4;clip-path:polygon(0% 0%,10% 2%,20% 2%,30% 10%,40% 3%,50% 4%,60% 10%,70% 0%,80% 10%,90% 5%,100% 94%,90% 100%,80% 98%,70% 98%,60% 98%,50% 98%,40% 94%,30% 98%,20% 92%,10% 90%);background-position:50% 59%"></i><i class="bg-m-rys-biala-hala-z-drzewami-kolor" style="left:88%;top:32%;width:34%;height:56%;transform:rotate(12deg);z-index:0;clip-path:polygon(0% 10%,10% 0%,20% 10%,30% 9%,40% 1%,50% 7%,60% 3%,70% 9%,80% 0%,90% 7%,100% 98%,90% 98%,80% 98%,70% 100%,60% 95%,50% 98%,40% 100%,30% 100%,20% 94%,10% 100%);background-position:33% 23%"></i><i class="bg-m-rys-szachy-w-kolumnadzie-kolor" style="left:68%;top:21%;width:34%;height:48%;transform:rotate(5deg);z-index:4;clip-path:polygon(0% 7%,10% 7%,20% 9%,30% 0%,40% 4%,50% 5%,60% 4%,70% 10%,80% 0%,90% 7%,100% 100%,90% 97%,80% 93%,70% 98%,60% 97%,50% 98%,40% 99%,30% 97%,20% 92%,10% 97%);background-position:77% 71%"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(28,18,16,.42),rgba(16,10,10,.55));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.rys.kicker">Rysunki perspektywiczne</p>
 <h2 data-i18n="sec.rys.title">Tusz, kolaż i punkt zbiegu</h2>
-<p class="lead-s" data-i18n="sec.rys.lead">Pięć rysunków Marii Krcha w perspektywie zbieżnej — tusz i kolaż. Tytuły są robocze. Każdy rysunek pokazujemy w dwóch wersjach, obok siebie: czarno-białej, jak oryginał, oraz kolorowej.</p></div>
+<p class="lead-s" data-i18n="sec.rys.lead">Oryginalne rysunki perspektywiczne Marii Krcha — tusz i kolaż (tytuły robocze). Wersje pokolorowane przez AI są w zakładce Inspiracje AI i nie stanowią oferty sklepu.</p></div>
 <div class="grid grid-rysunki"><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="galeria-z-jablkami-i-zegarami" data-price="35" data-section="rysunki" data-title="Galeria z jabłkami i zegarami">
 <div class="card-img"><div aria-label="Galeria z jabłkami i zegarami" class="photo bg-m-rys-galeria-z-jablkami-i-zegarami" role="img" style="aspect-ratio:800/607"></div></div>
 <div class="card-body">
@@ -1265,18 +1297,6 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <h3 data-i18n="title.galeria-z-jablkami-i-zegarami" role="link" tabindex="0" title="Otwórz kartę pracy">Galeria z jabłkami i zegarami</h3>
 <p class="meta js-tech-text">Tytuł roboczy · Rysunek tuszem · kolaż</p>
 <p class="src js-tech-text">Reprodukcja giclée</p>
-<div class="card-foot">
-<span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
-<button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
-</div>
-</div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="galeria-z-jablkami-i-zegarami-kolor" data-price="35" data-section="rysunki" data-title="Galeria z jabłkami i zegarami">
-<div class="card-img"><div aria-label="Galeria z jabłkami i zegarami" class="photo bg-m-rys-galeria-z-jablkami-i-zegarami-kolor" role="img" style="aspect-ratio:800/600"></div></div>
-<div class="card-body">
-<div class="card-badge" data-i18n="badge.kolor">Wersja kolorowa</div>
-<h3 data-i18n="title.galeria-z-jablkami-i-zegarami" role="link" tabindex="0" title="Otwórz kartę pracy">Galeria z jabłkami i zegarami</h3>
-<p class="meta js-tech-text">Tytuł roboczy · wersja kolorowa · Rysunek tuszem · kolaż</p>
-<p class="src js-tech-text">Jabłka czerwone, prawe drzewo zielone · reprodukcja giclée</p>
 <div class="card-foot">
 <span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
@@ -1294,18 +1314,6 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="korytarz-z-zegarami-kolor" data-price="35" data-section="rysunki" data-title="Korytarz z zegarami">
-<div class="card-img"><div aria-label="Korytarz z zegarami" class="photo bg-m-rys-korytarz-z-zegarami-kolor" role="img" style="aspect-ratio:800/600"></div></div>
-<div class="card-body">
-<div class="card-badge" data-i18n="badge.kolor">Wersja kolorowa</div>
-<h3 data-i18n="title.korytarz-z-zegarami" role="link" tabindex="0" title="Otwórz kartę pracy">Korytarz z zegarami</h3>
-<p class="meta js-tech-text">Tytuł roboczy · wersja kolorowa · Rysunek tuszem · kolaż</p>
-<p class="src js-tech-text">Lewe drzewo zielone · reprodukcja giclée</p>
-<div class="card-foot">
-<span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
-<button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
-</div>
-</div>
 </article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="biala-hala-z-drzewami" data-price="35" data-section="rysunki" data-title="Biała hala z drzewami">
 <div class="card-img"><div aria-label="Biała hala z drzewami" class="photo bg-m-rys-biala-hala-z-drzewami" role="img" style="aspect-ratio:800/542"></div></div>
 <div class="card-body">
@@ -1313,18 +1321,6 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <h3 data-i18n="title.biala-hala-z-drzewami" role="link" tabindex="0" title="Otwórz kartę pracy">Biała hala z drzewami</h3>
 <p class="meta js-tech-text">Tytuł roboczy · Rysunek tuszem · kolaż</p>
 <p class="src js-tech-text">Reprodukcja giclée</p>
-<div class="card-foot">
-<span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
-<button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
-</div>
-</div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="biala-hala-z-drzewami-kolor" data-price="35" data-section="rysunki" data-title="Biała hala z drzewami">
-<div class="card-img"><div aria-label="Biała hala z drzewami" class="photo bg-m-rys-biala-hala-z-drzewami-kolor" role="img" style="aspect-ratio:800/600"></div></div>
-<div class="card-body">
-<div class="card-badge" data-i18n="badge.kolor">Wersja kolorowa</div>
-<h3 data-i18n="title.biala-hala-z-drzewami" role="link" tabindex="0" title="Otwórz kartę pracy">Biała hala z drzewami</h3>
-<p class="meta js-tech-text">Tytuł roboczy · wersja kolorowa · Rysunek tuszem · kolaż</p>
-<p class="src js-tech-text">Korony drzew zielone · reprodukcja giclée</p>
 <div class="card-foot">
 <span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
@@ -1342,18 +1338,6 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="szachy-w-kolumnadzie-kolor" data-price="35" data-section="rysunki" data-title="Szachy w kolumnadzie">
-<div class="card-img"><div aria-label="Szachy w kolumnadzie" class="photo bg-m-rys-szachy-w-kolumnadzie-kolor" role="img" style="aspect-ratio:800/559"></div></div>
-<div class="card-body">
-<div class="card-badge" data-i18n="badge.kolor">Wersja kolorowa</div>
-<h3 data-i18n="title.szachy-w-kolumnadzie" role="link" tabindex="0" title="Otwórz kartę pracy">Szachy w kolumnadzie</h3>
-<p class="meta js-tech-text">Tytuł roboczy · wersja kolorowa · Rysunek tuszem · kolaż</p>
-<p class="src js-tech-text">Skoczek czerwony · reprodukcja giclée</p>
-<div class="card-foot">
-<span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
-<button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
-</div>
-</div>
 </article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="jablko-z-lukiem" data-price="35" data-section="rysunki" data-title="Jabłko z łukiem">
 <div class="card-img"><div aria-label="Jabłko z łukiem" class="photo bg-m-rys-jablko-z-lukiem" role="img" style="aspect-ratio:800/706"></div></div>
 <div class="card-body">
@@ -1366,13 +1350,13 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="jablko-z-lukiem-kolor" data-price="35" data-section="rysunki" data-title="Jabłko z łukiem">
-<div class="card-img"><div aria-label="Jabłko z łukiem" class="photo bg-m-rys-jablko-z-lukiem-kolor" role="img" style="aspect-ratio:800/800"></div></div>
+</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="perspektywa-jablko" data-price="35" data-section="rysunki" data-title="Jabłko-brama">
+<div class="card-img"><div aria-label="Jabłko-brama" class="photo bg-m-perspektywa-jablko" role="img" style="aspect-ratio:479/470"></div></div>
 <div class="card-body">
-<div class="card-badge" data-i18n="badge.kolor">Wersja kolorowa</div>
-<h3 data-i18n="title.jablko-z-lukiem" role="link" tabindex="0" title="Otwórz kartę pracy">Jabłko z łukiem</h3>
-<p class="meta js-tech-text">Tytuł roboczy · wersja kolorowa · Rysunek tuszem · kolaż</p>
-<p class="src js-tech-text">Wielkie jabłko czerwone · reprodukcja giclée</p>
+<div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
+<h3 data-i18n="title.jablko-brama" role="link" tabindex="0" title="Otwórz kartę pracy">Jabłko-brama</h3>
+<p class="meta js-tech-text">Rysunek perspektywiczny · Rysunek tuszem</p>
+<p class="src js-tech-text">Kompozycja z jabłkiem i szachownicą</p>
 <div class="card-foot">
 <span class="price js-price"><span data-i18n="price.onRequest">Cena na zapytanie</span></span>
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
@@ -1397,7 +1381,7 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <div class="wrap">
 <p class="kicker" data-i18n="order.kicker">Zamówienie · dostawa · oprawa</p>
 <h2 data-i18n="order.title">Jak zamówić</h2>
-<p class="lead-s" data-i18n="order.lead">To makieta sklepu. Ceny podajemy na zapytanie. Oleje Marii pokazujemy w oryginalnych ciemnych (czarnych) ramach — ramy zostają przy obrazie. Formularz nic nie wysyła; adres sklepu jest do uzupełnienia.</p>
+<p class="lead-s" data-i18n="order.lead">Ceny podajemy na zapytanie — napisz przez formularz. Oleje Marii pokazujemy w oryginalnych ciemnych (czarnych) ramach — ramy zostają przy obrazie.</p>
 <div class="order-grid">
 <div class="order-points">
 <article>
@@ -1413,14 +1397,21 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <p data-i18n="order.ship.body">Sposób i koszt dostawy — do potwierdzenia. W źródłach makiety nie ma ustalonego cennika przesyłki, dlatego tu go nie podajemy.</p>
 </article>
 </div>
-<form action="#" class="order-form" id="form-zamowienie" method="post">
-<p class="form-note" data-i18n="form.note">Formularz zapytania — makieta. Nic nie jest wysyłane. Adres kontaktowy sklepu do uzupełnienia (nie publikujemy danych z portfolio).</p>
+<form action="kontakt.php" class="order-form" id="form-zamowienie" method="post">
+<p class="form-note" data-i18n="form.note">Wyślij zapytanie o pracę, reprodukcję, oprawę lub dostawę. Nie publikujemy prywatnych danych kontaktowych z portfolio.</p>
 <label data-i18n="form.name" for="zam-imie">Imię i nazwisko</label>
-<input autocomplete="name" id="zam-imie" name="imie" required="" type="text"/>
+<input autocomplete="name" id="zam-imie" maxlength="120" name="imie" required="" type="text"/>
+<label data-i18n="form.email" for="zam-email">E-mail</label>
+<input autocomplete="email" id="zam-email" maxlength="200" name="email" required="" type="email"/>
+<div class="hp-field" aria-hidden="true">
+<label for="zam-strona">Strona</label>
+<input autocomplete="off" id="zam-strona" name="strona" tabindex="-1" type="text"/>
+</div>
 <label data-i18n="form.msg" for="zam-tresc">Wiadomość</label>
-<textarea data-i18n-placeholder="form.ph" id="zam-tresc" name="tresc" placeholder="Tytuł pracy, format reprodukcji, pytanie o oprawę lub dostawę" required=""></textarea>
+<textarea data-i18n-placeholder="form.ph" id="zam-tresc" maxlength="5000" name="tresc" placeholder="Tytuł pracy, format reprodukcji, pytanie o oprawę lub dostawę" required=""></textarea>
 <button class="btn-main" data-i18n="form.submit" type="submit">Wyślij zapytanie</button>
-<p class="form-ok" data-i18n="form.ok" id="form-ok" role="status">Dziękujemy. W tej makiecie zapytanie nie zostało wysłane — to tylko podgląd formularza.</p>
+<p class="form-ok" data-i18n="form.ok" id="form-ok" role="status">Dziękujemy. Wiadomość została wysłana.</p>
+<p class="form-err" data-i18n="form.err" id="form-err" role="alert">Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.</p>
 </form>
 </div>
 </div>
@@ -1435,7 +1426,20 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <div class="insp-block" id="inspiracje-grafiki-ai">
 <h3 data-i18n="insp.ai.title">Grafiki AI</h3>
 <p class="lead-s" data-i18n="insp.ai.lead">Najpierw odrzucone próby kolorowania rysunków Marii (Imagine, v1), potem kolorowe grafiki AI na motywie «Spirali».</p>
-<div class="insp-grid" id="insp-grid-ai"><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-01-galeria-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.galeria-z-jablkami-i-zegarami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Galeria z jabłkami i zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-01-galeria.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.galeria-z-jablkami-i-zegarami">Galeria z jabłkami i zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-02-korytarz-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.korytarz-z-zegarami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Korytarz z zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-02-korytarz.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.korytarz-z-zegarami">Korytarz z zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-03-hala-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.biala-hala-z-drzewami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Biała hala z drzewami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-03-hala.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.biala-hala-z-drzewami">Biała hala z drzewami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-04-szachy-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.szachy-w-kolumnadzie" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Szachy w kolumnadzie" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-04-szachy.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.szachy-w-kolumnadzie">Szachy w kolumnadzie</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-05-jablko-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.jablko-z-lukiem" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Jabłko z łukiem" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-05-jablko.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.jablko-z-lukiem">Jabłko z łukiem</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-chmury-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.chmury.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · chmury" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-chmury.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.chmury.title">Spirala · chmury</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-miasto-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.miasto.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · miasto" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-miasto.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.miasto.title">Spirala · miasto</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-amonit-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.amonit.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · amonit" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-amonit.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.amonit.title">Spirala · amonit</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-tunel-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.tunel.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · tunel" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-tunel.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.tunel.title">Spirala · tunel</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-wedrowiec-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.wedrowiec.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · wędrowiec" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-wedrowiec.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.wedrowiec.title">Spirala · wędrowiec</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-fala-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.fala.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · fala" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-fala.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.fala.title">Spirala · fala</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-tecza-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.tecza.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · tęcza" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-tecza.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.tecza.title">Spirala · tęcza</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure aria-disabled="true" class="insp-ph"><div class="ph-frame" data-i18n="insp.ph.ai">Kolejne grafiki AI — wkrótce</div><figcaption><span class="insp-tag insp-tag-soon" data-i18n="insp.tag.soon">Wkrótce</span><strong data-i18n="insp.ph.ai">Kolejne grafiki AI — wkrótce</strong><p data-i18n="insp.ph.ai_cap">Zarezerwowane miejsce na następne grafiki, gdy pojawią się w materiałach. To nie jest zepsuty obraz.</p></figcaption></figure></div>
+<div class="insp-grid" id="insp-grid-ai"><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-01-galeria-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.galeria-z-jablkami-i-zegarami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Galeria z jabłkami i zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-01-galeria.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.galeria-z-jablkami-i-zegarami">Galeria z jabłkami i zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-02-korytarz-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.korytarz-z-zegarami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Korytarz z zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-02-korytarz.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.korytarz-z-zegarami">Korytarz z zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-03-hala-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.biala-hala-z-drzewami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Biała hala z drzewami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-03-hala.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.biala-hala-z-drzewami">Biała hala z drzewami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-04-szachy-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.szachy-w-kolumnadzie" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Szachy w kolumnadzie" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-04-szachy.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.szachy-w-kolumnadzie">Szachy w kolumnadzie</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-05-jablko-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.jablko-z-lukiem" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Jabłko z łukiem" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-05-jablko.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.jablko-z-lukiem">Jabłko z łukiem</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-chmury-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.chmury.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · chmury" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-chmury.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.chmury.title">Spirala · chmury</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-miasto-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.miasto.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · miasto" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-miasto.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.miasto.title">Spirala · miasto</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-amonit-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.amonit.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · amonit" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-amonit.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.amonit.title">Spirala · amonit</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-tunel-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.tunel.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · tunel" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-tunel.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.tunel.title">Spirala · tunel</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-wedrowiec-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.wedrowiec.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · wędrowiec" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-wedrowiec.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.wedrowiec.title">Spirala · wędrowiec</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-fala-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.fala.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · fala" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-fala.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.fala.title">Spirala · fala</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-tecza-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.tecza.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · tęcza" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-tecza.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.tecza.title">Spirala · tęcza</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure>
+<div class="insp-block" id="insp-kolor">
+<p class="kicker" data-i18n="insp.kolor.kicker">Kolorowane przez AI</p>
+<h3 data-i18n="insp.kolor.title">Rysunki Marii w kolorze</h3>
+<p class="lead-s" data-i18n="insp.kolor.lead">Przyjęte propozycje pokolorowania oryginalnych rysunków perspektywicznych Marii Krcha. To inspiracje, nie produkty sklepu — bez ceny i koszyka.</p>
+<div class="insp-grid" id="insp-grid-kolor">
+<figure class="insp-card" data-full="zasoby-w42/inspiracje/kolor-galeria-z-jablkami-full.jpg" data-i18n-cap="insp.cap.kolor" data-i18n-title="title.galeria-z-jablkami-i-zegarami" role="button" tabindex="0"><div aria-label="Rysunek Marii Krcha pokolorowany przez AI: Galeria z jabłkami i zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/obrazy/rysunki-perspektywa/galeria-z-jablkami-i-zegarami-kolor-800.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.kolor">Kolor AI · inspiracja</span><strong data-i18n="title.galeria-z-jablkami-i-zegarami">Galeria z jabłkami i zegarami</strong><p data-i18n="insp.cap.kolor">Rysunek Marii Krcha pokolorowany przez AI — inspiracja, nie produkt.</p></figcaption></figure>
+<figure class="insp-card" data-full="zasoby-w42/inspiracje/kolor-korytarz-z-zegarami-full.jpg" data-i18n-cap="insp.cap.kolor" data-i18n-title="title.korytarz-z-zegarami" role="button" tabindex="0"><div aria-label="Rysunek Marii Krcha pokolorowany przez AI: Korytarz z zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/obrazy/rysunki-perspektywa/korytarz-z-zegarami-kolor-800.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.kolor">Kolor AI · inspiracja</span><strong data-i18n="title.korytarz-z-zegarami">Korytarz z zegarami</strong><p data-i18n="insp.cap.kolor">Rysunek Marii Krcha pokolorowany przez AI — inspiracja, nie produkt.</p></figcaption></figure>
+<figure class="insp-card" data-full="zasoby-w42/inspiracje/kolor-biala-hala-z-drzewami-full.jpg" data-i18n-cap="insp.cap.kolor" data-i18n-title="title.biala-hala-z-drzewami" role="button" tabindex="0"><div aria-label="Rysunek Marii Krcha pokolorowany przez AI: Biała hala z drzewami" class="photo" role="img" style="background-image:url('zasoby-w42/obrazy/rysunki-perspektywa/biala-hala-z-drzewami-kolor-800.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.kolor">Kolor AI · inspiracja</span><strong data-i18n="title.biala-hala-z-drzewami">Biała hala z drzewami</strong><p data-i18n="insp.cap.kolor">Rysunek Marii Krcha pokolorowany przez AI — inspiracja, nie produkt.</p></figcaption></figure>
+<figure class="insp-card" data-full="zasoby-w42/inspiracje/kolor-szachy-w-kolumnadzie-full.jpg" data-i18n-cap="insp.cap.kolor" data-i18n-title="title.szachy-w-kolumnadzie" role="button" tabindex="0"><div aria-label="Rysunek Marii Krcha pokolorowany przez AI: Szachy w kolumnadzie" class="photo" role="img" style="background-image:url('zasoby-w42/obrazy/rysunki-perspektywa/szachy-w-kolumnadzie-kolor-800.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.kolor">Kolor AI · inspiracja</span><strong data-i18n="title.szachy-w-kolumnadzie">Szachy w kolumnadzie</strong><p data-i18n="insp.cap.kolor">Rysunek Marii Krcha pokolorowany przez AI — inspiracja, nie produkt.</p></figcaption></figure>
+<figure class="insp-card" data-full="zasoby-w42/inspiracje/kolor-jablko-z-lukiem-full.jpg" data-i18n-cap="insp.cap.kolor" data-i18n-title="title.jablko-z-lukiem" role="button" tabindex="0"><div aria-label="Rysunek Marii Krcha pokolorowany przez AI: Jabłko z łukiem" class="photo" role="img" style="background-image:url('zasoby-w42/obrazy/rysunki-perspektywa/jablko-z-lukiem-kolor-800.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.kolor">Kolor AI · inspiracja</span><strong data-i18n="title.jablko-z-lukiem">Jabłko z łukiem</strong><p data-i18n="insp.cap.kolor">Rysunek Marii Krcha pokolorowany przez AI — inspiracja, nie produkt.</p></figcaption></figure>
+</div>
+</div>
+<figure aria-disabled="true" class="insp-ph"><div class="ph-frame" data-i18n="insp.ph.ai">Kolejne grafiki AI — wkrótce</div><figcaption><span class="insp-tag insp-tag-soon" data-i18n="insp.tag.soon">Wkrótce</span><strong data-i18n="insp.ph.ai">Kolejne grafiki AI — wkrótce</strong><p data-i18n="insp.ph.ai_cap">Zarezerwowane miejsce na następne grafiki, gdy pojawią się w materiałach. To nie jest zepsuty obraz.</p></figcaption></figure></div>
 </div>
 <div class="insp-block" id="inspiracje-polaczone">
 <h3 data-i18n="insp.combo.title">Połączone obrazy Emila i Marii</h3>
@@ -1459,11 +1463,13 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <p class="fx-line" id="fx-line"></p></div>
 </footer>
 <div class="page-end-marker"></div></div>
-<div data-id="" id="produkt-view">
+<div aria-labelledby="pv-title" aria-modal="true" data-id="" id="produkt-view" role="dialog">
+<button aria-label="Zamknij" class="pv-close" data-i18n-aria="pv.close" id="pv-close" type="button">×</button>
 <div class="pv-wrap">
 <button class="pv-back" data-i18n="pv.back" id="pv-back" type="button">← Wróć do galerii</button>
+<p aria-live="polite" class="pv-counter" id="pv-counter"></p>
 <div class="pv-grid">
-<div class="pv-photo-wrap"><div aria-label="" class="pv-photo" id="pv-photo" role="img"></div></div>
+<div class="pv-photo-wrap"><button aria-label="Poprzednia praca" class="pv-prev" data-i18n-aria="pv.prev" id="pv-prev" type="button">‹</button><div aria-label="" class="pv-photo" id="pv-photo" role="img"></div><button aria-label="Następna praca" class="pv-next" data-i18n-aria="pv.next" id="pv-next" type="button">›</button></div>
 <div class="pv-info">
 <p class="kicker" data-i18n="pv.kicker">Karta pracy</p>
 <h1 id="pv-title"></h1>
@@ -1490,6 +1496,7 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <figcaption>
 <strong id="insp-lb-title"></strong>
 <p id="insp-lb-cap"></p>
+<p class="insp-lb-counter" id="insp-lb-counter"></p>
 </figcaption>
 </figure>
 </div><script src="zasoby-w42/i18n-currency.js"></script><script>(function () {
@@ -1710,9 +1717,113 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 
   /* Product view */
   var pv = $("#produkt-view");
-  function openProduct(card) {
+  var TECH_IDS = ["olej","akwarela","akwarela-kredka","akwarela-olowek","monotypia","mieszana","ceramika","olowek","rysunki"];
+  var pvReturn = null;
+  var pvScope = { type: "all", id: "wszystkie" };
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+
+  var pageScrollLock = { y: 0, count: 0 };
+  function lockPageScroll() {
+    if (pageScrollLock.count === 0) {
+      pageScrollLock.y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var sb = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.top = "-" + pageScrollLock.y + "px";
+      if (sb > 0) document.body.style.paddingRight = sb + "px";
+      document.body.classList.add("page-scroll-lock");
+    }
+    pageScrollLock.count += 1;
+  }
+  function instantScrollTo(y) {
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, y || 0));
+    root.style.scrollBehavior = prev;
+  }
+  function unlockPageScroll(opts) {
+    opts = opts || {};
+    if (pageScrollLock.count > 0) pageScrollLock.count -= 1;
+    if (pageScrollLock.count > 0) return;
+    var y = pageScrollLock.y;
+    document.body.classList.remove("page-scroll-lock");
+    document.body.style.top = "";
+    document.body.style.paddingRight = "";
+    if (!opts.skipScroll) instantScrollTo(y);
+  }
+
+
+  function currentScopeId() {
+    var tab = $(".filter-tabs button.is-active");
+    var f = tab && tab.getAttribute("data-filter");
+    if (f && f !== "wszystkie") return { type: "filter", id: f };
+    var hid = (location.hash || "").replace(/^#/, "");
+    if (hid.indexOf("produkt-") === 0 && pvScope) return pvScope;
+    if (TECH_IDS.indexOf(hid) >= 0) return { type: "section", id: hid };
+    return { type: "all", id: "wszystkie" };
+  }
+
+  function galleryGroup(card) {
+    var sub = card.closest("#akwarela-kredka");
+    if (sub) return "akwarela-kredka";
+    var sec = card.closest("section");
+    return (sec && sec.id) || "";
+  }
+
+  function cardsInScope(scope) {
+    var list = cards.filter(function (c) {
+      if (c.hidden) return false;
+      if (!scope || scope.type === "all") return true;
+      if (scope.type === "filter") return cardMatches(c, scope.id);
+      var g = galleryGroup(c);
+      if (scope.id === "akwarela") return g === "akwarela" || g === "akwarela-kredka";
+      return g === scope.id;
+    });
+    if (results && !results.hidden) {
+      list.sort(function (a, b) {
+        var aPos = a.compareDocumentPosition(b);
+        if (aPos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+        if (aPos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+        return 0;
+      });
+    }
+    return list;
+  }
+
+  function updatePvCounter(card) {
+    var set = cardsInScope(pvScope);
+    var i = set.indexOf(card);
+    var n = i >= 0 ? i + 1 : 1;
+    var total = set.length || 1;
+    var el = $("#pv-counter");
+    var K = window.KRCHA;
+    var text = K ? K.t("pv.counter", { n: n, total: total }) : (n + " / " + total);
+    if (el) {
+      el.textContent = text;
+      el.setAttribute("aria-label", K ? K.t("pv.counter_aria", { n: n, total: total }) : text);
+    }
+    pv.setAttribute("data-index", String(n));
+    pv.setAttribute("data-total", String(total));
+  }
+
+  function openProduct(card, opts) {
     var p = productFromCard(card);
     if (!pv) return;
+    opts = opts || {};
+    var already = document.body.classList.contains("produkt-otwarty");
+    var stepping = !!opts.step || already;
+    if (!stepping) {
+      pvReturn = {
+        hash: location.hash || "",
+        search: location.search || "",
+        path: location.pathname || "/",
+        scroll: window.pageYOffset,
+        cardTop: card.getBoundingClientRect().top,
+        id: card.getAttribute("data-id"),
+        focus: document.activeElement
+      };
+      pvScope = currentScopeId();
+      lockPageScroll();
+    }
     $("#pv-title").textContent = p.title;
     $("#pv-meta").textContent = p.tech;
     $("#pv-src").textContent = p.src;
@@ -1727,21 +1838,89 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
     photo.setAttribute("role", "img");
     photo.setAttribute("aria-label", p.title);
     pv.setAttribute("data-id", p.id);
-    document.body.classList.add("produkt-otwarty");
-    try { history.replaceState(null, "", "#produkt-" + p.id); } catch (e) {}
-    window.scrollTo(0, 0);
-    var back = $(".pv-back");
-    if (back) back.focus();
-  }
-  function closeProduct() {
-    document.body.classList.remove("produkt-otwarty");
-    var hash = location.hash || "";
-    if (hash.indexOf("#produkt-") === 0) {
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    updatePvCounter(card);
+    var prevB = $("#pv-prev");
+    var nextB = $("#pv-next");
+    if (window.KRCHA) {
+      if (prevB) prevB.setAttribute("aria-label", KRCHA.t("pv.prev"));
+      if (nextB) nextB.setAttribute("aria-label", KRCHA.t("pv.next"));
+      var cl = $("#pv-close");
+      if (cl) cl.setAttribute("aria-label", KRCHA.t("pv.close"));
     }
+    document.body.classList.add("produkt-otwarty");
+    try {
+      if (stepping) history.replaceState({ krchaPv: true }, "", "#produkt-" + p.id);
+      else history.pushState({ krchaPv: true }, "", "#produkt-" + p.id);
+    } catch (e) {}
+    var back = $("#pv-back");
+    if (back && !stepping) back.focus();
   }
+
+  function restoreGalleryPosition() {
+    var ret = pvReturn;
+    var id = ret && ret.id;
+    var card = id && cards.find(function (c) { return c.getAttribute("data-id") === id; });
+    function place() {
+      if (ret && ret.scroll != null) instantScrollTo(ret.scroll);
+      if (card) {
+        var focusEl = card.querySelector("h3[tabindex], h3") || card;
+        if (focusEl && focusEl.focus) {
+          try { focusEl.focus({ preventScroll: true }); } catch (e) { try { focusEl.focus(); } catch (e2) {} }
+        }
+      }
+    }
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(place); });
+  }
+
+  function closeProduct(opts) {
+    opts = opts || {};
+    if (!document.body.classList.contains("produkt-otwarty")) return;
+    var ret = pvReturn;
+    window.__krchaHoldScroll = true;
+    document.body.classList.remove("produkt-otwarty");
+    if (opts.skipRestore) {
+      unlockPageScroll({ skipScroll: true });
+      pvReturn = null;
+      window.__krchaHoldScroll = false;
+      return;
+    }
+    unlockPageScroll();
+    var dest = (ret && ret.hash) ? ret.hash : ((ret && ret.path) ? (ret.path + (ret.search || "")) : (location.pathname + location.search));
+    if (!opts.fromPop) {
+      var stillPv = (location.hash || "").indexOf("#produkt-") === 0;
+      if (stillPv) {
+        try { history.replaceState(null, "", dest || (location.pathname + location.search)); } catch (e) {}
+      }
+    }
+    restoreGalleryPosition();
+    setTimeout(function () { window.__krchaHoldScroll = false; }, 250);
+    if (!opts.keepReturn) pvReturn = null;
+  }
+
+  function pvStep(dir) {
+    if (!document.body.classList.contains("produkt-otwarty")) return;
+    var id = pv.getAttribute("data-id");
+    var set = cardsInScope(pvScope);
+    if (!set.length) return;
+    var i = set.findIndex(function (c) { return c.getAttribute("data-id") === id; });
+    if (i < 0) i = 0;
+    var next = set[(i + dir + set.length) % set.length];
+    if (next) openProduct(next, { step: true });
+  }
+
   var backBtn = $("#pv-back");
-  if (backBtn) backBtn.addEventListener("click", closeProduct);
+  if (backBtn) backBtn.addEventListener("click", function () { closeProduct(); });
+  var closeBtn = $("#pv-close");
+  if (closeBtn) closeBtn.addEventListener("click", function () { closeProduct(); });
+  var prevBtn = $("#pv-prev");
+  var nextBtn = $("#pv-next");
+  if (prevBtn) prevBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); pvStep(-1); });
+  if (nextBtn) nextBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); pvStep(1); });
+  if (pv) {
+    pv.addEventListener("click", function (e) {
+      if (e.target === pv) closeProduct();
+    });
+  }
   var pvCart = $("#pv-cart");
   if (pvCart) {
     pvCart.addEventListener("click", function () {
@@ -1750,6 +1929,41 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
       if (card) addToCart(productFromCard(card));
     });
   }
+
+  document.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("produkt-otwarty")) return;
+    if (document.body.classList.contains("insp-lb-open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closeProduct(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); pvStep(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); pvStep(1); }
+  });
+
+  (function () {
+    var wrap = document.querySelector("#produkt-view .pv-photo-wrap");
+    if (!wrap) return;
+    var x0 = 0, y0 = 0, t0 = 0;
+    wrap.addEventListener("touchstart", function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      x0 = e.changedTouches[0].clientX;
+      y0 = e.changedTouches[0].clientY;
+      t0 = Date.now();
+    }, { passive: true });
+    wrap.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      var dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2 && (Date.now() - t0) < 800) {
+        pvStep(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  })();
+
+  window.addEventListener("popstate", function () {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (document.body.classList.contains("produkt-otwarty") && h.indexOf("produkt-") !== 0) {
+      closeProduct({ fromPop: true });
+    }
+  });
 
   /* Cart */
   var CART_KEY = "krcha-w42-cart";
@@ -1769,7 +1983,7 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
         else if (cur.indexOf(p.title) === -1) ta.value = cur + "\n" + p.title;
       }
       closeCart();
-      closeProduct();
+      closeProduct({ skipRestore: true });
       try { history.replaceState(null, "", location.pathname + location.search + "#zamowienie"); } catch (e) {}
       var dest = document.getElementById("zamowienie");
       if (dest) dest.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1873,14 +2087,54 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
     });
   }
 
-  /* Inquiry form (makieta — nic nie wysyła) */
+  /* Inquiry form — POST kontakt.php */
   var form = $("#form-zamowienie");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var ok = $("#form-ok");
-      if (ok) ok.classList.add("is-on");
-      form.reset();
+      var okEl = $("#form-ok");
+      var errEl = $("#form-err");
+      if (okEl) okEl.classList.remove("is-on");
+      if (errEl) errEl.classList.remove("is-on");
+      var K = window.KRCHA;
+      function show(el, key) {
+        if (!el) return;
+        if (K && key) el.textContent = K.t(key);
+        el.classList.add("is-on");
+      }
+      var imie = ((form.imie && form.imie.value) || "").trim();
+      var email = ((form.email && form.email.value) || "").trim();
+      var tresc = ((form.tresc && form.tresc.value) || "").trim();
+      var strona = ((form.strona && form.strona.value) || "").trim();
+      if (strona) { show(okEl, "form.ok"); form.reset(); return; }
+      if (imie.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || tresc.length < 10) {
+        show(errEl, "form.err.validation");
+        return;
+      }
+      var btn = form.querySelector('[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch("kontakt.php", {
+        method: "POST",
+        headers: { "Accept": "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          imie: imie,
+          email: email,
+          tresc: tresc,
+          strona: strona,
+          lang: K && K.lang ? K.lang() : "pl"
+        })
+      }).then(function (r) {
+        return r.json().then(function (data) { return data; }, function () { return { ok: false, error: "mail" }; });
+      }).then(function (data) {
+        if (data && data.ok) { show(okEl, "form.ok"); form.reset(); }
+        else if (data && data.error === "rate") show(errEl, "form.err.rate");
+        else if (data && data.error === "validation") show(errEl, "form.err.validation");
+        else show(errEl, "form.err");
+      }).catch(function () {
+        show(errEl, "form.err");
+      }).then(function () {
+        if (btn) btn.disabled = false;
+      });
     });
   }
 
@@ -1925,15 +2179,29 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
       img.alt = title;
       titleEl.textContent = title;
       capEl.textContent = cap;
+      var cnt = $("#insp-lb-counter");
+      if (cnt) {
+        var n = index + 1, total = items.length;
+        cnt.textContent = (window.KRCHA ? KRCHA.t("pv.counter", { n: n, total: total }) : (n + " / " + total));
+      }
+      if (!document.body.classList.contains("insp-lb-open")) {
+        lb._scroll = window.pageYOffset;
+        lockPageScroll();
+      }
       lb.hidden = false;
       document.body.classList.add("insp-lb-open");
       $("#insp-lb-close").focus();
     }
     function close() {
+      var y = (typeof lb._scroll === "number") ? lb._scroll : window.pageYOffset;
       lb.hidden = true;
       document.body.classList.remove("insp-lb-open");
       img.removeAttribute("src");
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      unlockPageScroll();
+      instantScrollTo(y);
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) { try { lastFocus.focus(); } catch (e2) {} }
+      }
     }
     function next(dir) { openAt(index + dir); }
     collect();
@@ -2008,6 +2276,7 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
       });
     }
     function scrollToId(id, smooth) {
+      if (window.__krchaHoldScroll) return true;
       if (!id || id === "gora") {
         window.scrollTo({ top: 0, behavior: smooth && !reduce() ? "smooth" : "auto" });
         highlight("");
