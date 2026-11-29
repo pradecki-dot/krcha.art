@@ -74,7 +74,7 @@ header.site{display:flex;align-items:center;justify-content:space-between;gap:24
 .logo span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;font-family:var(--body),sans-serif}
 nav.menu{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-end;font-size:12px;letter-spacing:.05em}
 nav.menu a{opacity:.88;border-bottom:1px solid transparent}
-.sec,.hero{position:relative;overflow:hidden;isolation:isolate}
+.sec,.hero{position:relative;overflow:clip;isolation:isolate}
 .collage{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 .collage i{position:absolute;background-size:cover;background-position:center;box-shadow:0 10px 28px rgba(0,0,0,.28)}
 .wash{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -317,7 +317,7 @@ body.nocturne .btn-ghost{border-color:#f2efe6}
 .bg-m-rys-galeria-z-jablkami-i-zegarami-kolor{background-image:url('zasoby-w42/obrazy/rysunki-perspektywa/galeria-z-jablkami-i-zegarami-kolor-800.jpg')}
 .bg-m-rys-jablko-z-lukiem{background-image:url('zasoby-w42/obrazy/rysunki-perspektywa/jablko-z-lukiem-800.jpg')}body{--head:'Cinzel';--body:'Source Sans 3';--ink:#f3eadc;--paper:#161310;--accent:#c4a574;--on-accent:#161310;--panel:rgba(22,18,14,.92);--radius:0px;--h1:64px;}
 /* Rozbudowa wariantu 42 «Ciemna galeria» — uzupełnienia, bez zmiany klimatu */
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--scroll-pad,200px)}
 .skip-link{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 12px;z-index:40}
 .skip-link:focus{left:8px}
 header.site{position:sticky;top:0;z-index:30;gap:16px 20px}
@@ -509,15 +509,70 @@ html[lang="zh-Hans"] .logo,html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2,html[
   letter-spacing:0;font-variant:normal}
 html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="zh-Hans"] .kicker,html[lang="zh-Hans"] .logo span{
   letter-spacing:.04em}
+
+/* footer-band wash must not grey out order / inspiracje */
+.footer-band > .collage, .footer-band > .wash{z-index:0}
+.footer-band > section, .footer-band > footer, .footer-band > .page-end-marker{position:relative;z-index:2}
+section[id], #akwarela-kredka, #katalog-narzedzia, #o-artystce, #inspiracje-ai{scroll-margin-top:var(--scroll-pad,200px)}
+.akwarela-sub{margin-top:40px}
+.akwarela-sub h3{font-family:var(--head),serif;font-size:28px;margin:0 0 18px;font-weight:500}
+
+/* Inspiracje AI — real cards are active; placeholders are "coming soon", not broken */
+.insp-card{cursor:zoom-in;opacity:1;filter:none;pointer-events:auto}
+.insp-card .photo{filter:none;opacity:1;pointer-events:auto;background-color:#1a1612}
+.insp-card:focus-visible,.insp-card:hover{box-shadow:0 0 0 1px var(--accent)}
+.insp-ph{cursor:default;pointer-events:none;opacity:1;filter:none}
+.insp-ph .ph-frame{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border:1px dashed rgba(196,165,116,.55);background:rgba(243,234,220,.06);
+  padding:28px 20px;font-size:15px;letter-spacing:.04em;min-height:180px;color:var(--ink)}
+.insp-tag-soon{border:1px solid var(--accent);color:var(--accent);opacity:1;letter-spacing:.14em}
+
+/* Lightbox */
+.insp-lb[hidden]{display:none!important}
+.insp-lb{position:fixed;inset:0;z-index:80;background:rgba(8,6,5,.92);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 16px 24px;
+  color:#f3eadc}
+.insp-lb figure{margin:0;max-width:min(1200px,96vw);max-height:92vh;display:flex;flex-direction:column;align-items:center}
+.insp-lb img{max-width:96vw;max-height:78vh;width:auto;height:auto;object-fit:contain;
+  box-shadow:0 12px 48px rgba(0,0,0,.5);background:#111}
+.insp-lb figcaption{max-width:min(72ch,96vw);padding:14px 8px 0;text-align:center;font-size:15px;line-height:1.45}
+.insp-lb figcaption strong{display:block;font-family:var(--head),serif;font-size:20px;font-weight:500;margin:0 0 6px}
+.insp-lb-close,.insp-lb-prev,.insp-lb-next{
+  position:absolute;background:transparent;color:#f3eadc;border:1px solid rgba(243,234,220,.4);
+  cursor:pointer;line-height:1;border-radius:0}
+.insp-lb-close{top:12px;right:12px;width:48px;height:48px;font-size:28px}
+.insp-lb-prev,.insp-lb-next{top:50%;transform:translateY(-50%);width:48px;height:64px;font-size:32px}
+.insp-lb-prev{left:8px}
+.insp-lb-next{right:8px}
+.insp-lb-close:hover,.insp-lb-prev:hover,.insp-lb-next:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:700px){
+  .insp-lb-prev,.insp-lb-next{width:40px;height:52px;font-size:26px}
+  .insp-lb{padding:8px 8px 16px}
+}
+body.insp-lb-open{overflow:hidden}
+
+/* Sticky page chrome: header must not live inside a short positioned head-band */
+.site-chrome{position:sticky;top:0;z-index:40;background:rgba(12,10,8,.96)}
+.site-chrome header.site{position:relative;top:auto;z-index:1}
+.catalog-tools{top:var(--chrome-h,180px)}
+@media (max-width:980px){
+  .catalog-tools{top:var(--chrome-h,56px)}
+}
+nav.menu a[aria-current="location"], nav.menu a.is-active{
+  border-bottom-color:var(--accent);color:var(--accent);opacity:1}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
 </style><meta content="Maria Krcha — malarka i scenografka. Jej dziadkiem stryjecznym był malarz Emil Krcha, brat dziadka artystki. Ciemna galeria — reprodukcje prac Marii Krcha." data-i18n-content="doc.desc" name="description"/><script id="krcha-boot">(function(){try{var q=new URLSearchParams(location.search);var demo=q.get("demo")==="1"||q.get("demo")==="true";if(demo)document.documentElement.classList.add("demo-fx");var lang=(q.get("lang")||(localStorage.getItem("krcha-lang")||"pl")).toLowerCase();var map={pl:"pl",en:"en",de:"de",fr:"fr",zh:"zh-Hans","zh-hans":"zh-Hans","zh-cn":"zh-Hans"};document.documentElement.lang=map[lang]||"pl";}catch(e){}})();</script></head>
 <body class="gallery">
-<div class="head-band" style="position:relative"><div aria-hidden="true" class="collage"><i class="bg-m-olej-ulica-ze-slimakiem-plotno" style="left:0%;top:0%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-ryba-plotno" style="left:25%;top:0%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-tatarakiem-plotno" style="left:50%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-krokusami-plotno" style="left:75%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-jablkiem-i-plotno" style="left:0%;top:28%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-jablkiem-ii-plotno" style="left:50%;top:34%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-czosnkiem-plotno" style="left:75%;top:34%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-i-kukurydza-plotno" style="left:25%;top:48%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.4));"></div><div class="demo-banner" data-i18n="demo.banner" role="status">Tryb demonstracyjny przeliczania walut. Kwoty są przykładowe (demo), podane w euro i przeliczane według bieżącego kursu. Nie stanowią oferty. Wyjście: usuń ?demo=1 z adresu.</div><header class="site" id="gora">
+<div class="head-band" style="position:relative"><div aria-hidden="true" class="collage"><i class="bg-m-olej-ulica-ze-slimakiem-plotno" style="left:0%;top:0%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-ryba-plotno" style="left:25%;top:0%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-tatarakiem-plotno" style="left:50%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-krokusami-plotno" style="left:75%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-jablkiem-i-plotno" style="left:0%;top:28%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-jablkiem-ii-plotno" style="left:50%;top:34%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-czosnkiem-plotno" style="left:75%;top:34%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-i-kukurydza-plotno" style="left:25%;top:48%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.4));"></div></div><div class="site-chrome" id="site-chrome"><div class="demo-banner" data-i18n="demo.banner" role="status">Tryb demonstracyjny przeliczania walut. Kwoty są przykładowe (demo), podane w euro i przeliczane według bieżącego kursu. Nie stanowią oferty. Wyjście: usuń ?demo=1 z adresu.</div><header class="site" id="gora">
 <a class="skip-link" data-i18n="nav.skip" href="#katalog-narzedzia">Przejdź do katalogu</a>
 <button aria-controls="menu" aria-expanded="false" aria-label="Otwórz menu" class="nav-toggle" data-i18n-aria="nav.menu" id="nav-toggle" type="button"><span></span></button>
 <a class="logo" href="#gora">Maria Krcha
         <span data-i18n="logo.sub">Ciemna galeria</span>
 </a>
-<nav class="menu" id="menu"><a data-i18n="nav.olej" href="#olej">Obrazy olejne</a><a data-i18n="nav.akwarela" href="#akwarela">Akwarela</a><a data-i18n="nav.akwarela_kredka" href="#akwarela-kredka">Akwarela z kredką</a><a data-i18n="nav.akwarela_olowek" href="#akwarela-olowek">Akwarela i ołówek</a><a data-i18n="nav.monotypia" href="#monotypia">Monotypia</a><a data-i18n="nav.mieszana" href="#mieszana">Technika mieszana</a><a data-i18n="nav.ceramika" href="#ceramika">Ceramika</a><a data-i18n="nav.olowek" href="#olowek">Rysunek ołówkiem</a><a data-i18n="nav.rysunki" href="#rysunki">Rysunki perspektywiczne</a><a data-i18n="nav.inspiracje" href="#inspiracje-ai">Inspiracje AI</a></nav>
+<nav class="menu" id="menu"><a data-i18n="nav.olej" href="#olej">Obrazy olejne</a><a data-i18n="nav.akwarela" href="#akwarela">Akwarele</a><a data-i18n="nav.akwarela_kredka" href="#akwarela-kredka">Akwarela z kredką</a><a data-i18n="nav.akwarela_olowek" href="#akwarela-olowek">Akwarela i ołówek</a><a data-i18n="nav.monotypia" href="#monotypia">Monotypia</a><a data-i18n="nav.mieszana" href="#mieszana">Technika mieszana</a><a data-i18n="nav.ceramika" href="#ceramika">Ceramika</a><a data-i18n="nav.olowek" href="#olowek">Rysunek ołówkiem</a><a data-i18n="nav.rysunki" href="#rysunki">Rysunki perspektywiczne</a><a data-i18n="nav.inspiracje" href="#inspiracje-ai">Inspiracje AI</a><a data-i18n="nav.bio" href="#o-artystce">O artystce</a></nav>
 <div class="header-tools">
 <div aria-label="Language" class="lang-switch" role="navigation">
 <span class="switch-label" data-i18n="ui.lang">Język</span>
@@ -609,17 +664,6 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 </figcaption>
 </figure></div></div></section>
 <div class="katalog-scope shop-main" id="katalog"><div class="wrap catalog-tools" id="katalog-narzedzia">
-<div aria-label="Filtruj prace według techniki" class="filter-tabs" role="tablist">
-<button aria-selected="true" class="is-active" data-filter="wszystkie" role="tab" type="button"><span data-i18n="filter.all">Wszystkie</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="olej" role="tab" type="button"><span data-i18n="filter.olej">Olej</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="grafika" role="tab" type="button"><span data-i18n="filter.grafika">Grafika</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="akwarela" role="tab" type="button"><span data-i18n="filter.akwarela">Akwarela</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="mieszana" role="tab" type="button"><span data-i18n="filter.mieszana">Technika mieszana</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="monotypia" role="tab" type="button"><span data-i18n="filter.monotypia">Monotypia</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="olowek" role="tab" type="button"><span data-i18n="filter.olowek">Rysunek ołówkiem</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="ceramika" role="tab" type="button"><span data-i18n="filter.ceramika">Ceramika</span><span class="cnt"></span></button>
-<button aria-selected="false" data-filter="rysunki" role="tab" type="button"><span data-i18n="filter.rysunki">Rysunki perspektywiczne</span><span class="cnt"></span></button>
-</div>
 <div class="tools-row">
 <label class="sort-label"><span data-i18n="sort.label">Sortuj</span><select id="sortuj">
 <option data-i18n="sort.technika" selected="" value="technika">wg techniki</option>
@@ -790,7 +834,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 </div>
 </article></div></div></section><section class="sec shop-main" id="akwarela"><div aria-hidden="true" class="collage"><i class="bg-m-maki" style="left:0%;top:0%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-naparstnice" style="left:25%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr14-wierzba" style="left:50%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr18-chata" style="left:75%;top:0%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-tatarakiem-plotno" style="left:0%;top:28%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-krokusami-plotno" style="left:75%;top:28%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-czosnkiem-plotno" style="left:25%;top:34%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-i-kukurydza-plotno" style="left:50%;top:34%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr12-krakow-amonit" style="left:0%;top:56%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr24-sukiennice" style="left:75%;top:62%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr13-anioly" style="left:25%;top:74%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr26-kosciol" style="left:50%;top:82%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.62));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.akwarela.kicker">Akwarela</p><h2 data-i18n="sec.akwarela.title">Pejzaże i miasta w akwareli</h2>
 <p class="lead-s" data-i18n="sec.akwarela.lead">Reprodukcje akwareli Marii — wierzba, rzeka, chata, abstrakcja — oraz arkusze z kredką: Kraków, motyle, anioły, sukiennice, kościół, ryby nad miastem.</p></div>
-<div class="grid" id="akwarela-kredka"><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr14-wierzba" data-price="35" data-section="akwarela" data-title="Wierzba">
+<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr14-wierzba" data-price="35" data-section="akwarela" data-title="Wierzba">
 <div class="card-img"><div aria-label="Wierzba" class="photo bg-m-nr14-wierzba" role="img" style="aspect-ratio:617/900"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 14</div>
@@ -838,7 +882,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr12-krakow-amonit" data-price="35" data-section="akwarela" data-title="Kraków z amonitem">
+</article></div><div class="akwarela-sub" id="akwarela-kredka"><p class="kicker" data-i18n="sec.kredka.kicker">Akwarela z kredką</p><h3 data-i18n="sec.kredka.title">Arkusze z kredką</h3><div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr12-krakow-amonit" data-price="35" data-section="akwarela" data-title="Kraków z amonitem">
 <div class="card-img"><div aria-label="Kraków z amonitem" class="photo bg-m-nr12-krakow-amonit" role="img" style="aspect-ratio:667/900"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 12</div>
@@ -850,7 +894,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr24-sukiennice" data-price="35" data-section="akwarela" data-title="Sukiennice">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr24-sukiennice" data-price="35" data-section="akwarela" data-title="Sukiennice">
 <div class="card-img"><div aria-label="Sukiennice" class="photo bg-m-nr24-sukiennice" role="img" style="aspect-ratio:678/900"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 24</div>
@@ -862,7 +906,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr11-motyle" data-price="35" data-section="akwarela" data-title="Motyle nad miastem">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr11-motyle" data-price="35" data-section="akwarela" data-title="Motyle nad miastem">
 <div class="card-img"><div aria-label="Motyle nad miastem" class="photo bg-m-nr11-motyle" role="img" style="aspect-ratio:671/900"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 11</div>
@@ -874,7 +918,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr13-anioly" data-price="35" data-section="akwarela" data-title="Anioły nad kopułami">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr13-anioly" data-price="35" data-section="akwarela" data-title="Anioły nad kopułami">
 <div class="card-img"><div aria-label="Anioły nad kopułami" class="photo bg-m-nr13-anioly" role="img" style="aspect-ratio:805/900"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 13</div>
@@ -886,7 +930,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr26-kosciol" data-price="35" data-section="akwarela" data-title="Kościół gotycki">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr26-kosciol" data-price="35" data-section="akwarela" data-title="Kościół gotycki">
 <div class="card-img"><div aria-label="Kościół gotycki" class="photo bg-m-nr26-kosciol" role="img" style="aspect-ratio:605/900"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 26</div>
@@ -898,7 +942,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr16-ryby-chlodne" data-price="35" data-section="akwarela" data-title="Ryby nad miastem (wersja chłodna)">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr16-ryby-chlodne" data-price="35" data-section="akwarela" data-title="Ryby nad miastem (wersja chłodna)">
 <div class="card-img"><div aria-label="Ryby nad miastem (wersja chłodna)" class="photo bg-m-nr16-ryby-chlodne" role="img" style="aspect-ratio:900/605"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 16</div>
@@ -910,7 +954,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr17-ryby-cieple" data-price="35" data-section="akwarela" data-title="Ryby nad miastem (wersja ciepła)">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr17-ryby-cieple" data-price="35" data-section="akwarela" data-title="Ryby nad miastem (wersja ciepła)">
 <div class="card-img"><div aria-label="Ryby nad miastem (wersja ciepła)" class="photo bg-m-nr17-ryby-cieple" role="img" style="aspect-ratio:900/633"></div></div>
 <div class="card-body">
 <div class="card-badge">nr 17</div>
@@ -922,7 +966,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="akwarela-ryby-kredka" data-price="35" data-section="akwarela" data-title="Ryby">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="akwarela-ryby-kredka" data-price="35" data-section="akwarela" data-title="Ryby">
 <div class="card-img"><div aria-label="Ryby" class="photo bg-m-akwarela-ryby-kredka" role="img" style="aspect-ratio:900/733"></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.studium">Studium</div>
@@ -934,9 +978,9 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article></div></div></section><section class="sec shop-main" id="akwarela-olowek"><div aria-hidden="true" class="collage"><i class="bg-m-dama-dworu" style="left:-4%;top:-8%;width:16%;height:70%;transform:rotate(-2deg);z-index:0"></i><i class="bg-m-cyprian" style="left:7%;top:0%;width:16%;height:80%;transform:rotate(0deg);z-index:1"></i><i class="bg-m-iza" style="left:18%;top:8%;width:16%;height:90%;transform:rotate(2deg);z-index:2"></i><i class="bg-m-krol-ignacy" style="left:29%;top:-8%;width:16%;height:100%;transform:rotate(3deg);z-index:3"></i><i class="bg-m-olowek-dostojnicy" style="left:40%;top:0%;width:16%;height:70%;transform:rotate(-2deg);z-index:0"></i><i class="bg-m-olowek-cztery-figury" style="left:51%;top:8%;width:16%;height:80%;transform:rotate(-2deg);z-index:1"></i><i class="bg-m-olowek-para" style="left:62%;top:-8%;width:16%;height:90%;transform:rotate(-3deg);z-index:2"></i><i class="bg-m-olowek-biegnacy" style="left:73%;top:0%;width:16%;height:100%;transform:rotate(2deg);z-index:3"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(28,18,16,.42),rgba(16,10,10,.55));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.teatr.kicker">Teatr · Iwona, księżniczka Burgunda</p><h2 data-i18n="sec.teatr.title">Kostiumy z Burgunda</h2>
+</article></div></div></div></section><section class="sec shop-main" id="akwarela-olowek"><div aria-hidden="true" class="collage"><i class="bg-m-dama-dworu" style="left:-4%;top:-8%;width:16%;height:70%;transform:rotate(-2deg);z-index:0"></i><i class="bg-m-cyprian" style="left:7%;top:0%;width:16%;height:80%;transform:rotate(0deg);z-index:1"></i><i class="bg-m-iza" style="left:18%;top:8%;width:16%;height:90%;transform:rotate(2deg);z-index:2"></i><i class="bg-m-krol-ignacy" style="left:29%;top:-8%;width:16%;height:100%;transform:rotate(3deg);z-index:3"></i><i class="bg-m-olowek-dostojnicy" style="left:40%;top:0%;width:16%;height:70%;transform:rotate(-2deg);z-index:0"></i><i class="bg-m-olowek-cztery-figury" style="left:51%;top:8%;width:16%;height:80%;transform:rotate(-2deg);z-index:1"></i><i class="bg-m-olowek-para" style="left:62%;top:-8%;width:16%;height:90%;transform:rotate(-3deg);z-index:2"></i><i class="bg-m-olowek-biegnacy" style="left:73%;top:0%;width:16%;height:100%;transform:rotate(2deg);z-index:3"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(28,18,16,.42),rgba(16,10,10,.55));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.teatr.kicker">Teatr · Iwona, księżniczka Burgunda</p><h2 data-i18n="sec.teatr.title">Kostiumy z Burgunda</h2>
 <p class="lead-s" data-i18n="sec.teatr.lead">Projekty kostiumów akwarelą i ołówkiem: Dama dworu, Cyprian, Iza, Król Ignacy. Osobne arkusze ołówkowe są niżej, w dziale rysunku.</p></div>
-<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="dama-dworu" data-price="35" data-section="akwarela-olowek" data-title="Dama dworu">
+<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="dama-dworu" data-price="35" data-section="akwarela-olowek" data-title="Dama dworu">
 <div class="card-img"><div aria-label="Dama dworu" class="photo bg-m-dama-dworu" role="img" style="aspect-ratio:628/900"></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
@@ -948,7 +992,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="cyprian" data-price="35" data-section="akwarela-olowek" data-title="Cyprian">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="cyprian" data-price="35" data-section="akwarela-olowek" data-title="Cyprian">
 <div class="card-img"><div aria-label="Cyprian" class="photo bg-m-cyprian" role="img" style="aspect-ratio:629/900"></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
@@ -960,7 +1004,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="iza" data-price="35" data-section="akwarela-olowek" data-title="Iza">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="iza" data-price="35" data-section="akwarela-olowek" data-title="Iza">
 <div class="card-img"><div aria-label="Iza" class="photo bg-m-iza" role="img" style="aspect-ratio:628/900"></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
@@ -972,7 +1016,7 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="krol-ignacy" data-price="35" data-section="akwarela-olowek" data-title="Król Ignacy">
+</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="krol-ignacy" data-price="35" data-section="akwarela-olowek" data-title="Król Ignacy">
 <div class="card-img"><div aria-label="Król Ignacy" class="photo bg-m-krol-ignacy" role="img" style="aspect-ratio:645/900"></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
@@ -1383,18 +1427,20 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 </section>
 <section class="sec sec-insp" id="inspiracje-ai">
 <div class="wrap">
+<div class="sec-intro">
 <p class="kicker" data-i18n="insp.kicker">Galeria inspiracji · nie jest częścią oferty</p>
 <h2 data-i18n="insp.title">Inspiracje AI</h2>
-<p class="insp-disclaimer" data-i18n="insp.disclaimer"><strong>To nie jest sklep.</strong> Poniższe materiały są inspiracjami i próbami graficznymi — bez cen i bez przycisku «Do koszyka». W ofercie pozostają wyłącznie prace Marii Krcha. Emil Krcha (1894–1972), malarz, był bratem dziadka Marii — jej dziadkiem stryjecznym; jego obrazy nie są przedmiotem sprzedaży.</p>
-<div class="insp-block">
-<h3 data-i18n="insp.ai.title">Grafiki AI</h3>
-<p class="lead-s" data-i18n="insp.ai.lead">W źródłach są próby kolorowania rysunków perspektywicznych Marii (folder «kolor-imagine», narzędzie Imagine). Pięć przyjętych wersji kolorowych jest już w sklepie jako reprodukcje giclée («wersja kolorowa»). Tu pokazujemy odrzucone próby z folderu «v1-odrzucone» — to nie są produkty.</p>
-<div class="insp-grid"><figure class="insp-card"><div aria-label="Odrzucona próba AI: Galeria z jabłkami i zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-01-galeria.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.galeria-z-jablkami-i-zegarami">Galeria z jabłkami i zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card"><div aria-label="Odrzucona próba AI: Korytarz z zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-02-korytarz.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.korytarz-z-zegarami">Korytarz z zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card"><div aria-label="Odrzucona próba AI: Biała hala z drzewami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-03-hala.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.biala-hala-z-drzewami">Biała hala z drzewami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card"><div aria-label="Odrzucona próba AI: Szachy w kolumnadzie" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-04-szachy.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.szachy-w-kolumnadzie">Szachy w kolumnadzie</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card"><div aria-label="Odrzucona próba AI: Jabłko z łukiem" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-05-jablko.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.jablko-z-lukiem">Jabłko z łukiem</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-ph"><div class="ph-frame" data-i18n="insp.ph.ai">tu trafią grafiki AI</div><figcaption><span class="insp-tag" data-i18n="insp.tag.ph">Miejsce zarezerwowane</span><strong data-i18n="insp.ph.ai">tu trafią grafiki AI</strong><p data-i18n="insp.ph.ai_cap">Puste miejsce na kolejne próby i grafiki AI, gdy pojawią się w źródłach.</p></figcaption></figure></div>
 </div>
-<div class="insp-block">
+<p class="insp-disclaimer" data-i18n="insp.disclaimer">To nie jest sklep. Poniższe materiały są inspiracją: odrzucone próby AI, kolorowe grafiki powstałe na motywach prac Marii oraz kompozycje z prawdziwych kadrów Emila Krcha i Marii Krcha. Emil Krcha (1894–1972) był bratem dziadka Marii, czyli jej dziadkiem stryjecznym. Nic z tej zakładki nie jest na sprzedaż.</p>
+<div class="insp-block" id="inspiracje-grafiki-ai">
+<h3 data-i18n="insp.ai.title">Grafiki AI</h3>
+<p class="lead-s" data-i18n="insp.ai.lead">Najpierw odrzucone próby kolorowania rysunków Marii (Imagine, v1), potem kolorowe grafiki AI na motywie «Spirali».</p>
+<div class="insp-grid" id="insp-grid-ai"><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-01-galeria-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.galeria-z-jablkami-i-zegarami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Galeria z jabłkami i zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-01-galeria.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.galeria-z-jablkami-i-zegarami">Galeria z jabłkami i zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-02-korytarz-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.korytarz-z-zegarami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Korytarz z zegarami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-02-korytarz.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.korytarz-z-zegarami">Korytarz z zegarami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-03-hala-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.biala-hala-z-drzewami" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Biała hala z drzewami" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-03-hala.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.biala-hala-z-drzewami">Biała hala z drzewami</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-04-szachy-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.szachy-w-kolumnadzie" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Szachy w kolumnadzie" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-04-szachy.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.szachy-w-kolumnadzie">Szachy w kolumnadzie</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/ai-odrzucone-05-jablko-full.jpg" data-i18n-cap="insp.cap.ai" data-i18n-title="title.jablko-z-lukiem" role="button" tabindex="0"><div aria-label="Odrzucona próba AI: Jabłko z łukiem" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/ai-odrzucone-05-jablko.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.ai">Próba AI · odrzucona</span><strong data-i18n="title.jablko-z-lukiem">Jabłko z łukiem</strong><p data-i18n="insp.cap.ai">Odrzucona próba kolorowania (Imagine, v1). Tytuł roboczy rysunku Marii. To inspiracja, nie produkt.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-chmury-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.chmury.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · chmury" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-chmury.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.chmury.title">Spirala · chmury</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-miasto-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.miasto.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · miasto" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-miasto.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.miasto.title">Spirala · miasto</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-amonit-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.amonit.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · amonit" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-amonit.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.amonit.title">Spirala · amonit</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-tunel-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.tunel.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · tunel" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-tunel.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.tunel.title">Spirala · tunel</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-wedrowiec-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.wedrowiec.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · wędrowiec" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-wedrowiec.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.wedrowiec.title">Spirala · wędrowiec</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-fala-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.fala.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · fala" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-fala.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.fala.title">Spirala · fala</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/spirala-ai-tecza-full.jpg" data-i18n-cap="insp.spirala.cap" data-i18n-title="insp.spirala.tecza.title" role="button" tabindex="0"><div aria-label="Grafika AI: Spirala · tęcza" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/spirala-ai-tecza.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.spirala">Grafika AI · motyw Spirali</span><strong data-i18n="insp.spirala.tecza.title">Spirala · tęcza</strong><p data-i18n="insp.spirala.cap">Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt sklepu i nie oryginał artystki.</p></figcaption></figure><figure aria-disabled="true" class="insp-ph"><div class="ph-frame" data-i18n="insp.ph.ai">Kolejne grafiki AI — wkrótce</div><figcaption><span class="insp-tag insp-tag-soon" data-i18n="insp.tag.soon">Wkrótce</span><strong data-i18n="insp.ph.ai">Kolejne grafiki AI — wkrótce</strong><p data-i18n="insp.ph.ai_cap">Zarezerwowane miejsce na następne grafiki, gdy pojawią się w materiałach. To nie jest zepsuty obraz.</p></figcaption></figure></div>
+</div>
+<div class="insp-block" id="inspiracje-polaczone">
 <h3 data-i18n="insp.combo.title">Połączone obrazy Emila i Marii</h3>
-<p class="lead-s" data-i18n="insp.combo.lead">W źródłach nie ma osobnych plików «połączonego obrazu» jako dzieła na sprzedaż. Wcześniejsze próby oprawy (warianty 25–40, «Echo Emila» i «Metamorfoza») zestawiały prace Emila Krcha i Marii Krcha wyłącznie jako zabieg graficzny, ale ich nagłówki używają już wycofanego określenia pokrewieństwa, dlatego nie pokazujemy tu tych podglądów. Puste ramki czekają na nowe, osobne zestawienia.</p>
-<div class="insp-grid"><figure class="insp-ph"><div class="ph-frame" data-i18n="insp.ph.combo">tu trafią połączone obrazy Emila i Marii</div><figcaption><span class="insp-tag" data-i18n="insp.tag.ph">Miejsce zarezerwowane</span><strong data-i18n="insp.ph.combo">tu trafią połączone obrazy Emila i Marii</strong><p data-i18n="insp.ph.combo_cap">Puste miejsce na osobne, docelowe zestawienia prac Emila Krcha i Marii Krcha.</p></figcaption></figure></div>
+<p class="lead-s" data-i18n="insp.combo.lead">Kompozycje złożone z prawdziwych kadrów obrazów Emila Krcha i Marii Krcha (dyptyk albo przenikanie). To zabieg graficzny i inspiracja, nie wspólna oferta i nie nowe „dzieło” podszywające się pod oryginał. Emil Krcha (1894–1972) był bratem dziadka Marii, czyli jej dziadkiem stryjecznym.</p>
+<div class="insp-grid" id="insp-grid-combo"><figure class="insp-card" data-full="zasoby-w42/inspiracje/combo-dyptyk-strypa-rzeka.jpg" data-i18n-cap="insp.combo.strypa.cap" data-i18n-title="insp.combo.strypa.title" role="button" tabindex="0"><div aria-label="Kompozycja: Dyptyk: Strypa i Rzeka" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/combo-dyptyk-strypa-rzeka.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.combo">Kompozycja · inspiracja</span><strong data-i18n="insp.combo.strypa.title">Dyptyk: Strypa i Rzeka</strong><p data-i18n="insp.combo.strypa.cap">Kompozycja z prawdziwych kadrów: po lewej «Pejzaż znad Strypy» Emila Krcha (1894–1972), brata dziadka Marii i jej dziadka stryjecznego; po prawej «Rzeka» Marii Krcha. Inspiracja graficzna, nie wspólna oferta.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/combo-dyptyk-kazimierz-sukiennice.jpg" data-i18n-cap="insp.combo.kazimierz.cap" data-i18n-title="insp.combo.kazimierz.title" role="button" tabindex="0"><div aria-label="Kompozycja: Dyptyk: Kazimierz i Sukiennice" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/combo-dyptyk-kazimierz-sukiennice.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.combo">Kompozycja · inspiracja</span><strong data-i18n="insp.combo.kazimierz.title">Dyptyk: Kazimierz i Sukiennice</strong><p data-i18n="insp.combo.kazimierz.cap">Kompozycja z prawdziwych kadrów: po lewej pejzaż Kazimierza Dolnego Emila Krcha (1894–1972), dziadka stryjecznego Marii; po prawej «Sukiennice» Marii Krcha. Inspiracja graficzna, nie wspólna oferta.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/combo-dyptyk-kwiaty-maki.jpg" data-i18n-cap="insp.combo.maki.cap" data-i18n-title="insp.combo.maki.title" role="button" tabindex="0"><div aria-label="Kompozycja: Dyptyk: kwiaty Emila i Maki Marii" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/combo-dyptyk-kwiaty-maki.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.combo">Kompozycja · inspiracja</span><strong data-i18n="insp.combo.maki.title">Dyptyk: kwiaty Emila i Maki Marii</strong><p data-i18n="insp.combo.maki.cap">Kompozycja z prawdziwych kadrów: po lewej kwiaty w glinianym dzbanku Emila Krcha (1894–1972), brata dziadka Marii; po prawej monotypia «Maki» Marii Krcha. Inspiracja graficzna, nie wspólna oferta.</p></figcaption></figure><figure class="insp-card" data-full="zasoby-w42/inspiracje/combo-przenikanie-jesien-krokusy.jpg" data-i18n-cap="insp.combo.jesien.cap" data-i18n-title="insp.combo.jesien.title" role="button" tabindex="0"><div aria-label="Kompozycja: Przenikanie: Jesień i krokusy" class="photo" role="img" style="background-image:url('zasoby-w42/inspiracje/combo-przenikanie-jesien-krokusy.jpg')"></div><figcaption><span class="insp-tag" data-i18n="insp.tag.combo">Kompozycja · inspiracja</span><strong data-i18n="insp.combo.jesien.title">Przenikanie: Jesień i krokusy</strong><p data-i18n="insp.combo.jesien.cap">Graficzne przenikanie dwóch oryginałów: «Jesień» Emila Krcha (1894–1972), dziadka stryjecznego Marii, i «Pejzaż z krokusami» Marii Krcha. Inspiracja, nie nowe dzieło ani oferta sprzedaży.</p></figcaption></figure></div>
 </div>
 </div>
 </section>
@@ -1435,14 +1481,25 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
 <ul class="cart-list" id="cart-list"></ul>
 <p class="cart-total" hidden="" id="cart-total"></p>
 <p class="form-note" data-i18n="cart.note">To makieta. Zamówienia nie są realizowane. W zwykłym widoku ceny są na zapytanie.</p>
-</aside><script src="zasoby-w42/i18n-currency.js"></script><script>(function () {
+</aside><div aria-labelledby="insp-lb-title" aria-modal="true" class="insp-lb" hidden="" id="insp-lightbox" role="dialog">
+<button aria-label="Zamknij" class="insp-lb-close" data-i18n-aria="lightbox.close" id="insp-lb-close" type="button">×</button>
+<button aria-label="Poprzednia grafika" class="insp-lb-prev" data-i18n-aria="lightbox.prev" id="insp-lb-prev" type="button">‹</button>
+<button aria-label="Następna grafika" class="insp-lb-next" data-i18n-aria="lightbox.next" id="insp-lb-next" type="button">›</button>
+<figure>
+<img alt="" id="insp-lb-img"/>
+<figcaption>
+<strong id="insp-lb-title"></strong>
+<p id="insp-lb-cap"></p>
+</figcaption>
+</figure>
+</div><script src="zasoby-w42/i18n-currency.js"></script><script>(function () {
   "use strict";
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   var cards = $$("article.card");
-  var tabs = $$(".filter-tabs [data-filter]");
+  var tabs = $$(".filter-tabs [data-filter]"); /* may be empty: nav links replace catalog pills */
   var sortSel = $("#sortuj");
   var statusEl = $("#filter-status");
   var results = $("#wyniki-sortowania");
@@ -1590,7 +1647,8 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
   }
 
   function applyFilterSort() {
-    var filter = ($(".filter-tabs button.is-active") || {}).getAttribute("data-filter") || "wszystkie";
+    var activeTab = $(".filter-tabs button.is-active");
+    var filter = (activeTab && activeTab.getAttribute("data-filter")) || "wszystkie";
     var sort = sortSel ? sortSel.value : "technika";
     restoreHomes();
     var visible = [];
@@ -1838,8 +1896,179 @@ html[lang="zh-Hans"] .menu,html[lang="zh-Hans"] .filter-tabs button,html[lang="z
       closeProduct();
     }
   }
+
+  /* Inspiracje AI lightbox */
+  (function () {
+    var lb = $("#insp-lightbox");
+    if (!lb) return;
+    var img = $("#insp-lb-img");
+    var titleEl = $("#insp-lb-title");
+    var capEl = $("#insp-lb-cap");
+    var items = [];
+    var index = 0;
+    var lastFocus = null;
+    function collect() {
+      items = $$(".insp-card[data-full]");
+    }
+    function openAt(i) {
+      collect();
+      if (!items.length) return;
+      index = (i + items.length) % items.length;
+      var card = items[index];
+      var full = card.getAttribute("data-full");
+      var titleKey = card.getAttribute("data-i18n-title");
+      var capKey = card.getAttribute("data-i18n-cap");
+      var K = window.KRCHA;
+      var title = (K && titleKey) ? K.t(titleKey) : ((card.querySelector("strong") || {}).textContent || "");
+      var cap = (K && capKey) ? K.t(capKey) : ((card.querySelector("figcaption p") || {}).textContent || "");
+      img.src = full;
+      img.alt = title;
+      titleEl.textContent = title;
+      capEl.textContent = cap;
+      lb.hidden = false;
+      document.body.classList.add("insp-lb-open");
+      $("#insp-lb-close").focus();
+    }
+    function close() {
+      lb.hidden = true;
+      document.body.classList.remove("insp-lb-open");
+      img.removeAttribute("src");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function next(dir) { openAt(index + dir); }
+    collect();
+    items.forEach(function (card, i) {
+      card.addEventListener("click", function (e) {
+        e.preventDefault();
+        lastFocus = card;
+        openAt(i);
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          lastFocus = card;
+          collect();
+          openAt(items.indexOf(card));
+        }
+      });
+    });
+    $("#insp-lb-close").addEventListener("click", close);
+    $("#insp-lb-prev").addEventListener("click", function (e) { e.stopPropagation(); next(-1); });
+    $("#insp-lb-next").addEventListener("click", function (e) { e.stopPropagation(); next(1); });
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); next(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); next(1); }
+    });
+    var touchX = null;
+    lb.addEventListener("touchstart", function (e) {
+      if (e.changedTouches && e.changedTouches[0]) touchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (touchX == null || !e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) next(dx > 0 ? -1 : 1);
+    }, { passive: true });
+  })();
+
+
+  /* In-page section nav: sticky chrome offset, no mid-page / bottom misses */
+  (function () {
+    var chromeEl = document.getElementById("site-chrome") || document.querySelector("header.site");
+    var toolsEl = document.getElementById("katalog-narzedzia");
+    var katalog = document.getElementById("katalog");
+    var reduceMQ = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    function reduce() { return !!(reduceMQ && reduceMQ.matches); }
+    function chromeH() {
+      return chromeEl ? Math.ceil(chromeEl.getBoundingClientRect().height) : 0;
+    }
+    function offsetFor(el) {
+      var pad = chromeH() + 8;
+      if (toolsEl && katalog && el && katalog.contains(el)) {
+        pad += Math.ceil(toolsEl.getBoundingClientRect().height);
+      }
+      return pad;
+    }
+    function syncPad() {
+      var h = chromeH();
+      document.documentElement.style.setProperty("--chrome-h", h + "px");
+      document.documentElement.style.setProperty("--scroll-pad", (h + 8) + "px");
+    }
+    function highlight(id) {
+      $$("#menu a[href^='#']").forEach(function (a) {
+        var on = id && a.getAttribute("href") === "#" + id;
+        if (on) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+        a.classList.toggle("is-active", on);
+      });
+    }
+    function scrollToId(id, smooth) {
+      if (!id || id === "gora") {
+        window.scrollTo({ top: 0, behavior: smooth && !reduce() ? "smooth" : "auto" });
+        highlight("");
+        return true;
+      }
+      if (id.indexOf("produkt-") === 0) return false;
+      var el = document.getElementById(id);
+      if (!el) return false;
+      syncPad();
+      var top = el.getBoundingClientRect().top + window.pageYOffset - offsetFor(el);
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: smooth && !reduce() ? "smooth" : "auto" });
+      highlight(id);
+      return true;
+    }
+    var fromPush = false;
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[href^='#']") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (!href || href === "#") return;
+      var id = href.slice(1);
+      if (!id || id.indexOf("produkt-") === 0) return;
+      if (id !== "gora" && !document.getElementById(id)) return;
+      e.preventDefault();
+      if (location.hash === "#" + id) {
+        scrollToId(id, true);
+        return;
+      }
+      fromPush = true;
+      if (history.pushState) history.pushState(null, "", "#" + id);
+      else location.hash = id;
+      scrollToId(id, true);
+    });
+    window.addEventListener("popstate", function () {
+      var id = (location.hash || "").replace(/^#/, "");
+      if (id.indexOf("produkt-") === 0) return;
+      scrollToId(id || "gora", false);
+    });
+    window.addEventListener("hashchange", function () {
+      if (fromPush) { fromPush = false; return; }
+      var id = (location.hash || "").replace(/^#/, "");
+      if (id.indexOf("produkt-") === 0) return;
+      scrollToId(id || "gora", false);
+    });
+    window.addEventListener("resize", syncPad);
+    if (window.ResizeObserver && chromeEl) {
+      new ResizeObserver(syncPad).observe(chromeEl);
+    }
+    syncPad();
+    var start = (location.hash || "").replace(/^#/, "");
+    if (start && start.indexOf("produkt-") !== 0) {
+      window.requestAnimationFrame(function () { scrollToId(start, false); });
+    } else {
+      highlight(start);
+    }
+  })();
+
   window.addEventListener("hashchange", applyHash);
   applyHash();
+
 
   document.addEventListener("krcha:locale", function () {
     renderCart();
