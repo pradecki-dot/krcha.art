@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*~
+*.bak
+.env
+.env.*
+secrets/
+*.log
+.idea/
+.vscode/
