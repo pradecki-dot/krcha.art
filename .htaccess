@@ -29,6 +29,7 @@ AddType application/javascript .js
 # HTTP → HTTPS. If a redirect loop appears before SSL is active on OVH, comment out this block.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^(en|de|fr|zh)$ /$1/ [R=301,L]
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

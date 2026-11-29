@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://krcha.art/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/de/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/"/>
+  </url>
+</urlset>

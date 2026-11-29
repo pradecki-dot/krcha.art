@@ -13,7 +13,7 @@ W ofercie są wyłącznie prace Marii Krcha. Emil Krcha (brat dziadka Marii, jej
 
 ## Język i waluta
 
-Przełączniki w nagłówku: **PL | EN | DE | FR | 中文** oraz **EUR | PLN | USD** (niezależnie od języka). Domyślnie polski i euro.
+Wersje językowe mają osobne adresy: [/](https://krcha.art/) (PL, domyślna), [/en/](https://krcha.art/en/), [/de/](https://krcha.art/de/), [/fr/](https://krcha.art/fr/), [/zh/](https://krcha.art/zh/). Przełącznik języka prowadzi na te adresy. Waluta (**EUR | PLN | USD**) jest niezależna od języka. Domyślnie polski i euro. Strony językowe buduje `python3 tools/build_lang.py` (szablon to polski `index.html` i słownik w `zasoby-w42/i18n-currency.js`).
 
 W zwykłym widoku ceny są podawane **na zapytanie** — na stronie nie ma kwot. Przeliczanie walut można obejrzeć wyłącznie w trybie demonstracyjnym: dodaj `?demo=1` do adresu (np. `https://krcha.art/?demo=1`). Kwoty demo są przykładowe, ustawione w euro i przeliczane według bieżącego kursu Frankfurter (EBC). Nie stanowią oferty. Kurs jest cache’owany w przeglądarce na 12 godzin; gdy kurs jest niedostępny, kwota zostaje w EUR z odpowiednią adnotacją.
 
