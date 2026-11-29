@@ -439,7 +439,11 @@ body.produkt-otwarty .shop-main,body.produkt-otwarty .catalog-tools,body.produkt
 .pv-photo-wrap{
   background:#050403;padding:28px;display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 60px rgba(255,220,150,.12)}
-.pv-photo{width:100%;min-height:420px;background-size:contain;background-position:center;background-repeat:no-repeat}
+.pv-photo{width:100%;min-height:420px;background-size:contain;background-position:center;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center}
+.pv-photo img{max-width:100%;max-height:min(80vh,860px);width:auto;height:auto;object-fit:contain;display:block}
+.card-img .photo > img{width:100%;height:100%;object-fit:cover;display:block}
+.card.olej .card-img .photo > img,.card.rys .card-img .photo > img{object-fit:contain}
+.card-img .photo.has-img{background-image:none !important}
 .pv-photo.is-olej{background-color:#000}
 .pv-info h1{font-family:var(--head),serif;font-weight:500;font-size:40px;line-height:1.15;margin:0 0 12px}
 .pv-info .meta, .pv-info .src{margin:0 0 8px;opacity:.85}
@@ -720,8 +724,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div><div class="wrap"><div class="grid" hidden="" id="wyniki-sortowania"></div></div><section class="sec sec-olej shop-main" id="olej"><div aria-hidden="true" class="collage"><i class="bg-m-olej-ulica-ze-slimakiem-plotno" style="left:0%;top:0%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-ryba-plotno" style="left:25%;top:0%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-tatarakiem-plotno" style="left:50%;top:0%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-krokusami-plotno" style="left:75%;top:0%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-jablkiem-i-plotno" style="left:25%;top:28%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-jablkiem-ii-plotno" style="left:0%;top:40%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-czosnkiem-plotno" style="left:50%;top:40%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-i-kukurydza-plotno" style="left:75%;top:48%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-uniwersytet-ekonomiczny-w-krakowie-plotno" style="left:25%;top:62%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-wieza-babel-plotno" style="left:0%;top:74%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-krajobraz-z-zegarem-plotno" style="left:50%;top:80%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-krajobraz-z-tatarakiem-plotno" style="left:75%;top:88%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-bez-tytulu-plotno" style="left:25%;top:96%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-spirala" style="left:50%;top:108%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.65));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.olej.kicker">Obrazy olejne</p>
 <h2 data-i18n="sec.olej.title">Inwentarz olejów</h2>
 <p class="lead-s" data-i18n="sec.olej.lead">Oleje Marii z sygnaturą «M. Krcha». Tytuły i wymiary oryginałów podajemy z teki artystki, tam gdzie je znamy; pozostałe wymagają potwierdzenia. Na kartach — zdjęcia w oryginalnych ciemnych ramach. Cena reprodukcji — na zapytanie.</p></div>
-<div class="grid grid-olej"><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="ulica-ze-slimakiem" data-price="80" data-section="olej" data-title="Ulica ze ślimakiem">
-<div class="card-img"><div aria-label="Ulica ze ślimakiem" class="photo olej-photo bg-m-olej-ulica-ze-slimakiem" role="img" style="aspect-ratio:794/900"></div></div>
+<div class="grid grid-olej"><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="ulica-ze-slimakiem" data-full="zasoby-w42/obrazy/olej/ulica-ze-slimakiem-full.jpg" data-price="80" data-section="olej" data-title="Ulica ze ślimakiem">
+<div class="card-img"><div aria-label="Ulica ze ślimakiem" class="photo olej-photo bg-m-olej-ulica-ze-slimakiem has-img" role="img" style="aspect-ratio:883/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/ulica-ze-slimakiem-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.ulica-ze-slimakiem" role="link" tabindex="0" title="Otwórz kartę pracy">Ulica ze ślimakiem</h3>
@@ -732,8 +736,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-ryba" data-price="80" data-section="olej" data-title="Pejzaż z rybą">
-<div class="card-img"><div aria-label="Pejzaż z rybą" class="photo olej-photo bg-m-olej-pejzaz-z-ryba" role="img" style="aspect-ratio:739/900"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-ryba" data-full="zasoby-w42/obrazy/olej/pejzaz-z-ryba-full.jpg" data-price="80" data-section="olej" data-title="Pejzaż z rybą">
+<div class="card-img"><div aria-label="Pejzaż z rybą" class="photo olej-photo bg-m-olej-pejzaz-z-ryba has-img" role="img" style="aspect-ratio:821/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/pejzaz-z-ryba-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.pejzaz-z-ryba" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z rybą</h3>
@@ -744,8 +748,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-tatarakiem" data-price="80" data-section="olej" data-title="Pejzaż z tatarakiem">
-<div class="card-img"><div aria-label="Pejzaż z tatarakiem" class="photo olej-photo bg-m-olej-pejzaz-z-tatarakiem" role="img" style="aspect-ratio:900/897"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-tatarakiem" data-full="zasoby-w42/obrazy/olej/pejzaz-z-tatarakiem-full.jpg" data-price="80" data-section="olej" data-title="Pejzaż z tatarakiem">
+<div class="card-img"><div aria-label="Pejzaż z tatarakiem" class="photo olej-photo bg-m-olej-pejzaz-z-tatarakiem has-img" role="img" style="aspect-ratio:1000/996"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/pejzaz-z-tatarakiem-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.pejzaz-z-tatarakiem" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z tatarakiem</h3>
@@ -756,8 +760,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-krokusami" data-price="80" data-section="olej" data-title="Pejzaż z krokusami">
-<div class="card-img"><div aria-label="Pejzaż z krokusami" class="photo olej-photo bg-m-olej-pejzaz-z-krokusami" role="img" style="aspect-ratio:900/893"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-krokusami" data-full="zasoby-w42/obrazy/olej/pejzaz-z-krokusami-full.jpg" data-price="80" data-section="olej" data-title="Pejzaż z krokusami">
+<div class="card-img"><div aria-label="Pejzaż z krokusami" class="photo olej-photo bg-m-olej-pejzaz-z-krokusami has-img" role="img" style="aspect-ratio:1000/993"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/pejzaz-z-krokusami-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.pejzaz-z-krokusami" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z krokusami</h3>
@@ -768,8 +772,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-jablkiem-i" data-price="80" data-section="olej" data-title="Pejzaż z jabłkiem">
-<div class="card-img"><div aria-label="Pejzaż z jabłkiem" class="photo olej-photo bg-m-olej-pejzaz-z-jablkiem-i" role="img" style="aspect-ratio:770/900"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-jablkiem-i" data-full="zasoby-w42/obrazy/olej/pejzaz-z-jablkiem-i-full.jpg" data-price="80" data-section="olej" data-title="Pejzaż z jabłkiem">
+<div class="card-img"><div aria-label="Pejzaż z jabłkiem" class="photo olej-photo bg-m-olej-pejzaz-z-jablkiem-i has-img" role="img" style="aspect-ratio:856/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/pejzaz-z-jablkiem-i-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.pejzaz-z-jablkiem" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z jabłkiem</h3>
@@ -780,8 +784,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-jablkiem-ii" data-price="80" data-section="olej" data-title="Pejzaż z jabłkiem II">
-<div class="card-img"><div aria-label="Pejzaż z jabłkiem II" class="photo olej-photo bg-m-olej-pejzaz-z-jablkiem-ii" role="img" style="aspect-ratio:843/900"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-jablkiem-ii" data-full="zasoby-w42/obrazy/olej/pejzaz-z-jablkiem-ii-full.jpg" data-price="80" data-section="olej" data-title="Pejzaż z jabłkiem II">
+<div class="card-img"><div aria-label="Pejzaż z jabłkiem II" class="photo olej-photo bg-m-olej-pejzaz-z-jablkiem-ii has-img" role="img" style="aspect-ratio:936/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/pejzaz-z-jablkiem-ii-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.pejzaz-z-jablkiem-ii" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z jabłkiem II</h3>
@@ -792,8 +796,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-czosnkiem" data-price="80" data-section="olej" data-title="Pejzaż z czosnkiem">
-<div class="card-img"><div aria-label="Pejzaż z czosnkiem" class="photo olej-photo bg-m-olej-pejzaz-z-czosnkiem" role="img" style="aspect-ratio:773/900"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-z-czosnkiem" data-full="zasoby-w42/obrazy/olej/pejzaz-z-czosnkiem-full.jpg" data-price="80" data-section="olej" data-title="Pejzaż z czosnkiem">
+<div class="card-img"><div aria-label="Pejzaż z czosnkiem" class="photo olej-photo bg-m-olej-pejzaz-z-czosnkiem has-img" role="img" style="aspect-ratio:859/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/pejzaz-z-czosnkiem-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.pejzaz-z-czosnkiem" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z czosnkiem</h3>
@@ -804,8 +808,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-i-kukurydza" data-price="80" data-section="olej" data-title="Pejzaż z kukurydzą">
-<div class="card-img"><div aria-label="Pejzaż z kukurydzą" class="photo olej-photo bg-m-olej-pejzaz-i-kukurydza" role="img" style="aspect-ratio:769/900"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="pejzaz-i-kukurydza" data-full="zasoby-w42/obrazy/olej/pejzaz-i-kukurydza-full.jpg" data-price="80" data-section="olej" data-title="Pejzaż z kukurydzą">
+<div class="card-img"><div aria-label="Pejzaż z kukurydzą" class="photo olej-photo bg-m-olej-pejzaz-i-kukurydza has-img" role="img" style="aspect-ratio:855/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/pejzaz-i-kukurydza-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.pejzaz-z-kukurydza" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z kukurydzą</h3>
@@ -816,8 +820,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="uniwersytet-ekonomiczny-w-krakowie" data-price="80" data-section="olej" data-title="Uniwersytet Ekonomiczny w Krakowie">
-<div class="card-img"><div aria-label="Uniwersytet Ekonomiczny w Krakowie" class="photo olej-photo bg-m-olej-uniwersytet-ekonomiczny-w-krakowie" role="img" style="aspect-ratio:900/890"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="uniwersytet-ekonomiczny-w-krakowie" data-full="zasoby-w42/obrazy/olej/uniwersytet-ekonomiczny-w-krakowie-full.jpg" data-price="80" data-section="olej" data-title="Uniwersytet Ekonomiczny w Krakowie">
+<div class="card-img"><div aria-label="Uniwersytet Ekonomiczny w Krakowie" class="photo olej-photo bg-m-olej-uniwersytet-ekonomiczny-w-krakowie has-img" role="img" style="aspect-ratio:1000/989"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/uniwersytet-ekonomiczny-w-krakowie-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.uniwersytet-ekonomiczny-w-krakowie" role="link" tabindex="0" title="Otwórz kartę pracy">Uniwersytet Ekonomiczny w Krakowie</h3>
@@ -828,8 +832,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="wieza-babel" data-price="80" data-section="olej" data-title="Wieża Babel">
-<div class="card-img"><div aria-label="Wieża Babel" class="photo olej-photo bg-m-olej-wieza-babel" role="img" style="aspect-ratio:253/293"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="wieza-babel" data-full="zasoby-w42/obrazy/olej/wieza-babel-full.jpg" data-price="80" data-section="olej" data-title="Wieża Babel">
+<div class="card-img"><div aria-label="Wieża Babel" class="photo olej-photo bg-m-olej-wieza-babel has-img" role="img" style="aspect-ratio:253/293"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/wieza-babel-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.wieza-babel" role="link" tabindex="0" title="Otwórz kartę pracy">Wieża Babel</h3>
@@ -840,8 +844,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="krajobraz-z-zegarem" data-price="80" data-section="olej" data-title="Krajobraz z zegarem">
-<div class="card-img"><div aria-label="Krajobraz z zegarem" class="photo olej-photo bg-m-olej-krajobraz-z-zegarem" role="img" style="aspect-ratio:195/252"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="krajobraz-z-zegarem" data-full="zasoby-w42/obrazy/olej/krajobraz-z-zegarem-full.jpg" data-price="80" data-section="olej" data-title="Krajobraz z zegarem">
+<div class="card-img"><div aria-label="Krajobraz z zegarem" class="photo olej-photo bg-m-olej-krajobraz-z-zegarem has-img" role="img" style="aspect-ratio:195/252"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/krajobraz-z-zegarem-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.krajobraz-z-zegarem" role="link" tabindex="0" title="Otwórz kartę pracy">Krajobraz z zegarem</h3>
@@ -852,8 +856,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="krajobraz-z-tatarakiem" data-price="80" data-section="olej" data-title="Krajobraz z tatarakiem">
-<div class="card-img"><div aria-label="Krajobraz z tatarakiem" class="photo olej-photo bg-m-olej-krajobraz-z-tatarakiem" role="img" style="aspect-ratio:255/251"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="krajobraz-z-tatarakiem" data-full="zasoby-w42/obrazy/olej/krajobraz-z-tatarakiem-full.jpg" data-price="80" data-section="olej" data-title="Krajobraz z tatarakiem">
+<div class="card-img"><div aria-label="Krajobraz z tatarakiem" class="photo olej-photo bg-m-olej-krajobraz-z-tatarakiem has-img" role="img" style="aspect-ratio:255/251"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/krajobraz-z-tatarakiem-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.krajobraz-z-tatarakiem" role="link" tabindex="0" title="Otwórz kartę pracy">Krajobraz z tatarakiem</h3>
@@ -864,8 +868,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="bez-tytulu" data-price="80" data-section="olej" data-title="Bez tytułu">
-<div class="card-img"><div aria-label="Bez tytułu" class="photo olej-photo bg-m-olej-bez-tytulu" role="img" style="aspect-ratio:461/293"></div></div>
+</article><article class="card olej" data-demo-eur="80" data-filters="olej" data-id="bez-tytulu" data-full="zasoby-w42/obrazy/olej/bez-tytulu-full.jpg" data-price="80" data-section="olej" data-title="Bez tytułu">
+<div class="card-img"><div aria-label="Bez tytułu" class="photo olej-photo bg-m-olej-bez-tytulu has-img" role="img" style="aspect-ratio:461/293"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olej/bez-tytulu-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.olej">Olej</div>
 <h3 data-i18n="title.bez-tytulu" role="link" tabindex="0" title="Otwórz kartę pracy">Bez tytułu</h3>
@@ -878,8 +882,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </article></div></div></section><section class="sec shop-main" id="akwarela"><div aria-hidden="true" class="collage"><i class="bg-m-maki" style="left:0%;top:0%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-naparstnice" style="left:25%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr14-wierzba" style="left:50%;top:0%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr18-chata" style="left:75%;top:0%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-tatarakiem-plotno" style="left:0%;top:28%;width:25%;height:28%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-krokusami-plotno" style="left:75%;top:28%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-z-czosnkiem-plotno" style="left:25%;top:34%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-olej-pejzaz-i-kukurydza-plotno" style="left:50%;top:34%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr12-krakow-amonit" style="left:0%;top:56%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr24-sukiennice" style="left:75%;top:62%;width:25%;height:34%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr13-anioly" style="left:25%;top:74%;width:25%;height:48%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i><i class="bg-m-nr26-kosciol" style="left:50%;top:82%;width:25%;height:40%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);z-index:1"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.62));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.akwarela.kicker">Akwarela</p><h2 data-i18n="sec.akwarela.title">Pejzaże i miasta w akwareli</h2>
 <p class="lead-s" data-i18n="sec.akwarela.lead">Reprodukcje akwareli Marii — wierzba, rzeka, chata, abstrakcja — oraz arkusze z kredką: Kraków, motyle, anioły, sukiennice, kościół, ryby nad miastem.</p></div>
-<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr14-wierzba" data-price="35" data-section="akwarela" data-title="Wierzba">
-<div class="card-img"><div aria-label="Wierzba" class="photo bg-m-nr14-wierzba" role="img" style="aspect-ratio:617/900"></div></div>
+<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr14-wierzba" data-full="zasoby-w42/obrazy/nr14-wierzba-full.jpg" data-price="35" data-section="akwarela" data-title="Wierzba">
+<div class="card-img"><div aria-label="Wierzba" class="photo bg-m-nr14-wierzba has-img" role="img" style="aspect-ratio:685/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr14-wierzba-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 14</div>
 <h3 data-i18n="title.wierzba" role="link" tabindex="0" title="Otwórz kartę pracy">Wierzba</h3>
@@ -890,8 +894,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr15-rzeka" data-price="35" data-section="akwarela" data-title="Rzeka">
-<div class="card-img"><div aria-label="Rzeka" class="photo bg-m-nr15-rzeka" role="img" style="aspect-ratio:900/674"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr15-rzeka" data-full="zasoby-w42/obrazy/nr15-rzeka-full.jpg" data-price="35" data-section="akwarela" data-title="Rzeka">
+<div class="card-img"><div aria-label="Rzeka" class="photo bg-m-nr15-rzeka has-img" role="img" style="aspect-ratio:1000/749"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr15-rzeka-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 15</div>
 <h3 data-i18n="title.rzeka" role="link" tabindex="0" title="Otwórz kartę pracy">Rzeka</h3>
@@ -902,8 +906,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr18-chata" data-price="35" data-section="akwarela" data-title="Pejzaż z chatą">
-<div class="card-img"><div aria-label="Pejzaż z chatą" class="photo bg-m-nr18-chata" role="img" style="aspect-ratio:900/675"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr18-chata" data-full="zasoby-w42/obrazy/nr18-chata-full.jpg" data-price="35" data-section="akwarela" data-title="Pejzaż z chatą">
+<div class="card-img"><div aria-label="Pejzaż z chatą" class="photo bg-m-nr18-chata has-img" role="img" style="aspect-ratio:1000/750"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr18-chata-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 18</div>
 <h3 data-i18n="title.pejzaz-z-chata" role="link" tabindex="0" title="Otwórz kartę pracy">Pejzaż z chatą</h3>
@@ -914,8 +918,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr25-abstrakcja" data-price="35" data-section="akwarela" data-title="Abstrakcja">
-<div class="card-img"><div aria-label="Abstrakcja" class="photo bg-m-nr25-abstrakcja" role="img" style="aspect-ratio:900/894"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="nr25-abstrakcja" data-full="zasoby-w42/obrazy/nr25-abstrakcja-full.jpg" data-price="35" data-section="akwarela" data-title="Abstrakcja">
+<div class="card-img"><div aria-label="Abstrakcja" class="photo bg-m-nr25-abstrakcja has-img" role="img" style="aspect-ratio:957/951"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr25-abstrakcja-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 25</div>
 <h3 data-i18n="title.abstrakcja" role="link" tabindex="0" title="Otwórz kartę pracy">Abstrakcja</h3>
@@ -926,8 +930,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article></div><div class="akwarela-sub" id="akwarela-kredka"><p class="kicker" data-i18n="sec.kredka.kicker">Akwarela z kredką</p><h3 data-i18n="sec.kredka.title">Arkusze z kredką</h3><div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr12-krakow-amonit" data-price="35" data-section="akwarela" data-title="Kraków z amonitem">
-<div class="card-img"><div aria-label="Kraków z amonitem" class="photo bg-m-nr12-krakow-amonit" role="img" style="aspect-ratio:667/900"></div></div>
+</article></div><div class="akwarela-sub" id="akwarela-kredka"><p class="kicker" data-i18n="sec.kredka.kicker">Akwarela z kredką</p><h3 data-i18n="sec.kredka.title">Arkusze z kredką</h3><div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr12-krakow-amonit" data-full="zasoby-w42/obrazy/nr12-krakow-amonit-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Kraków z amonitem">
+<div class="card-img"><div aria-label="Kraków z amonitem" class="photo bg-m-nr12-krakow-amonit has-img" role="img" style="aspect-ratio:741/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr12-krakow-amonit-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 12</div>
 <h3 data-i18n="title.krakow-z-amonitem" role="link" tabindex="0" title="Otwórz kartę pracy">Kraków z amonitem</h3>
@@ -938,8 +942,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr24-sukiennice" data-price="35" data-section="akwarela" data-title="Sukiennice">
-<div class="card-img"><div aria-label="Sukiennice" class="photo bg-m-nr24-sukiennice" role="img" style="aspect-ratio:678/900"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr24-sukiennice" data-full="zasoby-w42/obrazy/nr24-sukiennice-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Sukiennice">
+<div class="card-img"><div aria-label="Sukiennice" class="photo bg-m-nr24-sukiennice has-img" role="img" style="aspect-ratio:754/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr24-sukiennice-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 24</div>
 <h3 data-i18n="title.sukiennice" role="link" tabindex="0" title="Otwórz kartę pracy">Sukiennice</h3>
@@ -950,8 +954,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr11-motyle" data-price="35" data-section="akwarela" data-title="Motyle nad miastem">
-<div class="card-img"><div aria-label="Motyle nad miastem" class="photo bg-m-nr11-motyle" role="img" style="aspect-ratio:671/900"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr11-motyle" data-full="zasoby-w42/obrazy/nr11-motyle-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Motyle nad miastem">
+<div class="card-img"><div aria-label="Motyle nad miastem" class="photo bg-m-nr11-motyle has-img" role="img" style="aspect-ratio:745/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr11-motyle-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 11</div>
 <h3 data-i18n="title.motyle-nad-miastem" role="link" tabindex="0" title="Otwórz kartę pracy">Motyle nad miastem</h3>
@@ -962,8 +966,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr13-anioly" data-price="35" data-section="akwarela" data-title="Anioły nad kopułami">
-<div class="card-img"><div aria-label="Anioły nad kopułami" class="photo bg-m-nr13-anioly" role="img" style="aspect-ratio:805/900"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr13-anioly" data-full="zasoby-w42/obrazy/nr13-anioly-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Anioły nad kopułami">
+<div class="card-img"><div aria-label="Anioły nad kopułami" class="photo bg-m-nr13-anioly has-img" role="img" style="aspect-ratio:894/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr13-anioly-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 13</div>
 <h3 data-i18n="title.anioly-nad-kopulami" role="link" tabindex="0" title="Otwórz kartę pracy">Anioły nad kopułami</h3>
@@ -974,8 +978,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr26-kosciol" data-price="35" data-section="akwarela" data-title="Kościół gotycki">
-<div class="card-img"><div aria-label="Kościół gotycki" class="photo bg-m-nr26-kosciol" role="img" style="aspect-ratio:605/900"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr26-kosciol" data-full="zasoby-w42/obrazy/nr26-kosciol-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Kościół gotycki">
+<div class="card-img"><div aria-label="Kościół gotycki" class="photo bg-m-nr26-kosciol has-img" role="img" style="aspect-ratio:673/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr26-kosciol-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 26</div>
 <h3 data-i18n="title.kosciol-gotycki" role="link" tabindex="0" title="Otwórz kartę pracy">Kościół gotycki</h3>
@@ -986,8 +990,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr16-ryby-chlodne" data-price="35" data-section="akwarela" data-title="Ryby nad miastem (wersja chłodna)">
-<div class="card-img"><div aria-label="Ryby nad miastem (wersja chłodna)" class="photo bg-m-nr16-ryby-chlodne" role="img" style="aspect-ratio:900/605"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr16-ryby-chlodne" data-full="zasoby-w42/obrazy/nr16-ryby-chlodne-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Ryby nad miastem (wersja chłodna)">
+<div class="card-img"><div aria-label="Ryby nad miastem (wersja chłodna)" class="photo bg-m-nr16-ryby-chlodne has-img" role="img" style="aspect-ratio:1000/672"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr16-ryby-chlodne-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 16</div>
 <h3 data-i18n="title.ryby-chlodne" role="link" tabindex="0" title="Otwórz kartę pracy">Ryby nad miastem (wersja chłodna)</h3>
@@ -998,8 +1002,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr17-ryby-cieple" data-price="35" data-section="akwarela" data-title="Ryby nad miastem (wersja ciepła)">
-<div class="card-img"><div aria-label="Ryby nad miastem (wersja ciepła)" class="photo bg-m-nr17-ryby-cieple" role="img" style="aspect-ratio:900/633"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="nr17-ryby-cieple" data-full="zasoby-w42/obrazy/nr17-ryby-cieple-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Ryby nad miastem (wersja ciepła)">
+<div class="card-img"><div aria-label="Ryby nad miastem (wersja ciepła)" class="photo bg-m-nr17-ryby-cieple has-img" role="img" style="aspect-ratio:1000/704"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/nr17-ryby-cieple-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge">nr 17</div>
 <h3 data-i18n="title.ryby-cieple" role="link" tabindex="0" title="Otwórz kartę pracy">Ryby nad miastem (wersja ciepła)</h3>
@@ -1010,8 +1014,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="akwarela-ryby-kredka" data-price="35" data-section="akwarela" data-title="Ryby">
-<div class="card-img"><div aria-label="Ryby" class="photo bg-m-akwarela-ryby-kredka" role="img" style="aspect-ratio:900/733"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela akwarela-kredka" data-id="akwarela-ryby-kredka" data-full="zasoby-w42/obrazy/akwarela-ryby-kredka-full.jpg" data-price="35" data-section="akwarela-kredka" data-title="Ryby">
+<div class="card-img"><div aria-label="Ryby" class="photo bg-m-akwarela-ryby-kredka has-img" role="img" style="aspect-ratio:1000/814"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/akwarela-ryby-kredka-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.studium">Studium</div>
 <h3 data-i18n="title.ryby" role="link" tabindex="0" title="Otwórz kartę pracy">Ryby</h3>
@@ -1024,8 +1028,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </article></div></div></div></section><section class="sec shop-main" id="akwarela-olowek"><div aria-hidden="true" class="collage"><i class="bg-m-dama-dworu" style="left:-4%;top:-8%;width:16%;height:70%;transform:rotate(-2deg);z-index:0"></i><i class="bg-m-cyprian" style="left:7%;top:0%;width:16%;height:80%;transform:rotate(0deg);z-index:1"></i><i class="bg-m-iza" style="left:18%;top:8%;width:16%;height:90%;transform:rotate(2deg);z-index:2"></i><i class="bg-m-krol-ignacy" style="left:29%;top:-8%;width:16%;height:100%;transform:rotate(3deg);z-index:3"></i><i class="bg-m-olowek-dostojnicy" style="left:40%;top:0%;width:16%;height:70%;transform:rotate(-2deg);z-index:0"></i><i class="bg-m-olowek-cztery-figury" style="left:51%;top:8%;width:16%;height:80%;transform:rotate(-2deg);z-index:1"></i><i class="bg-m-olowek-para" style="left:62%;top:-8%;width:16%;height:90%;transform:rotate(-3deg);z-index:2"></i><i class="bg-m-olowek-biegnacy" style="left:73%;top:0%;width:16%;height:100%;transform:rotate(2deg);z-index:3"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(28,18,16,.42),rgba(16,10,10,.55));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.teatr.kicker">Teatr · Iwona, księżniczka Burgunda</p><h2 data-i18n="sec.teatr.title">Kostiumy z Burgunda</h2>
 <p class="lead-s" data-i18n="sec.teatr.lead">Projekty kostiumów akwarelą i ołówkiem: Dama dworu, Cyprian, Iza, Król Ignacy. Osobne arkusze ołówkowe są niżej, w dziale rysunku.</p></div>
-<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="dama-dworu" data-price="35" data-section="akwarela-olowek" data-title="Dama dworu">
-<div class="card-img"><div aria-label="Dama dworu" class="photo bg-m-dama-dworu" role="img" style="aspect-ratio:628/900"></div></div>
+<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="dama-dworu" data-full="zasoby-w42/obrazy/dama-dworu-full.jpg" data-price="35" data-section="akwarela-olowek" data-title="Dama dworu">
+<div class="card-img"><div aria-label="Dama dworu" class="photo bg-m-dama-dworu has-img" role="img" style="aspect-ratio:698/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/dama-dworu-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.dama-dworu" role="link" tabindex="0" title="Otwórz kartę pracy">Dama dworu</h3>
@@ -1036,8 +1040,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="cyprian" data-price="35" data-section="akwarela-olowek" data-title="Cyprian">
-<div class="card-img"><div aria-label="Cyprian" class="photo bg-m-cyprian" role="img" style="aspect-ratio:629/900"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="cyprian" data-full="zasoby-w42/obrazy/cyprian-full.jpg" data-price="35" data-section="akwarela-olowek" data-title="Cyprian">
+<div class="card-img"><div aria-label="Cyprian" class="photo bg-m-cyprian has-img" role="img" style="aspect-ratio:699/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/cyprian-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.cyprian" role="link" tabindex="0" title="Otwórz kartę pracy">Cyprian</h3>
@@ -1048,8 +1052,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="iza" data-price="35" data-section="akwarela-olowek" data-title="Iza">
-<div class="card-img"><div aria-label="Iza" class="photo bg-m-iza" role="img" style="aspect-ratio:628/900"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="iza" data-full="zasoby-w42/obrazy/iza-full.jpg" data-price="35" data-section="akwarela-olowek" data-title="Iza">
+<div class="card-img"><div aria-label="Iza" class="photo bg-m-iza has-img" role="img" style="aspect-ratio:698/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/iza-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.iza" role="link" tabindex="0" title="Otwórz kartę pracy">Iza</h3>
@@ -1060,8 +1064,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="krol-ignacy" data-price="35" data-section="akwarela-olowek" data-title="Król Ignacy">
-<div class="card-img"><div aria-label="Król Ignacy" class="photo bg-m-krol-ignacy" role="img" style="aspect-ratio:645/900"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela-olowek akwarela" data-id="krol-ignacy" data-full="zasoby-w42/obrazy/krol-ignacy-full.jpg" data-price="35" data-section="akwarela-olowek" data-title="Król Ignacy">
+<div class="card-img"><div aria-label="Król Ignacy" class="photo bg-m-krol-ignacy has-img" role="img" style="aspect-ratio:717/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/krol-ignacy-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.krol-ignacy" role="link" tabindex="0" title="Otwórz kartę pracy">Król Ignacy</h3>
@@ -1074,8 +1078,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </article></div></div></section><section class="sec shop-main" id="monotypia"><div aria-hidden="true" class="collage"><i class="bg-m-maki" style="left:78%;top:9%;width:26%;height:26%;border-radius:50%;z-index:4;background-position:34% 51%"></i><i class="bg-m-naparstnice" style="left:0%;top:-8%;width:26%;height:26%;border-radius:50%;z-index:4;background-position:42% 23%"></i><i class="bg-m-nr14-wierzba" style="left:36%;top:62%;width:46%;height:46%;border-radius:50%;z-index:3;background-position:63% 21%"></i><i class="bg-m-nr18-chata" style="left:82%;top:45%;width:32%;height:32%;border-radius:50%;z-index:1;background-position:38% 76%"></i><i class="bg-m-olej-pejzaz-z-tatarakiem-plotno" style="left:64%;top:45%;width:46%;height:46%;border-radius:50%;z-index:3;background-position:25% 69%"></i><i class="bg-m-olej-pejzaz-z-krokusami-plotno" style="left:55%;top:15%;width:46%;height:46%;border-radius:50%;z-index:4;background-position:54% 22%"></i><i class="bg-m-olej-pejzaz-z-czosnkiem-plotno" style="left:12%;top:-7%;width:46%;height:46%;border-radius:50%;z-index:4;background-position:74% 78%"></i><i class="bg-m-olej-pejzaz-i-kukurydza-plotno" style="left:5%;top:16%;width:46%;height:46%;border-radius:50%;z-index:4;background-position:68% 66%"></i><i class="bg-m-maki" style="left:11%;top:6%;width:32%;height:32%;border-radius:50%;z-index:0;background-position:32% 25%"></i><i class="bg-m-naparstnice" style="left:81%;top:66%;width:38%;height:38%;border-radius:50%;z-index:3;background-position:68% 39%"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(20,30,16,.38),rgba(12,20,10,.52));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.mono.kicker">Monotypia z akwarelą</p><h2 data-i18n="sec.mono.title">Maki i naparstnice</h2>
 <p class="lead-s" data-i18n="sec.mono.lead">Odbitki liści połączone z akwarelą — zielnik Marii, pokrewny olejowym tatarakom, krokusom i czosnkowi.</p></div>
-<div class="grid-2"><article class="card" data-demo-eur="50" data-filters="akwarela grafika monotypia" data-id="maki" data-price="50" data-section="monotypia" data-title="Maki">
-<div class="card-img"><div aria-label="Maki" class="photo bg-m-maki" role="img" style="aspect-ratio:613/900"></div></div>
+<div class="grid-2"><article class="card" data-demo-eur="50" data-filters="akwarela grafika monotypia" data-id="maki" data-full="zasoby-w42/obrazy/maki-full.jpg" data-price="50" data-section="monotypia" data-title="Maki">
+<div class="card-img"><div aria-label="Maki" class="photo bg-m-maki has-img" role="img" style="aspect-ratio:681/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/maki-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.zielnik">Zielnik</div>
 <h3 data-i18n="title.maki" role="link" tabindex="0" title="Otwórz kartę pracy">Maki</h3>
@@ -1086,8 +1090,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="50" data-filters="akwarela grafika monotypia" data-id="naparstnice" data-price="50" data-section="monotypia" data-title="Naparstnice">
-<div class="card-img"><div aria-label="Naparstnice" class="photo bg-m-naparstnice" role="img" style="aspect-ratio:610/900"></div></div>
+</article><article class="card" data-demo-eur="50" data-filters="akwarela grafika monotypia" data-id="naparstnice" data-full="zasoby-w42/obrazy/naparstnice-full.jpg" data-price="50" data-section="monotypia" data-title="Naparstnice">
+<div class="card-img"><div aria-label="Naparstnice" class="photo bg-m-naparstnice has-img" role="img" style="aspect-ratio:678/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/naparstnice-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.zielnik">Zielnik</div>
 <h3 data-i18n="title.naparstnice" role="link" tabindex="0" title="Otwórz kartę pracy">Naparstnice</h3>
@@ -1100,8 +1104,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </article></div></div></section><section class="sec shop-main" id="mieszana"><div aria-hidden="true" class="collage"><i class="bg-m-spirala" style="left:18%;top:49%;width:28%;height:64%;transform:rotate(9deg);z-index:1;clip-path:polygon(0% 4%,10% 9%,20% 4%,30% 8%,40% 6%,50% 2%,60% 5%,70% 10%,80% 9%,90% 8%,100% 98%,90% 95%,80% 100%,70% 100%,60% 99%,50% 97%,40% 100%,30% 100%,20% 100%,10% 98%);background-position:67% 15%"></i><i class="bg-m-brama" style="left:37%;top:67%;width:24%;height:26%;transform:rotate(-11deg);z-index:2;clip-path:polygon(0% 10%,10% 8%,20% 1%,30% 8%,40% 0%,50% 0%,60% 4%,70% 0%,80% 8%,90% 1%,100% 97%,90% 91%,80% 100%,70% 91%,60% 92%,50% 99%,40% 100%,30% 97%,20% 100%,10% 96%);background-position:45% 59%"></i><i class="bg-m-nr25-abstrakcja" style="left:22%;top:68%;width:34%;height:64%;transform:rotate(-17deg);z-index:3;clip-path:polygon(0% 7%,10% 2%,20% 6%,30% 7%,40% 5%,50% 6%,60% 10%,70% 0%,80% 4%,90% 4%,100% 100%,90% 100%,80% 90%,70% 90%,60% 96%,50% 100%,40% 97%,30% 96%,20% 92%,10% 95%);background-position:56% 48%"></i><i class="bg-m-olej-ulica-ze-slimakiem-plotno" style="left:12%;top:5%;width:20%;height:56%;transform:rotate(-16deg);z-index:4;clip-path:polygon(0% 5%,10% 9%,20% 5%,30% 8%,40% 0%,50% 4%,60% 0%,70% 0%,80% 10%,90% 1%,100% 98%,90% 100%,80% 94%,70% 98%,60% 100%,50% 91%,40% 100%,30% 99%,20% 100%,10% 99%);background-position:80% 78%"></i><i class="bg-m-olej-pejzaz-z-ryba-plotno" style="left:1%;top:-11%;width:34%;height:48%;transform:rotate(-18deg);z-index:0;clip-path:polygon(0% 4%,10% 0%,20% 8%,30% 4%,40% 3%,50% 10%,60% 2%,70% 2%,80% 0%,90% 3%,100% 90%,90% 92%,80% 94%,70% 100%,60% 92%,50% 100%,40% 94%,30% 100%,20% 97%,10% 98%);background-position:35% 82%"></i><i class="bg-m-spirala" style="left:52%;top:62%;width:20%;height:64%;transform:rotate(-1deg);z-index:3;clip-path:polygon(0% 6%,10% 3%,20% 8%,30% 10%,40% 8%,50% 0%,60% 9%,70% 4%,80% 4%,90% 4%,100% 96%,90% 94%,80% 95%,70% 100%,60% 91%,50% 91%,40% 93%,30% 100%,20% 98%,10% 94%);background-position:15% 39%"></i><i class="bg-m-brama" style="left:10%;top:17%;width:40%;height:48%;transform:rotate(9deg);z-index:0;clip-path:polygon(0% 2%,10% 3%,20% 0%,30% 8%,40% 0%,50% 0%,60% 6%,70% 8%,80% 10%,90% 0%,100% 98%,90% 92%,80% 99%,70% 90%,60% 93%,50% 92%,40% 92%,30% 98%,20% 93%,10% 91%);background-position:68% 63%"></i><i class="bg-m-nr25-abstrakcja" style="left:3%;top:45%;width:40%;height:26%;transform:rotate(4deg);z-index:2;clip-path:polygon(0% 10%,10% 2%,20% 6%,30% 0%,40% 6%,50% 0%,60% 2%,70% 5%,80% 6%,90% 7%,100% 93%,90% 90%,80% 93%,70% 92%,60% 92%,50% 99%,40% 91%,30% 100%,20% 93%,10% 93%);background-position:27% 15%"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.62));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.miesz.kicker">Technika mieszana</p><h2 data-i18n="sec.miesz.title">Spirala i Brama w ofercie</h2>
 <p class="lead-s" data-i18n="sec.miesz.lead">Te same oryginały, które otwierają stronę — wycięte i wyprostowane zdjęcia prac Marii.</p></div>
-<div class="grid-2"><article class="card" data-demo-eur="80" data-filters="mieszana" data-id="spirala" data-price="80" data-section="mieszana" data-title="Spirala">
-<div class="card-img"><div aria-label="Spirala" class="photo bg-m-spirala" role="img" style="aspect-ratio:900/620"></div></div>
+<div class="grid-2"><article class="card" data-demo-eur="80" data-filters="mieszana" data-id="spirala" data-full="zasoby-w42/obrazy/spirala-full.jpg" data-price="80" data-section="mieszana" data-title="Spirala">
+<div class="card-img"><div aria-label="Spirala" class="photo bg-m-spirala has-img" role="img" style="aspect-ratio:1000/689"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/spirala-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.oryginal">Oryginał</div>
 <h3 data-i18n="title.spirala" role="link" tabindex="0" title="Otwórz kartę pracy">Spirala</h3>
@@ -1112,8 +1116,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="80" data-filters="mieszana" data-id="brama" data-price="80" data-section="mieszana" data-title="Brama">
-<div class="card-img"><div aria-label="Brama" class="photo bg-m-brama" role="img" style="aspect-ratio:900/786"></div></div>
+</article><article class="card" data-demo-eur="80" data-filters="mieszana" data-id="brama" data-full="zasoby-w42/obrazy/brama-full.jpg" data-price="80" data-section="mieszana" data-title="Brama">
+<div class="card-img"><div aria-label="Brama" class="photo bg-m-brama has-img" role="img" style="aspect-ratio:1000/873"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/brama-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.oryginal">Oryginał</div>
 <h3 data-i18n="title.brama" role="link" tabindex="0" title="Otwórz kartę pracy">Brama</h3>
@@ -1126,8 +1130,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </article></div></div></section><section class="sec shop-main" id="zima"><div aria-hidden="true" class="collage"><i class="bg-m-zima-slimak" style="left:4%;top:74%;width:28%;height:64%;transform:rotate(-7deg);z-index:4;clip-path:polygon(0% 2%,10% 10%,20% 7%,30% 4%,40% 8%,50% 3%,60% 8%,70% 4%,80% 9%,90% 8%,100% 98%,90% 98%,80% 100%,70% 100%,60% 98%,50% 100%,40% 95%,30% 99%,20% 96%,10% 94%);background-position:46% 41%"></i><i class="bg-m-zima-zurawie" style="left:37%;top:35%;width:40%;height:26%;transform:rotate(-6deg);z-index:3;clip-path:polygon(0% 0%,10% 5%,20% 5%,30% 7%,40% 0%,50% 4%,60% 7%,70% 3%,80% 3%,90% 0%,100% 100%,90% 100%,80% 90%,70% 100%,60% 100%,50% 96%,40% 100%,30% 92%,20% 100%,10% 97%);background-position:85% 45%"></i><i class="bg-m-zima-ryby" style="left:74%;top:64%;width:46%;height:56%;transform:rotate(16deg);z-index:0;clip-path:polygon(0% 0%,10% 10%,20% 5%,30% 9%,40% 2%,50% 5%,60% 0%,70% 2%,80% 0%,90% 9%,100% 90%,90% 99%,80% 95%,70% 100%,60% 98%,50% 100%,40% 93%,30% 92%,20% 93%,10% 92%);background-position:58% 36%"></i><i class="bg-m-zima-auto" style="left:9%;top:46%;width:40%;height:64%;transform:rotate(0deg);z-index:0;clip-path:polygon(0% 10%,10% 0%,20% 0%,30% 2%,40% 0%,50% 3%,60% 3%,70% 0%,80% 3%,90% 6%,100% 98%,90% 91%,80% 98%,70% 97%,60% 100%,50% 95%,40% 100%,30% 90%,20% 94%,10% 93%);background-position:71% 44%"></i><i class="bg-m-zima-koparka" style="left:7%;top:-2%;width:24%;height:48%;transform:rotate(-2deg);z-index:2;clip-path:polygon(0% 0%,10% 3%,20% 6%,30% 8%,40% 9%,50% 3%,60% 8%,70% 4%,80% 1%,90% 0%,100% 90%,90% 97%,80% 100%,70% 100%,60% 96%,50% 94%,40% 90%,30% 91%,20% 90%,10% 97%);background-position:65% 23%"></i><i class="bg-m-bajkowa-zima" style="left:-2%;top:6%;width:24%;height:64%;transform:rotate(10deg);z-index:3;clip-path:polygon(0% 4%,10% 1%,20% 0%,30% 7%,40% 4%,50% 5%,60% 10%,70% 4%,80% 0%,90% 5%,100% 94%,90% 94%,80% 98%,70% 100%,60% 92%,50% 100%,40% 93%,30% 100%,20% 98%,10% 94%);background-position:37% 17%"></i><i class="bg-m-zima-slimak" style="left:-8%;top:7%;width:46%;height:32%;transform:rotate(18deg);z-index:3;clip-path:polygon(0% 6%,10% 0%,20% 1%,30% 10%,40% 0%,50% 1%,60% 8%,70% 4%,80% 4%,90% 6%,100% 97%,90% 92%,80% 100%,70% 100%,60% 95%,50% 100%,40% 99%,30% 93%,20% 100%,10% 96%);background-position:45% 55%"></i><i class="bg-m-zima-zurawie" style="left:20%;top:56%;width:20%;height:56%;transform:rotate(11deg);z-index:0;clip-path:polygon(0% 3%,10% 10%,20% 4%,30% 7%,40% 1%,50% 9%,60% 1%,70% 4%,80% 10%,90% 6%,100% 92%,90% 96%,80% 100%,70% 92%,60% 100%,50% 95%,40% 99%,30% 97%,20% 92%,10% 100%);background-position:25% 84%"></i><i class="bg-m-zima-ryby" style="left:15%;top:11%;width:34%;height:40%;transform:rotate(-7deg);z-index:0;clip-path:polygon(0% 0%,10% 6%,20% 1%,30% 10%,40% 5%,50% 7%,60% 4%,70% 1%,80% 2%,90% 5%,100% 90%,90% 94%,80% 99%,70% 94%,60% 100%,50% 90%,40% 92%,30% 94%,20% 100%,10% 94%);background-position:68% 36%"></i><i class="bg-m-zima-auto" style="left:65%;top:54%;width:34%;height:56%;transform:rotate(-8deg);z-index:4;clip-path:polygon(0% 8%,10% 9%,20% 5%,30% 0%,40% 10%,50% 9%,60% 6%,70% 10%,80% 10%,90% 0%,100% 100%,90% 91%,80% 98%,70% 100%,60% 91%,50% 100%,40% 100%,30% 94%,20% 94%,10% 100%);background-position:24% 15%"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(20,28,40,.42),rgba(8,12,20,.58));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.zima.kicker">Ilustracje książkowe</p><h2 data-i18n="sec.zima.title">Bajkowa zima</h2>
 <p class="lead-s" data-i18n="sec.zima.lead">Akwarele i tusz z książki dla dzieci: ślimak i walec, żurawie, ryby pod lodem, pomarańczowe auto, koparka.</p></div>
-<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-slimak" data-price="35" data-section="zima" data-title="Ślimak i walec">
-<div class="card-img"><div aria-label="Ślimak i walec" class="photo bg-m-zima-slimak" role="img" style="aspect-ratio:900/865"></div></div>
+<div class="grid"><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-slimak" data-full="zasoby-w42/obrazy/zima-slimak-full.jpg" data-price="35" data-section="zima" data-title="Ślimak i walec">
+<div class="card-img"><div aria-label="Ślimak i walec" class="photo bg-m-zima-slimak has-img" role="img" style="aspect-ratio:1000/961"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/zima-slimak-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.dzieci">Dla dzieci</div>
 <h3 data-i18n="title.slimak-i-walec" role="link" tabindex="0" title="Otwórz kartę pracy">Ślimak i walec</h3>
@@ -1138,8 +1142,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-zurawie" data-price="35" data-section="zima" data-title="Żurawie za oknem">
-<div class="card-img"><div aria-label="Żurawie za oknem" class="photo bg-m-zima-zurawie" role="img" style="aspect-ratio:900/893"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-zurawie" data-full="zasoby-w42/obrazy/zima-zurawie-full.jpg" data-price="35" data-section="zima" data-title="Żurawie za oknem">
+<div class="card-img"><div aria-label="Żurawie za oknem" class="photo bg-m-zima-zurawie has-img" role="img" style="aspect-ratio:1000/992"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/zima-zurawie-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.dzieci">Dla dzieci</div>
 <h3 data-i18n="title.zurawie-za-oknem" role="link" tabindex="0" title="Otwórz kartę pracy">Żurawie za oknem</h3>
@@ -1150,8 +1154,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-ryby" data-price="35" data-section="zima" data-title="Ryby pod lodem">
-<div class="card-img"><div aria-label="Ryby pod lodem" class="photo bg-m-zima-ryby" role="img" style="aspect-ratio:900/868"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-ryby" data-full="zasoby-w42/obrazy/zima-ryby-full.jpg" data-price="35" data-section="zima" data-title="Ryby pod lodem">
+<div class="card-img"><div aria-label="Ryby pod lodem" class="photo bg-m-zima-ryby has-img" role="img" style="aspect-ratio:1000/965"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/zima-ryby-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.dzieci">Dla dzieci</div>
 <h3 data-i18n="title.ryby-pod-lodem" role="link" tabindex="0" title="Otwórz kartę pracy">Ryby pod lodem</h3>
@@ -1162,8 +1166,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-auto" data-price="35" data-section="zima" data-title="Pomarańczowe auto">
-<div class="card-img"><div aria-label="Pomarańczowe auto" class="photo bg-m-zima-auto" role="img" style="aspect-ratio:900/867"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-auto" data-full="zasoby-w42/obrazy/zima-auto-full.jpg" data-price="35" data-section="zima" data-title="Pomarańczowe auto">
+<div class="card-img"><div aria-label="Pomarańczowe auto" class="photo bg-m-zima-auto has-img" role="img" style="aspect-ratio:1000/964"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/zima-auto-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.dzieci">Dla dzieci</div>
 <h3 data-i18n="title.pomaranczowe-auto" role="link" tabindex="0" title="Otwórz kartę pracy">Pomarańczowe auto</h3>
@@ -1174,8 +1178,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-koparka" data-price="35" data-section="zima" data-title="Koparka">
-<div class="card-img"><div aria-label="Koparka" class="photo bg-m-zima-koparka" role="img" style="aspect-ratio:900/885"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="zima-koparka" data-full="zasoby-w42/obrazy/zima-koparka-full.jpg" data-price="35" data-section="zima" data-title="Koparka">
+<div class="card-img"><div aria-label="Koparka" class="photo bg-m-zima-koparka has-img" role="img" style="aspect-ratio:1000/983"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/zima-koparka-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.dzieci">Dla dzieci</div>
 <h3 data-i18n="title.koparka" role="link" tabindex="0" title="Otwórz kartę pracy">Koparka</h3>
@@ -1186,8 +1190,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="bajkowa-zima" data-price="35" data-section="zima" data-title="Bajkowa zima">
-<div class="card-img"><div aria-label="Bajkowa zima" class="photo bg-m-bajkowa-zima" role="img" style="aspect-ratio:900/885"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="akwarela" data-id="bajkowa-zima" data-full="zasoby-w42/obrazy/bajkowa-zima-full.jpg" data-price="35" data-section="zima" data-title="Bajkowa zima">
+<div class="card-img"><div aria-label="Bajkowa zima" class="photo bg-m-bajkowa-zima has-img" role="img" style="aspect-ratio:1000/983"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/bajkowa-zima-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.dzieci">Dla dzieci</div>
 <h3 data-i18n="title.bajkowa-zima" role="link" tabindex="0" title="Otwórz kartę pracy">Bajkowa zima</h3>
@@ -1200,8 +1204,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </article></div></div></section><section class="sec shop-main" id="ceramika"><div aria-hidden="true" class="collage"><i class="bg-m-ceramika-ryba" style="left:-7%;top:14%;width:26%;height:26%;border-radius:50%;z-index:3;background-position:49% 25%"></i><i class="bg-m-ceramika-miasto-kot" style="left:-4%;top:67%;width:38%;height:38%;border-radius:50%;z-index:3;background-position:68% 59%"></i><i class="bg-m-ceramika-koszyk" style="left:30%;top:28%;width:38%;height:38%;border-radius:50%;z-index:2;background-position:42% 39%"></i><i class="bg-m-akwarela-ryby-kredka" style="left:23%;top:36%;width:38%;height:38%;border-radius:50%;z-index:2;background-position:51% 67%"></i><i class="bg-m-nr16-ryby-chlodne" style="left:59%;top:22%;width:38%;height:38%;border-radius:50%;z-index:3;background-position:20% 30%"></i><i class="bg-m-olej-pejzaz-z-ryba-plotno" style="left:72%;top:49%;width:26%;height:26%;border-radius:50%;z-index:3;background-position:35% 69%"></i><i class="bg-m-ceramika-ryba" style="left:65%;top:9%;width:46%;height:46%;border-radius:50%;z-index:2;background-position:44% 63%"></i><i class="bg-m-ceramika-miasto-kot" style="left:82%;top:21%;width:32%;height:32%;border-radius:50%;z-index:3;background-position:53% 39%"></i><i class="bg-m-ceramika-koszyk" style="left:-2%;top:0%;width:32%;height:32%;border-radius:50%;z-index:1;background-position:26% 33%"></i><i class="bg-m-akwarela-ryby-kredka" style="left:53%;top:67%;width:32%;height:32%;border-radius:50%;z-index:3;background-position:43% 69%"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(8,28,32,.45),rgba(6,16,20,.6));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.cer.kicker">Ceramika</p><h2 data-i18n="sec.cer.title">Ryba, miasto i koszyk</h2>
 <p class="lead-s" data-i18n="sec.cer.lead">Szkliwione płytki i naczynia Marii — ryba, miasto z kotem, koszyk. Reprodukcje i dokumentacja form.</p></div>
-<div class="grid-3"><article class="card" data-demo-eur="50" data-filters="ceramika" data-id="ceramika-ryba" data-price="50" data-section="ceramika" data-title="Ryba">
-<div class="card-img"><div aria-label="Ryba" class="photo bg-m-ceramika-ryba" role="img" style="aspect-ratio:900/468"></div></div>
+<div class="grid-3"><article class="card" data-demo-eur="50" data-filters="ceramika" data-id="ceramika-ryba" data-full="zasoby-w42/obrazy/ceramika-ryba-full.jpg" data-price="50" data-section="ceramika" data-title="Ryba">
+<div class="card-img"><div aria-label="Ryba" class="photo bg-m-ceramika-ryba has-img" role="img" style="aspect-ratio:1000/519"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/ceramika-ryba-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.ceramika">Ceramika</div>
 <h3 data-i18n="title.ryba" role="link" tabindex="0" title="Otwórz kartę pracy">Ryba</h3>
@@ -1212,8 +1216,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="50" data-filters="ceramika" data-id="ceramika-miasto-kot" data-price="50" data-section="ceramika" data-title="Miasto i kot">
-<div class="card-img"><div aria-label="Miasto i kot" class="photo bg-m-ceramika-miasto-kot" role="img" style="aspect-ratio:900/675"></div></div>
+</article><article class="card" data-demo-eur="50" data-filters="ceramika" data-id="ceramika-miasto-kot" data-full="zasoby-w42/obrazy/ceramika-miasto-kot-full.jpg" data-price="50" data-section="ceramika" data-title="Miasto i kot">
+<div class="card-img"><div aria-label="Miasto i kot" class="photo bg-m-ceramika-miasto-kot has-img" role="img" style="aspect-ratio:1000/750"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/ceramika-miasto-kot-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.ceramika">Ceramika</div>
 <h3 data-i18n="title.miasto-i-kot" role="link" tabindex="0" title="Otwórz kartę pracy">Miasto i kot</h3>
@@ -1224,8 +1228,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="50" data-filters="ceramika" data-id="ceramika-koszyk" data-price="50" data-section="ceramika" data-title="Koszyk">
-<div class="card-img"><div aria-label="Koszyk" class="photo bg-m-ceramika-koszyk" role="img" style="aspect-ratio:636/900"></div></div>
+</article><article class="card" data-demo-eur="50" data-filters="ceramika" data-id="ceramika-koszyk" data-full="zasoby-w42/obrazy/ceramika-koszyk-full.jpg" data-price="50" data-section="ceramika" data-title="Koszyk">
+<div class="card-img"><div aria-label="Koszyk" class="photo bg-m-ceramika-koszyk has-img" role="img" style="aspect-ratio:706/1000"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/ceramika-koszyk-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.ceramika">Ceramika</div>
 <h3 data-i18n="title.koszyk" role="link" tabindex="0" title="Otwórz kartę pracy">Koszyk</h3>
@@ -1238,8 +1242,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div>
 </article></div></div></section><section class="sec shop-main" id="olowek"><div aria-hidden="true" class="collage"><i class="bg-m-olowek-dostojnicy" style="left:13%;top:44%;width:28%;height:52%;transform:rotate(7deg);z-index:0;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:60% 46%;border:10px solid #f7f1e6"></i><i class="bg-m-olowek-cztery-figury" style="left:68%;top:51%;width:28%;height:52%;transform:rotate(-1deg);z-index:1;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:39% 20%;border:10px solid #f7f1e6"></i><i class="bg-m-olowek-biegnacy" style="left:18%;top:49%;width:40%;height:62%;transform:rotate(-7deg);z-index:2;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:48% 44%;border:10px solid #f7f1e6"></i><i class="bg-m-olowek-para" style="left:65%;top:33%;width:22%;height:44%;transform:rotate(-3deg);z-index:3;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:38% 75%;border:10px solid #f7f1e6"></i><i class="bg-m-perspektywa-jablko" style="left:6%;top:69%;width:28%;height:36%;transform:rotate(-1deg);z-index:4;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:77% 77%;border:10px solid #f7f1e6"></i><i class="bg-m-olowek-dostojnicy" style="left:-5%;top:15%;width:22%;height:36%;transform:rotate(0deg);z-index:0;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:53% 22%;border:10px solid #f7f1e6"></i><i class="bg-m-olowek-cztery-figury" style="left:38%;top:30%;width:22%;height:44%;transform:rotate(-6deg);z-index:1;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:76% 36%;border:10px solid #f7f1e6"></i><i class="bg-m-olowek-biegnacy" style="left:15%;top:33%;width:22%;height:52%;transform:rotate(0deg);z-index:2;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:76% 34%;border:10px solid #f7f1e6"></i><i class="bg-m-olowek-para" style="left:58%;top:56%;width:22%;height:36%;transform:rotate(0deg);z-index:3;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:32% 63%;border:10px solid #f7f1e6"></i><i class="bg-m-perspektywa-jablko" style="left:34%;top:58%;width:22%;height:52%;transform:rotate(-5deg);z-index:4;box-shadow:0 8px 0 #f3ead8, 0 14px 28px rgba(0,0,0,.28);background-position:66% 49%;border:10px solid #f7f1e6"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(28,18,16,.42),rgba(16,10,10,.55));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.olow.kicker">Rysunek ołówkiem</p><h2 data-i18n="sec.olow.title">Arkusze kostiumów</h2>
 <p class="lead-s" data-i18n="sec.olow.lead">Ołówkowe plansze teatralne: Dostojnicy, cztery postacie, biegnący (arkusz zbliżony do «Żebraków»), para z cylindrami. Osobno — rysunek tuszem «Jabłko-brama».</p></div>
-<div class="grid"><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-dostojnicy" data-price="35" data-section="olowek" data-title="Dostojnicy">
-<div class="card-img"><div aria-label="Dostojnicy" class="photo bg-m-olowek-dostojnicy" role="img" style="aspect-ratio:900/635"></div></div>
+<div class="grid"><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-dostojnicy" data-full="zasoby-w42/obrazy/olowek-dostojnicy-full.jpg" data-price="35" data-section="olowek" data-title="Dostojnicy">
+<div class="card-img"><div aria-label="Dostojnicy" class="photo bg-m-olowek-dostojnicy has-img" role="img" style="aspect-ratio:1000/706"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olowek-dostojnicy-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.dostojnicy" role="link" tabindex="0" title="Otwórz kartę pracy">Dostojnicy</h3>
@@ -1250,8 +1254,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-cztery-figury" data-price="35" data-section="olowek" data-title="Cztery postacie">
-<div class="card-img"><div aria-label="Cztery postacie" class="photo bg-m-olowek-cztery-figury" role="img" style="aspect-ratio:900/648"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-cztery-figury" data-full="zasoby-w42/obrazy/olowek-cztery-figury-full.jpg" data-price="35" data-section="olowek" data-title="Cztery postacie">
+<div class="card-img"><div aria-label="Cztery postacie" class="photo bg-m-olowek-cztery-figury has-img" role="img" style="aspect-ratio:1000/720"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olowek-cztery-figury-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.cztery-postacie" role="link" tabindex="0" title="Otwórz kartę pracy">Cztery postacie</h3>
@@ -1262,8 +1266,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-biegnacy" data-price="35" data-section="olowek" data-title="Biegnący">
-<div class="card-img"><div aria-label="Biegnący" class="photo bg-m-olowek-biegnacy" role="img" style="aspect-ratio:900/644"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-biegnacy" data-full="zasoby-w42/obrazy/olowek-biegnacy-full.jpg" data-price="35" data-section="olowek" data-title="Biegnący">
+<div class="card-img"><div aria-label="Biegnący" class="photo bg-m-olowek-biegnacy has-img" role="img" style="aspect-ratio:1000/715"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olowek-biegnacy-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.biegnacy" role="link" tabindex="0" title="Otwórz kartę pracy">Biegnący</h3>
@@ -1274,8 +1278,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-para" data-price="35" data-section="olowek" data-title="Para z cylindrami">
-<div class="card-img"><div aria-label="Para z cylindrami" class="photo bg-m-olowek-para" role="img" style="aspect-ratio:900/655"></div></div>
+</article><article class="card" data-demo-eur="35" data-filters="olowek" data-id="olowek-para" data-full="zasoby-w42/obrazy/olowek-para-full.jpg" data-price="35" data-section="olowek" data-title="Para z cylindrami">
+<div class="card-img"><div aria-label="Para z cylindrami" class="photo bg-m-olowek-para has-img" role="img" style="aspect-ratio:1000/728"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/olowek-para-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.teatr">Teatr</div>
 <h3 data-i18n="title.para-z-cylindrami" role="link" tabindex="0" title="Otwórz kartę pracy">Para z cylindrami</h3>
@@ -1290,8 +1294,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 </div></section><section class="sec sec-rysunki shop-main" id="rysunki"><div aria-hidden="true" class="collage"><i class="bg-m-rys-galeria-z-jablkami-i-zegarami-kolor" style="left:79%;top:56%;width:46%;height:26%;transform:rotate(-12deg);z-index:0;clip-path:polygon(0% 4%,10% 5%,20% 0%,30% 8%,40% 10%,50% 6%,60% 4%,70% 7%,80% 2%,90% 6%,100% 98%,90% 94%,80% 94%,70% 100%,60% 91%,50% 100%,40% 96%,30% 90%,20% 97%,10% 93%);background-position:48% 58%"></i><i class="bg-m-rys-korytarz-z-zegarami-kolor" style="left:43%;top:21%;width:34%;height:64%;transform:rotate(14deg);z-index:4;clip-path:polygon(0% 0%,10% 2%,20% 2%,30% 3%,40% 5%,50% 2%,60% 0%,70% 0%,80% 3%,90% 3%,100% 91%,90% 100%,80% 93%,70% 93%,60% 98%,50% 94%,40% 90%,30% 100%,20% 95%,10% 100%);background-position:56% 33%"></i><i class="bg-m-rys-biala-hala-z-drzewami-kolor" style="left:24%;top:65%;width:28%;height:64%;transform:rotate(-13deg);z-index:2;clip-path:polygon(0% 5%,10% 7%,20% 5%,30% 9%,40% 0%,50% 2%,60% 8%,70% 2%,80% 9%,90% 0%,100% 92%,90% 100%,80% 95%,70% 96%,60% 96%,50% 93%,40% 97%,30% 100%,20% 98%,10% 94%);background-position:71% 23%"></i><i class="bg-m-rys-szachy-w-kolumnadzie-kolor" style="left:73%;top:30%;width:34%;height:64%;transform:rotate(17deg);z-index:2;clip-path:polygon(0% 2%,10% 8%,20% 0%,30% 9%,40% 10%,50% 8%,60% 2%,70% 9%,80% 5%,90% 9%,100% 92%,90% 100%,80% 96%,70% 92%,60% 95%,50% 100%,40% 100%,30% 98%,20% 100%,10% 100%);background-position:77% 76%"></i><i class="bg-m-rys-jablko-z-lukiem-kolor" style="left:2%;top:72%;width:40%;height:40%;transform:rotate(-12deg);z-index:4;clip-path:polygon(0% 2%,10% 2%,20% 9%,30% 9%,40% 3%,50% 10%,60% 10%,70% 10%,80% 8%,90% 0%,100% 97%,90% 97%,80% 98%,70% 91%,60% 93%,50% 100%,40% 100%,30% 99%,20% 99%,10% 100%);background-position:45% 46%"></i><i class="bg-m-rys-galeria-z-jablkami-i-zegarami" style="left:12%;top:15%;width:34%;height:64%;transform:rotate(-7deg);z-index:0;clip-path:polygon(0% 2%,10% 2%,20% 0%,30% 5%,40% 5%,50% 5%,60% 10%,70% 7%,80% 0%,90% 8%,100% 98%,90% 95%,80% 100%,70% 99%,60% 100%,50% 99%,40% 100%,30% 90%,20% 99%,10% 94%);background-position:39% 52%"></i><i class="bg-m-rys-korytarz-z-zegarami" style="left:59%;top:65%;width:28%;height:40%;transform:rotate(-8deg);z-index:1;clip-path:polygon(0% 0%,10% 4%,20% 5%,30% 2%,40% 10%,50% 2%,60% 8%,70% 0%,80% 0%,90% 0%,100% 94%,90% 92%,80% 100%,70% 100%,60% 100%,50% 100%,40% 91%,30% 94%,20% 91%,10% 92%);background-position:75% 53%"></i><i class="bg-m-rys-jablko-z-lukiem" style="left:81%;top:8%;width:46%;height:32%;transform:rotate(14deg);z-index:1;clip-path:polygon(0% 1%,10% 9%,20% 0%,30% 0%,40% 4%,50% 8%,60% 3%,70% 4%,80% 0%,90% 4%,100% 94%,90% 100%,80% 98%,70% 94%,60% 100%,50% 98%,40% 92%,30% 100%,20% 96%,10% 96%);background-position:63% 52%"></i><i class="bg-m-rys-galeria-z-jablkami-i-zegarami-kolor" style="left:9%;top:25%;width:20%;height:26%;transform:rotate(-13deg);z-index:2;clip-path:polygon(0% 4%,10% 4%,20% 9%,30% 10%,40% 2%,50% 5%,60% 0%,70% 0%,80% 3%,90% 7%,100% 99%,90% 100%,80% 97%,70% 99%,60% 93%,50% 94%,40% 93%,30% 98%,20% 95%,10% 100%);background-position:53% 66%"></i><i class="bg-m-rys-korytarz-z-zegarami-kolor" style="left:29%;top:24%;width:46%;height:64%;transform:rotate(-5deg);z-index:4;clip-path:polygon(0% 0%,10% 2%,20% 2%,30% 10%,40% 3%,50% 4%,60% 10%,70% 0%,80% 10%,90% 5%,100% 94%,90% 100%,80% 98%,70% 98%,60% 98%,50% 98%,40% 94%,30% 98%,20% 92%,10% 90%);background-position:50% 59%"></i><i class="bg-m-rys-biala-hala-z-drzewami-kolor" style="left:88%;top:32%;width:34%;height:56%;transform:rotate(12deg);z-index:0;clip-path:polygon(0% 10%,10% 0%,20% 10%,30% 9%,40% 1%,50% 7%,60% 3%,70% 9%,80% 0%,90% 7%,100% 98%,90% 98%,80% 98%,70% 100%,60% 95%,50% 98%,40% 100%,30% 100%,20% 94%,10% 100%);background-position:33% 23%"></i><i class="bg-m-rys-szachy-w-kolumnadzie-kolor" style="left:68%;top:21%;width:34%;height:48%;transform:rotate(5deg);z-index:4;clip-path:polygon(0% 7%,10% 7%,20% 9%,30% 0%,40% 4%,50% 5%,60% 4%,70% 10%,80% 0%,90% 7%,100% 100%,90% 97%,80% 93%,70% 98%,60% 97%,50% 98%,40% 99%,30% 97%,20% 92%,10% 97%);background-position:77% 71%"></i></div><div class="wash" style="background:linear-gradient(180deg,rgba(28,18,16,.42),rgba(16,10,10,.55));"></div><div class="wrap inner"><div class="sec-intro"><p class="kicker" data-i18n="sec.rys.kicker">Rysunki perspektywiczne</p>
 <h2 data-i18n="sec.rys.title">Tusz, kolaż i punkt zbiegu</h2>
 <p class="lead-s" data-i18n="sec.rys.lead">Oryginalne rysunki perspektywiczne Marii Krcha — tusz i kolaż (tytuły robocze). Wersje pokolorowane przez AI są w zakładce Inspiracje AI i nie stanowią oferty sklepu.</p></div>
-<div class="grid grid-rysunki"><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="galeria-z-jablkami-i-zegarami" data-price="35" data-section="rysunki" data-title="Galeria z jabłkami i zegarami">
-<div class="card-img"><div aria-label="Galeria z jabłkami i zegarami" class="photo bg-m-rys-galeria-z-jablkami-i-zegarami" role="img" style="aspect-ratio:800/607"></div></div>
+<div class="grid grid-rysunki"><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="galeria-z-jablkami-i-zegarami" data-full="zasoby-w42/obrazy/rysunki-perspektywa/galeria-z-jablkami-i-zegarami-full.jpg" data-price="35" data-section="rysunki" data-title="Galeria z jabłkami i zegarami">
+<div class="card-img"><div aria-label="Galeria z jabłkami i zegarami" class="photo bg-m-rys-galeria-z-jablkami-i-zegarami has-img" role="img" style="aspect-ratio:482/361"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/rysunki-perspektywa/galeria-z-jablkami-i-zegarami-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
 <h3 data-i18n="title.galeria-z-jablkami-i-zegarami" role="link" tabindex="0" title="Otwórz kartę pracy">Galeria z jabłkami i zegarami</h3>
@@ -1302,8 +1306,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="korytarz-z-zegarami" data-price="35" data-section="rysunki" data-title="Korytarz z zegarami">
-<div class="card-img"><div aria-label="Korytarz z zegarami" class="photo bg-m-rys-korytarz-z-zegarami" role="img" style="aspect-ratio:800/550"></div></div>
+</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="korytarz-z-zegarami" data-full="zasoby-w42/obrazy/rysunki-perspektywa/korytarz-z-zegarami-full.jpg" data-price="35" data-section="rysunki" data-title="Korytarz z zegarami">
+<div class="card-img"><div aria-label="Korytarz z zegarami" class="photo bg-m-rys-korytarz-z-zegarami has-img" role="img" style="aspect-ratio:481/373"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/rysunki-perspektywa/korytarz-z-zegarami-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
 <h3 data-i18n="title.korytarz-z-zegarami" role="link" tabindex="0" title="Otwórz kartę pracy">Korytarz z zegarami</h3>
@@ -1314,8 +1318,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="biala-hala-z-drzewami" data-price="35" data-section="rysunki" data-title="Biała hala z drzewami">
-<div class="card-img"><div aria-label="Biała hala z drzewami" class="photo bg-m-rys-biala-hala-z-drzewami" role="img" style="aspect-ratio:800/542"></div></div>
+</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="biala-hala-z-drzewami" data-full="zasoby-w42/obrazy/rysunki-perspektywa/biala-hala-z-drzewami-full.jpg" data-price="35" data-section="rysunki" data-title="Biała hala z drzewami">
+<div class="card-img"><div aria-label="Biała hala z drzewami" class="photo bg-m-rys-biala-hala-z-drzewami has-img" role="img" style="aspect-ratio:482/361"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/rysunki-perspektywa/biala-hala-z-drzewami-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
 <h3 data-i18n="title.biala-hala-z-drzewami" role="link" tabindex="0" title="Otwórz kartę pracy">Biała hala z drzewami</h3>
@@ -1326,8 +1330,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="szachy-w-kolumnadzie" data-price="35" data-section="rysunki" data-title="Szachy w kolumnadzie">
-<div class="card-img"><div aria-label="Szachy w kolumnadzie" class="photo bg-m-rys-szachy-w-kolumnadzie" role="img" style="aspect-ratio:800/547"></div></div>
+</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="szachy-w-kolumnadzie" data-full="zasoby-w42/obrazy/rysunki-perspektywa/szachy-w-kolumnadzie-full.jpg" data-price="35" data-section="rysunki" data-title="Szachy w kolumnadzie">
+<div class="card-img"><div aria-label="Szachy w kolumnadzie" class="photo bg-m-rys-szachy-w-kolumnadzie has-img" role="img" style="aspect-ratio:482/361"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/rysunki-perspektywa/szachy-w-kolumnadzie-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
 <h3 data-i18n="title.szachy-w-kolumnadzie" role="link" tabindex="0" title="Otwórz kartę pracy">Szachy w kolumnadzie</h3>
@@ -1338,8 +1342,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="jablko-z-lukiem" data-price="35" data-section="rysunki" data-title="Jabłko z łukiem">
-<div class="card-img"><div aria-label="Jabłko z łukiem" class="photo bg-m-rys-jablko-z-lukiem" role="img" style="aspect-ratio:800/706"></div></div>
+</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="jablko-z-lukiem" data-full="zasoby-w42/obrazy/rysunki-perspektywa/jablko-z-lukiem-full.jpg" data-price="35" data-section="rysunki" data-title="Jabłko z łukiem">
+<div class="card-img"><div aria-label="Jabłko z łukiem" class="photo bg-m-rys-jablko-z-lukiem has-img" role="img" style="aspect-ratio:482/482"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/rysunki-perspektywa/jablko-z-lukiem-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
 <h3 data-i18n="title.jablko-z-lukiem" role="link" tabindex="0" title="Otwórz kartę pracy">Jabłko z łukiem</h3>
@@ -1350,8 +1354,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <button class="js-price-btn" data-i18n="btn.inquire" type="button">Zapytaj o cenę</button>
 </div>
 </div>
-</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="perspektywa-jablko" data-price="35" data-section="rysunki" data-title="Jabłko-brama">
-<div class="card-img"><div aria-label="Jabłko-brama" class="photo bg-m-perspektywa-jablko" role="img" style="aspect-ratio:479/470"></div></div>
+</article><article class="card rys" data-demo-eur="35" data-filters="grafika rysunki" data-id="perspektywa-jablko" data-full="zasoby-w42/obrazy/perspektywa-jablko-full.jpg" data-price="35" data-section="rysunki" data-title="Jabłko-brama">
+<div class="card-img"><div aria-label="Jabłko-brama" class="photo bg-m-perspektywa-jablko has-img" role="img" style="aspect-ratio:479/470"><img alt="" decoding="async" loading="lazy" src="zasoby-w42/obrazy/perspektywa-jablko-800.jpg"/></div></div>
 <div class="card-body">
 <div class="card-badge" data-i18n="badge.rysunek">Rysunek</div>
 <h3 data-i18n="title.jablko-brama" role="link" tabindex="0" title="Otwórz kartę pracy">Jabłko-brama</h3>
@@ -1621,6 +1625,7 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
       note: K ? K.t(K.isDemo() ? "price.demo" : "price.onRequest") : "",
       photoClass: photo ? photo.className : "photo",
       photoStyle: photo ? photo.getAttribute("style") || "" : "",
+      photoFull: card.getAttribute("data-full") || "",
       olej: card.classList.contains("olej")
     };
   }
@@ -1752,41 +1757,28 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
   }
 
 
-  function currentScopeId() {
-    var tab = $(".filter-tabs button.is-active");
-    var f = tab && tab.getAttribute("data-filter");
-    if (f && f !== "wszystkie") return { type: "filter", id: f };
-    var hid = (location.hash || "").replace(/^#/, "");
-    if (hid.indexOf("produkt-") === 0 && pvScope) return pvScope;
-    if (TECH_IDS.indexOf(hid) >= 0) return { type: "section", id: hid };
-    return { type: "all", id: "wszystkie" };
+  function galleryGroup(card) {
+    var sec = card && card.getAttribute("data-section");
+    if (sec) return sec;
+    var sub = card && card.closest("#akwarela-kredka");
+    if (sub) return "akwarela-kredka";
+    var wrap = card && card.closest("section");
+    return (wrap && wrap.id) || "";
   }
 
-  function galleryGroup(card) {
-    var sub = card.closest("#akwarela-kredka");
-    if (sub) return "akwarela-kredka";
-    var sec = card.closest("section");
-    return (sec && sec.id) || "";
+  function scopeFromCard(card) {
+    return { type: "section", id: galleryGroup(card) };
+  }
+
+  function currentScopeId() {
+    return pvScope || { type: "section", id: "olej" };
   }
 
   function cardsInScope(scope) {
-    var list = cards.filter(function (c) {
-      if (c.hidden) return false;
-      if (!scope || scope.type === "all") return true;
-      if (scope.type === "filter") return cardMatches(c, scope.id);
-      var g = galleryGroup(c);
-      if (scope.id === "akwarela") return g === "akwarela" || g === "akwarela-kredka";
-      return g === scope.id;
+    var id = scope && scope.id;
+    return $$("article.card").filter(function (c) {
+      return galleryGroup(c) === id;
     });
-    if (results && !results.hidden) {
-      list.sort(function (a, b) {
-        var aPos = a.compareDocumentPosition(b);
-        if (aPos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
-        if (aPos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
-        return 0;
-      });
-    }
-    return list;
   }
 
   function updatePvCounter(card) {
@@ -1821,7 +1813,7 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
         id: card.getAttribute("data-id"),
         focus: document.activeElement
       };
-      pvScope = currentScopeId();
+      pvScope = scopeFromCard(card);
       lockPageScroll();
     }
     $("#pv-title").textContent = p.title;
@@ -1831,12 +1823,20 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
     if (window.KRCHA) KRCHA.renderPriceEl(priceBox, p.eur);
     else priceBox.innerHTML = p.priceLabel + " <small>" + p.note + "</small>";
     var photo = $("#pv-photo");
-    photo.className = p.photoClass + (p.olej ? " is-olej" : "");
+    photo.className = "pv-photo" + (p.olej ? " is-olej" : "");
     photo.id = "pv-photo";
-    if (p.photoStyle) photo.setAttribute("style", p.photoStyle);
-    else photo.removeAttribute("style");
+    photo.removeAttribute("style");
     photo.setAttribute("role", "img");
     photo.setAttribute("aria-label", p.title);
+    var pvImg = photo.querySelector("img");
+    if (!pvImg) {
+      pvImg = document.createElement("img");
+      pvImg.alt = "";
+      photo.appendChild(pvImg);
+    }
+    pvImg.alt = p.title || "";
+    pvImg.src = p.photoFull || "";
+    photo.setAttribute("data-full", p.photoFull || "");
     pv.setAttribute("data-id", p.id);
     updatePvCounter(card);
     var prevB = $("#pv-prev");
