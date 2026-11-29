@@ -247,49 +247,34 @@ ARIA_PREFIXES = [
 
 # SEO titles (no "wariant 42"). "art" / sztuka / Kunst woven in once.
 TITLES = {
-    "pl": "Maria Krcha · Ciemna galeria — sztuka i reprodukcje prac",
+    "pl": "Maria Krcha · Ciemna galeria — sztuka i obrazy olejne",
     "en": "Maria Krcha – Art, Paintings & Oil Paintings",
-    "de": "Maria Krcha · Dunkle Galerie — Kunst und Reproduktionen",
-    "fr": "Maria Krcha · Galerie sombre — art et reproductions",
-    "zh": "Maria Krcha · 暗色画廊 — 艺术与作品复制",
+    "de": "Maria Krcha · Dunkle Galerie — Kunst, Gemälde und Ölgemälde",
+    "fr": "Maria Krcha · Galerie sombre — art, peintures et peintures à l'huile",
+    "zh": "Maria Krcha · 暗色画廊 — 艺术、绘画与油画",
 }
 
-# One meta description per language. Keywords woven naturally, no stuffing.
-# Canvas only as "including oil on canvas and works on panel" — not all oils are canvas.
+# One meta description per language, aimed at ~155 characters. One children's
+# phrase only; canvas/glazing stay in the body, not restuffed here.
 DESCRIPTIONS = {
     "pl": (
-        "Maria Krcha — malarka i scenografka, galeria sztuki. Oleje, w tym obrazy na płótnie "
-        "i na desce, malowane starą techniką laserunkową; także akwarele, rysunki i ceramika. "
-        "Reprodukcje jako pamiątka z Krakowa; oryginalne prace także jako kolekcjonerska "
-        "inwestycja w sztukę. Ceny na zapytanie. Dziadkiem stryjecznym artystki był malarz "
-        "Emil Krcha, brat jej dziadka."
+        "Maria Krcha — sztuka i obrazy olejne, także obrazy dla dzieci. "
+        "Historia sztuki i rodziny artystów. Pamiątka z Krakowa; inwestycja kapitałowa. Ceny na zapytanie."
     ),
     "en": (
-        "Maria Krcha – art: original paintings, including oil on canvas and works on panel, "
-        "watercolours, drawings and ceramics. Polish artist and set designer; her grandfather’s "
-        "brother was the painter Emil Krcha. Oils in the traditional old-master glazing technique. "
-        "Reproductions as a Krakow souvenir; originals as collectible original art, a form of "
-        "art investment for a collection. Prices on request."
+        "Maria Krcha – art, paintings and oil paintings, including paintings for children. "
+        "A Krakow souvenir and a capital investment. Prices on request."
     ),
     "de": (
-        "Maria Krcha – Kunst: originale Gemälde, darunter Ölgemälde auf Leinwand und auf Holz, "
-        "Aquarelle, Zeichnungen und Keramik. Polnische Malerin und Bühnenbildnerin; der Bruder "
-        "ihres Großvaters war der Maler Emil Krcha. Ölbilder in alter Lasurtechnik (Lasurmalerei). "
-        "Reproduktionen als Souvenir aus Krakau; Originale als Sammlerstücke und Kunst als "
-        "Investition für eine Sammlung. Preise auf Anfrage."
+        "Maria Krcha – Kunst, Gemälde und Ölgemälde, auch Bilder für Kinder. "
+        "Kunstgeschichte; Souvenir aus Krakau und Kapitalanlage. Preise auf Anfrage."
     ),
     "fr": (
-        "Maria Krcha – art : peintures originales, dont des huiles sur toile et sur panneau, "
-        "aquarelles, dessins et céramiques. Artiste et scénographe polonaise ; le frère de son "
-        "grand-père était le peintre Emil Krcha. Huiles à l’ancienne technique du glacis. "
-        "Reproductions en souvenir de Cracovie ; originaux pour une collection, comme "
-        "investissement dans l’art. Prix sur demande."
+        "Maria Krcha – art, peintures et peintures à l'huile, dont des tableaux pour enfants. "
+        "Souvenir de Cracovie et investissement en capital. Prix sur demande."
     ),
     "zh": (
-        "Maria Krcha——艺术：原创绘画，包括布面油画与木板油画、水彩、素描与陶瓷。"
-        "波兰画家与舞台美术家；画家 Emil Krcha 是她祖父的兄弟。"
-        "油画采用传统罩染／透明薄涂法（釉彩技法，油画罩色技法）。"
-        "复制作品可作为克拉科夫纪念品；原作亦可作为收藏与艺术投资。价格面议。"
+        "Maria Krcha——艺术、绘画与油画，亦有适合儿童的画。艺术史与家族艺术史；克拉科夫纪念品与资本投资。价格面议。"
     ),
 }
 
@@ -299,38 +284,38 @@ BODY_OVERRIDES = {
         "pl": (
             "Ciemne ściany i stożki światła na olejach w oryginalnych ramach tej galerii sztuki. "
             "Spirala i Brama stoją w tym samym rytmie inwentarza. W ofercie tylko prace Marii Krcha, "
-            "której dziadkiem stryjecznym był malarz Emil Krcha — brat jej dziadka."
+            "której dziadkiem stryjecznym był malarz Emil Krcha — brat jej dziadka. To także historia sztuki i historia rodziny artystów."
         ),
         "en": (
             "Dark walls and cones of light on oils in their original frames in this art gallery. "
             "Spirala and Brama stand in the same inventory rhythm. The shop offers only works by "
-            "Maria Krcha, whose paternal great-uncle was the painter Emil Krcha — her grandfather’s brother."
+            "Maria Krcha, whose paternal great-uncle was the painter Emil Krcha — her grandfather’s brother. That kinship is a family art history and a chapter in the history of art."
         ),
         "de": (
             "Dunkle Wände und Lichtkegel auf Ölgemälden in ihren originalen Rahmen in dieser Kunstgalerie. "
             "Spirala und Brama stehen im selben Inventarrhythmus. Im Angebot sind nur Werke von Maria Krcha, "
-            "deren Großonkel väterlicherseits der Maler Emil Krcha war — der Bruder ihres Großvaters."
+            "deren Großonkel väterlicherseits der Maler Emil Krcha war — der Bruder ihres Großvaters. Das gehört zur Kunstgeschichte und zur künstlerischen Familiengeschichte."
         ),
         "fr": (
             "Murs sombres et cônes de lumière sur les huiles dans leurs cadres d’origine, dans cette galerie d’art. "
             "Spirala et Brama s’inscrivent dans le même rythme d’inventaire. L’offre ne comprend que les œuvres de "
-            "Maria Krcha, dont le grand-oncle paternel était le peintre Emil Krcha — le frère de son grand-père."
+            "Maria Krcha, dont le grand-oncle paternel était le peintre Emil Krcha — le frère de son grand-père. C'est aussi une histoire de l'art et l'histoire artistique de la famille."
         ),
         "zh": (
             "在这座艺术画廊里，深色的墙面与投在原装画框中油画上的光锥。"
             "Spirala 与 Brama 同在一份清单的节奏里。店内只出售 Maria Krcha 的作品。"
-            "画家 Emil Krcha 是她祖父的兄弟，即堂祖父。"
+            "画家 Emil Krcha 是她祖父的兄弟，即堂祖父。这也是一段艺术史与家族艺术史。"
         ),
     },
     "sec.olej.lead": {
         "pl": (
-            "Oleje Marii z sygnaturą «M. Krcha». Tytuły i wymiary oryginałów podajemy z teki artystki, "
+            "Obrazy olejne Marii z sygnaturą «M. Krcha». Tytuły i wymiary oryginałów podajemy z teki artystki, "
             "tam gdzie je znamy; pozostałe wymagają potwierdzenia. Część prac to obrazy na płótnie "
             "(olej na płótnie, kanwas), część — oleje na desce, zgodnie z metryczką każdej karty. "
             "Na kartach — zdjęcia w oryginalnych ciemnych ramach. Cena reprodukcji — na zapytanie."
         ),
         "en": (
-            "Maria’s oils, signed «M. Krcha». Titles and original sizes are taken from the artist’s "
+            "Maria’s oil paintings, signed «M. Krcha». Titles and original sizes are taken from the artist’s "
             "portfolio where known; otherwise the size is to be confirmed. Some works are oil on canvas "
             "(canvas paintings), and others are oil on panel, as stated on each card. "
             "Cards show the paintings in their original dark frames. Reproduction price on request."
@@ -357,26 +342,76 @@ BODY_OVERRIDES = {
         "pl": (
             "W ofercie są wyłącznie prace Marii Krcha. Ceny reprodukcji i oryginałów podajemy na zapytanie. "
             "Reprodukcje mogą być pamiątką z Krakowa; oryginalne prace można też włączyć do kolekcji "
-            "jako kolekcjonerską inwestycję w sztukę."
+            "jako inwestycję w sztukę — inwestycję kapitałową w sensie zbioru."
         ),
         "en": (
             "The offer includes only works by Maria Krcha. Prices of reproductions and originals are "
             "available on request. Reproductions also make an art souvenir from Krakow; original works "
-            "can join a collection as collectible original art — art as an investment in the sense of collecting."
+            "can join a collection as a capital investment — art as an investment in the sense of collecting."
         ),
         "de": (
             "Im Angebot sind ausschließlich Werke von Maria Krcha. Preise für Reproduktionen und Originale "
             "auf Anfrage. Reproduktionen eignen sich auch als Souvenir aus Krakau; Originalarbeiten können "
-            "in eine Sammlung eingehen — Kunst als Investition im Sinne des Sammelns."
+            "in eine Sammlung eingehen — als Kapitalanlage und als Investition in Kunst im Sinne des Sammelns."
         ),
         "fr": (
             "L’offre ne comprend que les œuvres de Maria Krcha. Les prix des reproductions et des originaux "
             "sont communiqués sur demande. Les reproductions peuvent aussi être un souvenir de Cracovie ; "
-            "les originaux peuvent rejoindre une collection, comme investissement dans l’art au sens d’une collection."
+            "les originaux peuvent rejoindre une collection, comme investissement dans l'art et investissement "
+            "en capital au sens d'une collection."
         ),
         "zh": (
             "店内仅有 Maria Krcha 的作品。复制与原作价格面议。"
-            "复制作品亦可作为克拉科夫纪念品；原作则可纳入收藏，作为艺术投资意义上的藏品。"
+            "复制作品亦可作为克拉科夫纪念品；原作则可纳入收藏，作为艺术投资与资本投资意义上的藏品。"
+        ),
+    },
+    "sec.zima.lead": {
+        "pl": (
+            "Akwarele i tusz z książki dla dzieci — obrazy dla dzieci, także jako wystrój pokoju dziecięcego: "
+            "ślimak i walec, żurawie, ryby pod lodem, pomarańczowe auto, koparka."
+        ),
+        "en": (
+            "Watercolour and ink from a children's book — paintings for children, and children's paintings "
+            "suited to children's room decor: snail and roller, cranes, fish under the ice, an orange car, an excavator."
+        ),
+        "de": (
+            "Aquarell und Tusche aus einem Kinderbuch — Bilder für Kinder und Kinderzimmer-Deko: "
+            "Schnecke und Walze, Kraniche, Fische unter dem Eis, orangenes Auto, Bagger."
+        ),
+        "fr": (
+            "Aquarelle et encre d'un livre pour enfants — tableaux pour enfants, aussi comme "
+            "décoration de chambre d'enfant : escargot et rouleau, grues, poissons sous la glace, "
+            "voiture orange, pelleteuse."
+        ),
+        "zh": (
+            "出自儿童绘本的水彩与墨水——适合儿童的画，也可用作儿童房装饰："
+            "蜗牛与压路辊、鹤、冰下的鱼、橙色汽车、挖掘机。"
+        ),
+    },
+    "bio.p4": {
+        "pl": (
+            "Emil Krcha (1894–1972), malarz, był bratem jej dziadka — dziadkiem stryjecznym Marii. "
+            "Łączy ich historia sztuki i historia rodziny artystów. W ofercie sklepu są wyłącznie "
+            "reprodukcje prac Marii. Obrazy Emila Krcha nie są przedmiotem sprzedaży."
+        ),
+        "en": (
+            "Emil Krcha (1894–1972), a painter, was her grandfather’s brother — Maria’s paternal great-uncle, "
+            "a chapter of family art history and of the history of art. The shop offers only reproductions "
+            "of Maria’s works. Paintings by Emil Krcha are not for sale."
+        ),
+        "de": (
+            "Emil Krcha (1894–1972), Maler, war der Bruder ihres Großvaters — Marias Großonkel väterlicherseits. "
+            "Sie verbindet eine Kunstgeschichte und die Geschichte einer Künstlerfamilie. Im Angebot des Shops "
+            "sind ausschließlich Reproduktionen der Werke Marias. Bilder von Emil Krcha sind nicht Gegenstand des Verkaufs."
+        ),
+        "fr": (
+            "Emil Krcha (1894–1972), peintre, était le frère de son grand-père — le grand-oncle paternel de Maria. "
+            "Les relie une histoire de l'art et l'histoire d'une famille d'artistes. La boutique propose uniquement "
+            "des reproductions des œuvres de Maria. Les tableaux d’Emil Krcha ne sont pas à vendre."
+        ),
+        "zh": (
+            "Emil Krcha（1894–1972），画家，是她祖父的兄弟，即堂祖父。"
+            "这是一段艺术史，也是家族艺术史。本店只提供 Maria 作品的复制。Emil Krcha 的画作不在销售之列。"
         ),
     },
 }
@@ -400,6 +435,7 @@ PERSON_JOB = {
 KNOWS_ABOUT = {
     "pl": [
         "malarstwo olejne",
+        "obrazy olejne",
         "obrazy na płótnie",
         "stara technika laserunkowa",
         "laserunek",
@@ -408,8 +444,15 @@ KNOWS_ABOUT = {
         "ceramika",
         "scenografia",
         "sztuka polska",
+        "obrazy dla dzieci",
+        "wystrój pokoju dziecięcego",
+        "historia sztuki",
+        "historia rodziny artystów",
+        "inwestycja kapitałowa",
     ],
     "en": [
+        "paintings",
+        "oil paintings",
         "oil painting",
         "oil on canvas",
         "canvas art",
@@ -420,8 +463,16 @@ KNOWS_ABOUT = {
         "ceramics",
         "stage design",
         "Polish art",
+        "paintings for children",
+        "children's paintings",
+        "children's room decor",
+        "history of art",
+        "family art history",
+        "capital investment",
     ],
     "de": [
+        "Gemälde",
+        "Ölgemälde",
         "Ölmalerei",
         "Ölgemälde auf Leinwand",
         "Lasurtechnik",
@@ -431,9 +482,15 @@ KNOWS_ABOUT = {
         "Keramik",
         "Bühnenbild",
         "polnische Kunst",
+        "Bilder für Kinder",
+        "Kinderzimmer-Deko",
+        "Kunstgeschichte",
+        "Kapitalanlage",
     ],
     "fr": [
-        "peinture à l’huile",
+        "peintures",
+        "peintures à l'huile",
+        "peinture à l'huile",
         "peinture sur toile",
         "technique du glacis",
         "aquarelle",
@@ -441,8 +498,13 @@ KNOWS_ABOUT = {
         "céramique",
         "scénographie",
         "art polonais",
+        "tableaux pour enfants",
+        "décoration de chambre d'enfant",
+        "histoire de l'art",
+        "investissement en capital",
     ],
     "zh": [
+        "绘画",
         "油画",
         "布面油画",
         "罩染",
@@ -453,6 +515,11 @@ KNOWS_ABOUT = {
         "陶瓷",
         "舞台美术",
         "波兰艺术",
+        "适合儿童的画",
+        "儿童房装饰",
+        "艺术史",
+        "家族艺术史",
+        "资本投资",
     ],
 }
 
@@ -558,7 +625,14 @@ def load_i18n_js() -> tuple[dict, str, str]:
 
 
 def attr_esc(value: str) -> str:
-    return escape(value, quote=True)
+    # Escape for double-quoted HTML attributes; keep apostrophes literal
+    # so French phrases such as "peintures à l'huile" stay greppable.
+    return (
+        value.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
 
 
 def page_url(lang: str) -> str:
