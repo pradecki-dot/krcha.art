@@ -1283,13 +1283,32 @@ _ASSET_VER_RE = re.compile(
     r'((?:src|href)=")(/zasoby-w42/[^"?]+\.(?:js|css))(?:\?v=[^"]*)?(")'
 )
 
+# Shop images whose names stayed the same after a content change. Browsers
+# keep them for max-age=2592000, immutable, so HTML must carry ?v=<hash>.
+IMAGE_CACHE_BUST = (
+    "zasoby-w42/obrazy/zima-slimak-800.jpg",
+    "zasoby-w42/obrazy/zima-slimak-full.jpg",
+    "zasoby-w42/obrazy/zima-ryby-800.jpg",
+    "zasoby-w42/obrazy/zima-ryby-full.jpg",
+    "zasoby-w42/obrazy/zima-koparka-800.jpg",
+    "zasoby-w42/obrazy/zima-koparka-full.jpg",
+    "zasoby-w42/obrazy/zima-zurawie-800.jpg",
+    "zasoby-w42/obrazy/zima-zurawie-full.jpg",
+    "zasoby-w42/obrazy/zima-auto-800.jpg",
+    "zasoby-w42/obrazy/zima-auto-full.jpg",
+    "zasoby-w42/obrazy/bajkowa-zima-800.jpg",
+    "zasoby-w42/obrazy/bajkowa-zima-full.jpg",
+    "zasoby-w42/obrazy/zima-z-rowerami-800.jpg",
+    "zasoby-w42/obrazy/zima-z-rowerami-full.jpg",
+)
+
 
 def file_short_hash(path: Path, length: int = 10) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:length]
 
 
 def apply_cache_bust(html: str) -> str:
-    """Append ?v=<content hash> to /zasoby-w42/*.js and *.css references."""
+    """Append ?v=<content hash> to JS/CSS and to versioned image references."""
 
     def repl(m: re.Match) -> str:
         url_path = m.group(2)
@@ -1299,7 +1318,20 @@ def apply_cache_bust(html: str) -> str:
         ver = file_short_hash(fs_path)
         return f"{m.group(1)}{url_path}?v={ver}{m.group(3)}"
 
-    return _ASSET_VER_RE.sub(repl, html)
+    html = _ASSET_VER_RE.sub(repl, html)
+
+    for rel in IMAGE_CACHE_BUST:
+        fs_path = ROOT / rel
+        if not fs_path.is_file():
+            continue
+        ver = file_short_hash(fs_path)
+        url_path = "/" + rel
+        html = re.sub(
+            re.escape(url_path) + r"(?:\?v=[0-9a-fA-F]+)?",
+            url_path + f"?v={ver}",
+            html,
+        )
+    return html
 
 
 def update_htaccess() -> None:
