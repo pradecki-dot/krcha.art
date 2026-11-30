@@ -180,7 +180,71 @@ EXTRA_PHRASES = {
         "fr": "«Yvonne, princesse de Bourgogne»",
         "zh": "《勃艮第公主伊沃娜》",
     },
+    "insp.spirala.wedrowiec-droga.title": {
+        "pl": 'Spirala · wędrowiec na drodze',
+        "en": 'Spirala · walker on the road',
+        "de": 'Spirala · Wanderer auf dem Weg',
+        "fr": 'Spirala · marcheur sur le chemin',
+        "zh": 'Spirala · 路上的行者',
+    },
+    "insp.spirala.rama.title": {
+        "pl": 'Spirala · rama',
+        "en": 'Spirala · frame',
+        "de": 'Spirala · Rahmen',
+        "fr": 'Spirala · cadre',
+        "zh": 'Spirala · 画框',
+    },
+    "insp.luk.pastel.title": {
+        "pl": 'Łuk · pastel',
+        "en": 'Arch · pastel',
+        "de": 'Bogen · Pastell',
+        "fr": 'Arche · pastel',
+        "zh": '拱门 · 粉彩',
+    },
+    "insp.luk.portal.title": {
+        "pl": 'Łuk · portal',
+        "en": 'Arch · portal',
+        "de": 'Bogen · Portal',
+        "fr": 'Arche · portail',
+        "zh": '拱门 · 门户',
+    },
+    "insp.spirala.zlota-rama.title": {
+        "pl": 'Spirala · złota rama',
+        "en": 'Spirala · golden frame',
+        "de": 'Spirala · goldener Rahmen',
+        "fr": 'Spirala · cadre doré',
+        "zh": 'Spirala · 金框',
+    },
+    "insp.spirala.fale-chmur.title": {
+        "pl": 'Spirala · fale chmur',
+        "en": 'Spirala · cloud waves',
+        "de": 'Spirala · Wolkenwellen',
+        "fr": 'Spirala · vagues de nuages',
+        "zh": 'Spirala · 云浪',
+    },
+    "insp.luk.sciezka.title": {
+        "pl": 'Łuk · ścieżka',
+        "en": 'Arch · path',
+        "de": 'Bogen · Pfad',
+        "fr": 'Arche · sentier',
+        "zh": '拱门 · 小路',
+    },
+    "insp.spirala.wedrowiec-zloto.title": {
+        "pl": 'Spirala · wędrowiec w złocie',
+        "en": 'Spirala · walker in gold',
+        "de": 'Spirala · Wanderer im Gold',
+        "fr": 'Spirala · marcheur dans l’or',
+        "zh": 'Spirala · 金色中的行者',
+    },
+    "insp.luk.klucz.title": {
+        "pl": 'Łuk · dziurka od klucza',
+        "en": 'Arch · keyhole',
+        "de": 'Bogen · Schlüsselloch',
+        "fr": 'Arche · trou de serrure',
+        "zh": '拱门 · 锁孔',
+    },
 }
+
 
 EXTRA_TECH_ORDER = [
     ("Farba na fakturze z pomiętego papieru", "meta.paint_crumpled"),
