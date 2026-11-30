@@ -243,6 +243,13 @@ EXTRA_PHRASES = {
         "fr": 'Arche · trou de serrure',
         "zh": '拱门 · 锁孔',
     },
+    "footer.copyright": {
+        "pl": "© Maria Krcha. Wszelkie prawa zastrzeżone.",
+        "en": "© Maria Krcha. All rights reserved.",
+        "de": "© Maria Krcha. Alle Rechte vorbehalten.",
+        "fr": "© Maria Krcha. Tous droits réservés.",
+        "zh": "© Maria Krcha。保留所有权利。",
+    },
 }
 
 

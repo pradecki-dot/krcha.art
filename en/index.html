@@ -586,6 +586,8 @@ header.site .header-tools{flex-wrap:wrap;justify-content:flex-end;gap:8px 14px;m
 .demo-badge{display:inline-block;margin-left:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
   border:1px solid currentColor;padding:1px 5px;opacity:.85;vertical-align:middle}
 .fx-line{font-size:13px;opacity:.85;margin-top:10px}
+.fx-line,.footer-copyright{grid-column:1/-1}
+.footer-copyright{margin:8px 0 0;font-size:13px;opacity:.85}
 /* system / local CJK first — do not download the large TTC in the page */
 @font-face{font-family:"Noto Sans CJK SC";src:local("Noto Sans CJK SC"),local("Noto Sans SC"),local("Source Han Sans SC");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Serif CJK SC";src:local("Noto Serif CJK SC"),local("Noto Serif SC"),local("Source Han Serif SC");font-weight:400;font-display:swap}
@@ -1720,7 +1722,8 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <div>
 <p data-i18n="footer.col3">Prices are available on request. Oils are shown in their original dark frames.</p>
 </div>
-<p class="fx-line" id="fx-line"></p></div>
+<p class="fx-line" id="fx-line"></p>
+<p class="footer-copyright" data-i18n="footer.copyright">© Maria Krcha. All rights reserved.</p></div>
 </footer>
 <div class="page-end-marker"></div></div>
 <div aria-labelledby="pv-title" aria-modal="true" data-id="" id="produkt-view" role="dialog">
@@ -1759,7 +1762,7 @@ nav.menu a[aria-current="location"], nav.menu a.is-active{
 <p class="insp-lb-counter" id="insp-lb-counter"></p>
 </figcaption>
 </figure>
-</div><script src="/zasoby-w42/i18n-currency.js?v=f831611d02"></script><script>(function () {
+</div><script src="/zasoby-w42/i18n-currency.js?v=79abf540cd"></script><script>(function () {
   "use strict";
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
