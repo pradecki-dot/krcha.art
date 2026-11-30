@@ -13,6 +13,7 @@ Writes:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -413,6 +414,91 @@ BODY_OVERRIDES = {
             "Emil Krcha（1894–1972），画家，是她祖父的兄弟，即堂祖父。"
             "这是一段艺术史，也是家族艺术史。本店只提供 Maria 作品的复制。Emil Krcha 的画作不在销售之列。"
         ),
+    },
+    "order.ship.body": {
+        "pl": "Sposób i koszt dostawy — do potwierdzenia.",
+        "en": "The method and cost of delivery are to be confirmed.",
+        "de": "Art und Kosten der Lieferung sind zu bestätigen.",
+        "fr": "Le mode et le coût de la livraison restent à confirmer.",
+        "zh": "配送方式与费用待确认。",
+    },
+    "form.note": {
+        "pl": "Wyślij zapytanie o pracę, reprodukcję, oprawę lub dostawę.",
+        "en": "Send an enquiry about a work, a reproduction, framing or delivery.",
+        "de": "Senden Sie eine Anfrage zu einer Arbeit, einer Reproduktion, zur Rahmung oder Lieferung.",
+        "fr": "Envoyez une demande au sujet d’une œuvre, d’une reproduction, de l’encadrement ou de la livraison.",
+        "zh": "请通过表单咨询作品、复制件、装框或配送。",
+    },
+    "cart.note": {
+        "pl": "Ceny podajemy na zapytanie.",
+        "en": "Prices on request.",
+        "de": "Preise auf Anfrage.",
+        "fr": "Prix sur demande.",
+        "zh": "价格面议。",
+    },
+    "insp.disclaimer": {
+        "pl": (
+            "Poniższe materiały są inspiracjami i próbami graficznymi: odrzucone próby AI, "
+            "kolorowe grafiki powstałe na motywach prac Marii oraz kompozycje z prawdziwych kadrów "
+            "Emila Krcha i Marii Krcha. Emil Krcha (1894–1972) był bratem dziadka Marii, czyli jej "
+            "dziadkiem stryjecznym. Nic z tej zakładki nie jest na sprzedaż."
+        ),
+        "en": (
+            "The materials below are inspirations and graphic experiments: rejected AI attempts, "
+            "colour AI graphics based on Maria’s works, and compositions made from real frames by "
+            "Emil Krcha and Maria Krcha. Emil Krcha (1894–1972) was the brother of Maria’s grandfather "
+            "— her paternal great-uncle. Nothing in this section is for sale."
+        ),
+        "de": (
+            "Die Materialien unten sind Inspirationen und grafische Versuche: verworfene KI-Versuche, "
+            "farbige KI-Grafiken nach Motiven Marias sowie Kompositionen aus originalen Bildausschnitten "
+            "von Emil Krcha und Maria Krcha. Emil Krcha (1894–1972) war der Bruder von Marias Großvater, "
+            "also ihr Großonkel väterlicherseits. Nichts in diesem Bereich ist verkäuflich."
+        ),
+        "fr": (
+            "Les documents ci-dessous sont des inspirations et des essais graphiques : essais d’IA rejetés, "
+            "graphismes IA en couleur d’après les œuvres de Maria, et compositions faites de cadrages réels "
+            "d’Emil Krcha et de Maria Krcha. Emil Krcha (1894–1972) était le frère du grand-père de Maria, "
+            "autrement dit son grand-oncle paternel. Rien dans cette rubrique n’est à vendre."
+        ),
+        "zh": (
+            "以下材料为灵感与图形尝试：被放弃的 AI 尝试、以 Maria 作品为动机的彩色 AI 图形，"
+            "以及由 Emil Krcha 与 Maria Krcha 真实画面组成的构图。"
+            "画家 Emil Krcha（1894–1972）是 Maria 祖父的兄弟，即堂祖父。本栏目内容均不出售。"
+        ),
+    },
+    "insp.kolor.lead": {
+        "pl": (
+            "Przyjęte propozycje pokolorowania oryginalnych rysunków perspektywicznych Marii Krcha. "
+            "To inspiracje i próby graficzne."
+        ),
+        "en": (
+            "Accepted proposals for colouring Maria Krcha’s original perspective drawings. "
+            "These are inspirations and graphic experiments."
+        ),
+        "de": (
+            "Angenommene Vorschläge zur Kolorierung von Maria Krchas originalen Perspektivzeichnungen. "
+            "Inspirationen und grafische Versuche."
+        ),
+        "fr": (
+            "Propositions retenues de colorisation des dessins de perspective originaux de Maria Krcha. "
+            "Ce sont des inspirations et des essais graphiques."
+        ),
+        "zh": "为 Maria Krcha 原创透视素描所采纳的 AI 上色方案。此为灵感与图形尝试。",
+    },
+    "insp.cap.grafika": {
+        "pl": "Grafika AI inspirowana pracami Marii Krcha. Inspiracja, nie produkt i nie oryginał artystki.",
+        "en": "An AI graphic inspired by the works of Maria Krcha. An inspiration, not a product and not the artist’s original.",
+        "de": "Eine KI-Grafik, inspiriert von den Werken von Maria Krcha. Eine Inspiration, kein Produkt und kein Original der Künstlerin.",
+        "fr": "Un graphisme IA inspiré des œuvres de Maria Krcha. Une inspiration, pas un produit ni un original de l’artiste.",
+        "zh": "受 Maria Krcha 作品启发的 AI 图形。灵感，非商品，也非艺术家原作。",
+    },
+    "insp.spirala.cap": {
+        "pl": "Kolorowa grafika AI na motywie «Spirali» Marii Krcha. Inspiracja, nie produkt i nie oryginał artystki.",
+        "en": "A colour AI graphic based on the motif of Maria Krcha’s «Spirala». An inspiration, not a product and not the artist’s original.",
+        "de": "Eine farbige KI-Grafik nach dem Motiv von Maria Krchas «Spirala». Eine Inspiration, kein Produkt und kein Original der Künstlerin.",
+        "fr": "Un graphisme IA en couleur d’après le motif de « Spirala » de Maria Krcha. Une inspiration, ni un produit ni l’original de l’artiste.",
+        "zh": "以 Maria Krcha《Spirala》为动机的彩色 AI 图形。仅为灵感，不是商品，也不是艺术家原作。",
     },
 }
 
@@ -1128,9 +1214,43 @@ def update_robots() -> None:
     path.write_text(text, encoding="utf-8")
 
 
+
+_ASSET_VER_RE = re.compile(
+    r'((?:src|href)=")(/zasoby-w42/[^"?]+\.(?:js|css))(?:\?v=[^"]*)?(")'
+)
+
+
+def file_short_hash(path: Path, length: int = 10) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:length]
+
+
+def apply_cache_bust(html: str) -> str:
+    """Append ?v=<content hash> to /zasoby-w42/*.js and *.css references."""
+
+    def repl(m: re.Match) -> str:
+        url_path = m.group(2)
+        fs_path = ROOT / url_path.lstrip("/")
+        if not fs_path.is_file():
+            return m.group(0)
+        ver = file_short_hash(fs_path)
+        return f"{m.group(1)}{url_path}?v={ver}{m.group(3)}"
+
+    return _ASSET_VER_RE.sub(repl, html)
+
+
 def update_htaccess() -> None:
     path = ROOT / ".htaccess"
     text = path.read_text(encoding="utf-8")
+    # Keep JS/CSS cache short so an old HTML tab without ?v= does not hold
+    # a stale i18n dictionary for a week (previous max-age was 604800).
+    shortened = text.replace(
+        'Header set Cache-Control "public, max-age=604800"',
+        'Header set Cache-Control "public, max-age=3600"',
+        1,
+    )
+    if shortened != text:
+        text = shortened
+        path.write_text(text, encoding="utf-8")
     rule = "  RewriteRule ^(en|de|fr|zh)$ /$1/ [R=301,L]"
     if "RewriteRule ^(en|de|fr|zh)$" in text:
         return
@@ -1189,6 +1309,8 @@ def build() -> None:
     # treat root as the template; keys data-i18n let us restore PL first.
     template = absolutize_paths(source)
     template = patch_lang_switch_css(template)
+    # After write_i18n_js so the hash matches the file we just wrote.
+    template = apply_cache_bust(template)
 
     dict_ = data["dict"]
     for lang in LANGS:
