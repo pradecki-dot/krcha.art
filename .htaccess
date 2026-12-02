@@ -26,11 +26,21 @@ AddType application/javascript .js
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml font/ttf font/otf image/svg+xml
 </IfModule>
 
-# HTTP → HTTPS. If a redirect loop appears before SSL is active on OVH, comment out this block.
+# Przekierowania kanoniczne (jedna wersja adresu: https://krcha.art/).
+# 1) www -> bez www (zawsze https), 2) HTTP -> HTTPS, 3) /index.html -> /, 4) /en -> /en/.
+# If a redirect loop appears before SSL is active on OVH, comment out the HTTPS rules.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(en|de|fr|zh)$ /$1/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.krcha\.art$ [NC]
+  RewriteRule ^ https://krcha.art%{REQUEST_URI} [R=301,L]
+
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{THE_REQUEST} \s/(?:[^\s?]*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ https://krcha.art/$1 [R=301,L]
+
+  RewriteRule ^(en|de|fr|zh)$ https://krcha.art/$1/ [R=301,L]
 </IfModule>
