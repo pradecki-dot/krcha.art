@@ -99,7 +99,7 @@ ORDER_ANCHOR = "#zamowienie"
 # Terms used by the verification script (phrase -> language -> accepted forms).
 TERMS = {
     "Maria Krcha": {l: ["Maria Krcha"] for l in LANGS},
-    "Emil Krcha": {l: ["Emil Krcha"] for l in LANGS},
+    "Emil Krcha": {**{l: ["Emil Krcha"] for l in LANGS}, "pl": ["Emil Krcha", "Emila Krcha", "Emilowi Krcha", "Emilem Krcha"]},
     "Krcha-Radecka": {l: ["Krcha-Radecka"] for l in LANGS},
     "Kraków": {"pl": ["Kraków", "Krakow"], "en": ["Kraków"], "de": ["Krakau"], "fr": ["Cracovie"], "zh": ["克拉科夫"]},
     "galeria obrazów": {"pl": ["galeria obrazów", "Galeria obrazów"], "en": ["painting gallery", "Painting gallery"], "de": ["Gemäldegalerie"], "fr": ["galerie de peintures", "Galerie de peintures"], "zh": ["绘画画廊"]},
@@ -124,11 +124,11 @@ TITLES = {
     "zh": "Maria Krcha — 绘画画廊：油画与丙烯画",
 }
 DESCRIPTIONS = {
-    "pl": "Maria Krcha-Radecka, Kraków: galeria obrazów, malarstwo olejne i akrylowe, pastel olejny, pastel suchy, akwarela, monotypia, tusz. Ceny na zapytanie.",
-    "en": "Maria Krcha-Radecka, Kraków: painting gallery with oil and acrylic painting, oil pastel, soft pastel, watercolour, monotype and ink. Prices on request.",
-    "de": "Maria Krcha-Radecka, Krakau: Gemäldegalerie mit Öl- und Acrylmalerei, Ölpastell, Trockenpastell, Aquarell, Monotypie und Tusche. Preise auf Anfrage.",
-    "fr": "Maria Krcha-Radecka, Cracovie : galerie de peintures, huile, acrylique, pastel gras, pastel sec, aquarelle, monotype et encre. Prix sur demande.",
-    "zh": "Maria Krcha-Radecka，克拉科夫：绘画画廊，油画、丙烯画、油画棒、软粉彩、水彩、单版画与水墨。价格面议。",
+    "pl": "Maria Krcha-Radecka, Kraków, wnuczka stryjeczna Emila Krcha: galeria obrazów, malarstwo olejne i akrylowe, pastel olejny, pastel suchy, akwarela, monotypia.",
+    "en": "Maria Krcha-Radecka, Kraków, great-niece of Emil Krcha: painting gallery, oil and acrylic painting, oil pastel, soft pastel, watercolour, monotype, ink.",
+    "de": "Maria Krcha-Radecka, Krakau, Großnichte von Emil Krcha: Gemäldegalerie, Öl- und Acrylmalerei, Ölpastell, Trockenpastell, Aquarell, Monotypie, Tusche.",
+    "fr": "Maria Krcha-Radecka, Cracovie, petite-nièce d’Emil Krcha : galerie de peintures, huile, acrylique, pastel gras, pastel sec, aquarelle, monotype, encre.",
+    "zh": "Maria Krcha-Radecka，克拉科夫，Emil Krcha 的侄孙女：绘画画廊，油画、丙烯画、油画棒、软粉彩、水彩、单版画与水墨。",
 }
 HERO_TITLE = {
     "pl": "Maria Krcha, obrazy olejne",
@@ -363,18 +363,18 @@ PAGES = {
     },
     "bio": {
         "title": {
-            "pl": "O artystce — Maria Krcha-Radecka, malarka z Krakowa",
-            "en": "About the artist — Maria Krcha-Radecka, painter from Kraków",
-            "de": "Über die Künstlerin: Maria Krcha-Radecka, Krakau",
-            "fr": "À propos — Maria Krcha-Radecka, peintre de Cracovie",
-            "zh": "关于艺术家 — 克拉科夫画家 Maria Krcha-Radecka",
+            "pl": "Maria Krcha-Radecka, Kraków — wnuczka stryjeczna Emila Krcha",
+            "en": "Maria Krcha-Radecka, Kraków — great-niece of Emil Krcha",
+            "de": "Maria Krcha-Radecka, Krakau — Großnichte von Emil Krcha",
+            "fr": "Maria Krcha-Radecka, Cracovie — petite-nièce d’Emil Krcha",
+            "zh": "Maria Krcha-Radecka，克拉科夫 — Emil Krcha 的侄孙女",
         },
         "desc": {
-            "pl": "Maria Krcha-Radecka, malarka i scenografka z Krakowa: malarstwo olejne i akrylowe, pastel olejny, pastel suchy, akwarela, monotypia, tusz. Biogram.",
-            "en": "Maria Krcha-Radecka, painter and stage designer from Kraków: oil and acrylic painting, oil pastel, soft pastel, watercolour, monotype, ink. Biography.",
-            "de": "Maria Krcha-Radecka, Malerin und Bühnenbildnerin aus Krakau: Öl- und Acrylmalerei, Ölpastell, Trockenpastell, Aquarell, Monotypie, Tusche. Biografie.",
-            "fr": "Maria Krcha-Radecka, peintre et scénographe de Cracovie : peinture à l’huile et acrylique, pastel gras, pastel sec, aquarelle, monotype, encre. Biographie.",
-            "zh": "克拉科夫画家与舞台美术家 Maria Krcha-Radecka：油画、丙烯画、油画棒、软粉彩、水彩、单版画、水墨。生平简介。",
+            "pl": "Maria Krcha-Radecka, malarka z Krakowa, wnuczka stryjeczna Emila Krcha: malarstwo olejne i akrylowe, pastel olejny, pastel suchy, akwarela, monotypia.",
+            "en": "Maria Krcha-Radecka, painter from Kraków, great-niece of Emil Krcha: oil and acrylic painting, oil pastel, soft pastel, watercolour, monotype, ink.",
+            "de": "Maria Krcha-Radecka, Malerin aus Krakau, Großnichte von Emil Krcha: Öl- und Acrylmalerei, Ölpastell, Trockenpastell, Aquarell, Monotypie, Tusche.",
+            "fr": "Maria Krcha-Radecka, peintre de Cracovie, petite-nièce d’Emil Krcha : huile, acrylique, pastel gras, pastel sec, aquarelle, monotype, encre.",
+            "zh": "克拉科夫画家 Maria Krcha-Radecka，Emil Krcha 的侄孙女：油画、丙烯画、油画棒、软粉彩、水彩、单版画、水墨。",
         },
         "kicker": {
             "pl": "O artystce · Kraków",
