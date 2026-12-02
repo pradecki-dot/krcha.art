@@ -3,6 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://krcha.art/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
@@ -12,6 +13,7 @@
   </url>
   <url>
     <loc>https://krcha.art/en/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
@@ -21,6 +23,7 @@
   </url>
   <url>
     <loc>https://krcha.art/de/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
@@ -30,6 +33,7 @@
   </url>
   <url>
     <loc>https://krcha.art/fr/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
@@ -39,11 +43,262 @@
   </url>
   <url>
     <loc>https://krcha.art/zh/</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/obrazy-olejne/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/obrazy-olejne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/oil-paintings/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/oelgemaelde/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/peintures-a-l-huile/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/youhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/obrazy-olejne/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/en/oil-paintings/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/obrazy-olejne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/oil-paintings/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/oelgemaelde/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/peintures-a-l-huile/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/youhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/obrazy-olejne/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/de/oelgemaelde/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/obrazy-olejne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/oil-paintings/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/oelgemaelde/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/peintures-a-l-huile/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/youhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/obrazy-olejne/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/fr/peintures-a-l-huile/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/obrazy-olejne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/oil-paintings/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/oelgemaelde/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/peintures-a-l-huile/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/youhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/obrazy-olejne/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/zh/youhua/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/obrazy-olejne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/oil-paintings/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/oelgemaelde/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/peintures-a-l-huile/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/youhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/obrazy-olejne/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/akwarela/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/akwarela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/watercolours/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/aquarelle/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/aquarelles/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/shuicai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/akwarela/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/en/watercolours/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/akwarela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/watercolours/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/aquarelle/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/aquarelles/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/shuicai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/akwarela/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/de/aquarelle/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/akwarela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/watercolours/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/aquarelle/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/aquarelles/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/shuicai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/akwarela/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/fr/aquarelles/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/akwarela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/watercolours/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/aquarelle/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/aquarelles/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/shuicai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/akwarela/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/zh/shuicai/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/akwarela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/watercolours/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/aquarelle/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/aquarelles/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/shuicai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/akwarela/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/monotypia/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/monotypia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/monotypie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/danbanhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/monotypia/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/en/monotype/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/monotypia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/monotypie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/danbanhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/monotypia/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/de/monotypie/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/monotypia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/monotypie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/danbanhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/monotypia/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/fr/monotype/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/monotypia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/monotypie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/danbanhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/monotypia/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/zh/danbanhua/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/monotypia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/monotypie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/monotype/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/danbanhua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/monotypia/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/techniki/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/techniki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/techniken/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/jifa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/techniki/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/en/techniques/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/techniki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/techniken/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/jifa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/techniki/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/de/techniken/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/techniki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/techniken/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/jifa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/techniki/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/fr/techniques/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/techniki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/techniken/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/jifa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/techniki/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/zh/jifa/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/techniki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/techniken/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/techniques/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/jifa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/techniki/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/o-artystce/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/o-artystce/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/about-the-artist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/ueber-die-kuenstlerin/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/a-propos-de-l-artiste/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/guanyu-yishujia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/o-artystce/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/en/about-the-artist/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/o-artystce/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/about-the-artist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/ueber-die-kuenstlerin/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/a-propos-de-l-artiste/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/guanyu-yishujia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/o-artystce/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/de/ueber-die-kuenstlerin/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/o-artystce/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/about-the-artist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/ueber-die-kuenstlerin/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/a-propos-de-l-artiste/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/guanyu-yishujia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/o-artystce/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/fr/a-propos-de-l-artiste/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/o-artystce/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/about-the-artist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/ueber-die-kuenstlerin/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/a-propos-de-l-artiste/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/guanyu-yishujia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/o-artystce/"/>
+  </url>
+  <url>
+    <loc>https://krcha.art/zh/guanyu-yishujia/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krcha.art/o-artystce/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krcha.art/en/about-the-artist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krcha.art/de/ueber-die-kuenstlerin/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://krcha.art/fr/a-propos-de-l-artiste/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://krcha.art/zh/guanyu-yishujia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krcha.art/o-artystce/"/>
   </url>
 </urlset>

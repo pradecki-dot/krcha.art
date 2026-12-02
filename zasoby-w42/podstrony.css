@@ -1,0 +1,82 @@
+/* Krcha Art — podstrony SEO (obrazy olejne, akwarela, monotypia, techniki, o artystce).
+   Ten sam klimat co strona główna «Ciemna galeria»: Cinzel + Source Sans 3, ciemne tło, złoty akcent. */
+@font-face{font-family:'Cinzel';src:url('/zasoby-w42/fonts/Cinzel-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Sans 3';src:url('/zasoby-w42/fonts/SourceSans3-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
+body{--head:'Cinzel';--body:'Source Sans 3';--ink:#f3eadc;--paper:#161310;--accent:#c4a574;--on-accent:#161310;--panel:rgba(22,18,14,.92);--radius:0px;--h1:56px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#100e0c;color:var(--ink);font-family:var(--body),Georgia,serif;font-size:17px;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,calc(100% - 72px));margin:0 auto}
+h1,h2,h3,.logo{font-family:var(--head),serif;font-weight:500}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin:0 0 8px;font-family:var(--body),sans-serif}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 12px;z-index:40}
+.skip-link:focus{left:8px}
+/* header */
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;padding:16px 36px;flex-wrap:wrap;position:sticky;top:0;z-index:30;background:rgba(12,10,8,.96);letter-spacing:.04em}
+.logo{font-size:28px;margin:0;white-space:nowrap;font-variant:small-caps;letter-spacing:.12em;color:inherit}
+.logo span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;font-family:var(--body),sans-serif;font-variant:normal}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-end;font-size:12px;letter-spacing:.05em}
+nav.menu a{opacity:.88;border-bottom:1px solid transparent}
+nav.menu a:hover{opacity:1;color:var(--accent)}
+nav.menu a[aria-current="page"]{border-bottom-color:var(--accent);color:var(--accent);opacity:1}
+.header-tools{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.lang-switch{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lang-switch a{background:transparent;color:inherit;border:1px solid rgba(243,234,220,.35);padding:4px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:0;line-height:1.2}
+.lang-switch a.is-active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.switch-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-right:4px}
+/* hero of the sub-page */
+.sub-hero{padding:72px 0 24px;background:radial-gradient(ellipse at 20% 0%,rgba(196,165,116,.14),transparent 60%)}
+.sub-hero h1{font-size:var(--h1);line-height:1.02;margin:0 0 18px;max-width:20ch}
+.sub-hero .lead{font-size:20px;max-width:62ch;margin:0 0 14px}
+.sec{padding:48px 0}
+.sec h2{font-size:36px;margin:0 0 14px;line-height:1.1}
+.lead-s{max-width:64ch;margin:0 0 28px}
+.prose{max-width:72ch}
+.prose p{margin:0 0 16px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:rgba(22,18,14,.92);color:#f3eadc;box-shadow:0 0 0 1px rgba(243,234,220,.12),0 16px 40px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column}
+.card-img{aspect-ratio:4/5;background:#000;position:relative;overflow:hidden}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-badge{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.card h3{margin:0;font-size:20px;line-height:1.2}
+.card .meta,.card .src{font-size:13px;opacity:.8;margin:0}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.price{font-weight:600}
+.btn-main{display:inline-block;background:var(--accent);color:var(--on-accent);padding:10px 18px;font-size:14px;letter-spacing:.06em}
+.btn-main:hover{opacity:.9}
+/* technique blocks, related links */
+.tech-block{max-width:72ch;margin:0 0 34px}
+.tech-block h2{font-size:30px}
+.tech-block p{margin:0 0 10px}
+.tech-block .tech-link a,.related a,.prose a{color:var(--accent);border-bottom:1px solid var(--accent)}
+.related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px}
+/* footer */
+footer.site{padding:48px 0 32px;position:relative;background:rgba(12,10,8,.96)}
+.footer-inner{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;font-size:14px}
+.footer-pages{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;letter-spacing:.04em}
+.footer-pages a{border-bottom:1px solid rgba(243,234,220,.35)}
+.footer-pages a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.footer-copyright{grid-column:1/-1;margin:8px 0 0;font-size:13px;opacity:.85}
+/* zh */
+html[lang="zh-Hans"] body{font-family:"Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Source Sans 3",sans-serif;line-height:1.7}
+html[lang="zh-Hans"] .logo,html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2,html[lang="zh-Hans"] h3{font-family:"Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Cinzel,serif;letter-spacing:0;font-variant:normal}
+html[lang="zh-Hans"] nav.menu,html[lang="zh-Hans"] .kicker,html[lang="zh-Hans"] .logo span{letter-spacing:.04em}
+@media (max-width:980px){
+  header.site{padding:12px 16px}
+  .wrap{width:calc(100% - 32px)}
+  .sub-hero{padding:40px 0 16px}
+  .sub-hero h1{font-size:36px}
+  .sec{padding:36px 0}
+  .sec h2{font-size:28px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  nav.menu{justify-content:flex-start;width:100%}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .logo{font-size:22px}
+  .card-foot{flex-direction:column;align-items:stretch}
+  .footer-inner{grid-template-columns:1fr}
+}
