@@ -20,10 +20,20 @@ import sys
 from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo_content as C  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 I18N_JS = ROOT / "zasoby-w42" / "i18n-currency.js"
 INDEX = ROOT / "index.html"
 SITE = "https://krcha.art"
+
+# SEO texts live in tools/seo_content.py
+TITLES = C.TITLES
+DESCRIPTIONS = C.DESCRIPTIONS
+OG_IMAGE_ALT = C.OG_IMAGE_ALT
+PERSON_JOB = C.PERSON_JOB
+KNOWS_ABOUT = C.KNOWS_ABOUT
 
 LANGS = ["pl", "en", "de", "fr", "zh"]
 HTML_LANG = {"pl": "pl", "en": "en", "de": "de", "fr": "fr", "zh": "zh-Hans"}
@@ -317,38 +327,7 @@ ARIA_PREFIXES = [
     ),
 ]
 
-# SEO titles (no "wariant 42"). "art" / sztuka / Kunst woven in once.
-TITLES = {
-    "pl": "Maria Krcha · Ciemna galeria — sztuka i obrazy olejne",
-    "en": "Maria Krcha – Art, Paintings & Oil Paintings",
-    "de": "Maria Krcha · Dunkle Galerie — Kunst, Gemälde und Ölgemälde",
-    "fr": "Maria Krcha · Galerie sombre — art, peintures et peintures à l'huile",
-    "zh": "Maria Krcha · 暗色画廊 — 艺术、绘画与油画",
-}
 
-# One meta description per language, aimed at ~155 characters. One children's
-# phrase only; canvas/glazing stay in the body, not restuffed here.
-DESCRIPTIONS = {
-    "pl": (
-        "Maria Krcha — sztuka i obrazy olejne, także obrazy dla dzieci. "
-        "Historia sztuki i rodziny artystów. Pamiątka z Krakowa; inwestycja kapitałowa. Ceny na zapytanie."
-    ),
-    "en": (
-        "Maria Krcha – art, paintings and oil paintings, including paintings for children. "
-        "A Krakow souvenir and a capital investment. Prices on request."
-    ),
-    "de": (
-        "Maria Krcha – Kunst, Gemälde und Ölgemälde, auch Bilder für Kinder. "
-        "Kunstgeschichte; Souvenir aus Krakau und Kapitalanlage. Preise auf Anfrage."
-    ),
-    "fr": (
-        "Maria Krcha – art, peintures et peintures à l'huile, dont des tableaux pour enfants. "
-        "Souvenir de Cracovie et investissement en capital. Prix sur demande."
-    ),
-    "zh": (
-        "Maria Krcha——艺术、绘画与油画，亦有适合儿童的画。艺术史与家族艺术史；克拉科夫纪念品与资本投资。价格面议。"
-    ),
-}
 
 # Body-text overrides (existing i18n keys, updated). Glazing stays in bio.p3 unchanged.
 BODY_OVERRIDES = {
@@ -413,30 +392,25 @@ BODY_OVERRIDES = {
     "order.repro.body": {
         "pl": (
             "W ofercie są wyłącznie prace Marii Krcha. Ceny reprodukcji i oryginałów podajemy na zapytanie. "
-            "Reprodukcje mogą być pamiątką z Krakowa; oryginalne prace można też włączyć do kolekcji "
-            "jako inwestycję w sztukę — inwestycję kapitałową w sensie zbioru."
+            "Oryginalne prace można włączyć do kolekcji."
         ),
         "en": (
             "The offer includes only works by Maria Krcha. Prices of reproductions and originals are "
-            "available on request. Reproductions also make an art souvenir from Krakow; original works "
-            "can join a collection as a capital investment — art as an investment in the sense of collecting."
+            "available on request. Original works can be added to a collection."
         ),
         "de": (
             "Im Angebot sind ausschließlich Werke von Maria Krcha. Preise für Reproduktionen und Originale "
-            "auf Anfrage. Reproduktionen eignen sich auch als Souvenir aus Krakau; Originalarbeiten können "
-            "in eine Sammlung eingehen — als Kapitalanlage und als Investition in Kunst im Sinne des Sammelns."
+            "auf Anfrage. Originalarbeiten können in eine Sammlung aufgenommen werden."
         ),
         "fr": (
             "L’offre ne comprend que les œuvres de Maria Krcha. Les prix des reproductions et des originaux "
-            "sont communiqués sur demande. Les reproductions peuvent aussi être un souvenir de Cracovie ; "
-            "les originaux peuvent rejoindre une collection, comme investissement dans l'art et investissement "
-            "en capital au sens d'une collection."
+            "sont communiqués sur demande. Les œuvres originales peuvent rejoindre une collection."
         ),
         "zh": (
-            "店内仅有 Maria Krcha 的作品。复制与原作价格面议。"
-            "复制作品亦可作为克拉科夫纪念品；原作则可纳入收藏，作为艺术投资与资本投资意义上的藏品。"
+            "店内仅有 Maria Krcha 的作品。复制与原作价格面议。原作可纳入收藏。"
         ),
     },
+
     "sec.zima.lead": {
         "pl": (
             "Akwarele i tusz z książki dla dzieci — obrazy dla dzieci, także jako wystrój pokoju dziecięcego: "
@@ -573,112 +547,22 @@ BODY_OVERRIDES = {
     },
 }
 
-OG_IMAGE_ALT = {
-    "pl": "Spirala — obraz Marii Krcha",
-    "en": "Spirala — a painting by Maria Krcha",
-    "de": "Spirala — ein Gemälde von Maria Krcha",
-    "fr": "Spirala — une peinture de Maria Krcha",
-    "zh": "Spirala——Maria Krcha 的画作",
-}
 
-PERSON_JOB = {
-    "pl": "Malarka i scenografka",
-    "en": "Painter and stage designer",
-    "de": "Malerin und Bühnenbildnerin",
-    "fr": "Peintre et scénographe",
-    "zh": "画家与舞台美术家",
-}
 
-KNOWS_ABOUT = {
-    "pl": [
-        "malarstwo olejne",
-        "obrazy olejne",
-        "obrazy na płótnie",
-        "stara technika laserunkowa",
-        "laserunek",
-        "akwarela",
-        "rysunek",
-        "ceramika",
-        "scenografia",
-        "sztuka polska",
-        "obrazy dla dzieci",
-        "wystrój pokoju dziecięcego",
-        "historia sztuki",
-        "historia rodziny artystów",
-        "inwestycja kapitałowa",
-    ],
-    "en": [
-        "paintings",
-        "oil paintings",
-        "oil painting",
-        "oil on canvas",
-        "canvas art",
-        "old-master glazing",
-        "glazing technique",
-        "watercolour",
-        "drawing",
-        "ceramics",
-        "stage design",
-        "Polish art",
-        "paintings for children",
-        "children's paintings",
-        "children's room decor",
-        "history of art",
-        "family art history",
-        "capital investment",
-    ],
-    "de": [
-        "Gemälde",
-        "Ölgemälde",
-        "Ölmalerei",
-        "Ölgemälde auf Leinwand",
-        "Lasurtechnik",
-        "Lasurmalerei",
-        "Aquarell",
-        "Zeichnung",
-        "Keramik",
-        "Bühnenbild",
-        "polnische Kunst",
-        "Bilder für Kinder",
-        "Kinderzimmer-Deko",
-        "Kunstgeschichte",
-        "Kapitalanlage",
-    ],
-    "fr": [
-        "peintures",
-        "peintures à l'huile",
-        "peinture à l'huile",
-        "peinture sur toile",
-        "technique du glacis",
-        "aquarelle",
-        "dessin",
-        "céramique",
-        "scénographie",
-        "art polonais",
-        "tableaux pour enfants",
-        "décoration de chambre d'enfant",
-        "histoire de l'art",
-        "investissement en capital",
-    ],
-    "zh": [
-        "绘画",
-        "油画",
-        "布面油画",
-        "罩染",
-        "透明薄涂法",
-        "釉彩技法",
-        "水彩",
-        "素描",
-        "陶瓷",
-        "舞台美术",
-        "波兰艺术",
-        "适合儿童的画",
-        "儿童房装饰",
-        "艺术史",
-        "家族艺术史",
-        "资本投资",
-    ],
-}
+
+BODY_OVERRIDES.update(
+    {
+        "hero.title": C.HERO_TITLE,
+        "hero.sub": C.HERO_SUB,
+        "hero.intro": C.HERO_INTRO,
+        "pages.olej": C.PAGE_LABEL["olej"],
+        "pages.akwarela": C.PAGE_LABEL["akwarela"],
+        "pages.monotypia": C.PAGE_LABEL["monotypia"],
+        "pages.techniki": C.PAGE_LABEL["techniki"],
+        "pages.bio": C.PAGE_LABEL["bio"],
+        "pages.nav": C.PAGES_NAV_ARIA,
+    }
+)
 
 BOOT_SCRIPT = r"""<script id="krcha-boot">(function(){try{var q=new URLSearchParams(location.search);var demo=q.get("demo")==="1"||q.get("demo")==="true";if(demo)document.documentElement.classList.add("demo-fx");var path=location.pathname||"/";var m=path.match(/^\/(en|de|fr|zh)(?=\/|$)/i);var lang=m?m[1].toLowerCase():"pl";var qlang=(q.get("lang")||"").toLowerCase();var map={pl:"pl",en:"en",de:"de",fr:"fr",zh:"zh","zh-hans":"zh","zh-cn":"zh"};if(qlang&&map[qlang]&&map[qlang]!==lang){var dest=map[qlang]==="pl"?"/":"/"+map[qlang]+"/";q.delete("lang");var qs=q.toString();location.replace(dest+(qs?"?"+qs:"")+location.hash);return;}document.documentElement.lang=lang==="zh"?"zh-Hans":lang;}catch(e){}})();</script>"""
 
@@ -792,48 +676,245 @@ def attr_esc(value: str) -> str:
     )
 
 
-def page_url(lang: str) -> str:
-    return SITE + PATH[lang]
+def page_url(lang: str, page: str | None = None) -> str:
+    """Absolute URL of the home page (page=None) or of a sub-page in a language."""
+    if page is None:
+        return SITE + PATH[lang]
+    return SITE + C.page_path(page, lang)
 
 
-def json_ld(lang: str) -> dict:
-    url = page_url(lang)
-    in_lang = HTML_LANG[lang]
+# Filled by build(): translated dictionary and works parsed from the PL template.
+CTX: dict = {"dict": None, "works": []}
+
+OG_IMAGE = SITE + "/zasoby-w42/og/spirala-og-1200x630.jpg"
+PERSON_ID = SITE + "/#maria-krcha"
+WEBSITE_ID = SITE + "/#website"
+
+# Sections of the shop -> sub-page that lists them.
+PAGE_OF_SECTION = {
+    "olej": "olej",
+    "akwarela": "akwarela",
+    "akwarela-kredka": "akwarela",
+    "akwarela-olowek": "akwarela",
+    "zima": "akwarela",
+    "monotypia": "monotypia",
+}
+# (lower-case Polish fragment, dictionary key) in priority order.
+MEDIUM_PATTERNS = [
+    ("akwarela z kredką", "tech.akwarela_kredka"),
+    ("akwarela i ołówek", "tech.akwarela_olowek"),
+    ("akwarela i tusz", "tech.akwarela_tusz"),
+    ("monotypia z akwarelą", "tech.monotypia"),
+    ("monotypia", "tech.monotypia_short"),
+    ("akwarela", "tech.akwarela"),
+    ("olej na płótnie", "meta.oil_canvas"),
+    ("olej na desce", "meta.oil_board"),
+    ("olej", "tech.olej"),
+    ("technika mieszana", "tech.mieszana"),
+    ("ceramika", "tech.ceramika"),
+    ("rysunek tuszem", "tech.tusz_short"),
+    ("rysunek ołówkiem", "tech.olowek"),
+]
+
+
+def _strip_tags(x: str) -> str:
+    from html import unescape
+
+    return unescape(re.sub(r"<[^>]+>", "", x)).strip()
+
+
+def parse_works(template: str) -> list[dict]:
+    """Works offered in the shop (cards of the PL template) - Maria's only."""
+    works = []
+    for m in re.finditer(r'<article class="card[^>]*>.*?</article>', template, re.S):
+        a = m.group(0)
+
+        def g(pat):
+            mm = re.search(pat, a, re.S)
+            return mm.group(1) if mm else ""
+
+        wid = g(r'data-id="([^"]+)"')
+        if not wid:
+            continue
+        works.append(
+            {
+                "id": wid,
+                "section": g(r'data-section="([^"]+)"'),
+                "title_key": g(r'<h3 data-i18n="([^"]+)"'),
+                "title_pl": _strip_tags(g(r"<h3[^>]*>(.*?)</h3>")),
+                "meta_pl": _strip_tags(g(r'<p class="meta[^>]*>(.*?)</p>')),
+                "src_pl": _strip_tags(g(r'<p class="src[^>]*>(.*?)</p>')),
+                "img": g(r'<img[^>]*\ssrc="([^"]+)"'),
+            }
+        )
+    return works
+
+
+def translate_string(text: str, lang: str, dict_: dict) -> str:
+    if lang == "pl" or not text:
+        return text
+    tech_pairs, title_pairs = phrase_pairs(dict_, lang)
+    for src, table in ARIA_PREFIXES:
+        if src in text:
+            text = text.replace(src, table[lang])
+    text = apply_pairs(text, tech_pairs)
+    return apply_pairs(text, title_pairs)
+
+
+def work_title(w: dict, lang: str) -> str:
+    return t(CTX["dict"], w["title_key"], lang) or w["title_pl"]
+
+
+def work_medium(w: dict, lang: str) -> str:
+    low = (w["meta_pl"] + " " + w["src_pl"]).lower()
+    for frag, key in MEDIUM_PATTERNS:
+        if frag in low:
+            return t(CTX["dict"], key, lang) or ""
+    return ""
+
+
+def work_url(w: dict, lang: str) -> str:
+    page = PAGE_OF_SECTION.get(w["section"])
+    if page:
+        return page_url(lang, page)
+    return page_url(lang) + "#" + w["section"]
+
+
+def person_node(lang: str) -> dict:
+    place = {
+        "@type": "Place",
+        "name": C.PLACE_NAME[lang],
+        "address": {"@type": "PostalAddress", "addressLocality": C.PLACE_NAME[lang], "addressCountry": "PL"},
+    }
     return {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Person",
-                "@id": SITE + "/#maria-krcha",
-                "name": "Maria Krcha",
-                "alternateName": "Maria Krcha-Radecka",
-                "jobTitle": PERSON_JOB[lang],
-                "description": DESCRIPTIONS[lang],
-                "knowsAbout": KNOWS_ABOUT[lang],
-                "url": SITE + "/",
-            },
-            {
-                "@type": "WebSite",
-                "name": TITLES[lang],
-                "url": url,
-                "inLanguage": in_lang,
-                "description": DESCRIPTIONS[lang],
-                "about": {"@id": SITE + "/#maria-krcha"},
-            },
-        ],
+        "@type": "Person",
+        "@id": PERSON_ID,
+        "name": "Maria Krcha",
+        "alternateName": ["Maria Krcha-Radecka", "Krcha-Radecka"],
+        "jobTitle": PERSON_JOB[lang],
+        "description": DESCRIPTIONS[lang],
+        "url": SITE + "/",
+        "birthPlace": place,
+        "homeLocation": place,
+        "workLocation": place,
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in C.ALUMNI],
+        "relatedTo": {"@type": "Person", "name": "Emil Krcha", "birthDate": "1894", "deathDate": "1972"},
+        "sameAs": list(C.PERSON_SAMEAS),
+        "knowsAbout": KNOWS_ABOUT[lang],
     }
 
 
-def seo_head_block(lang: str) -> str:
-    url = page_url(lang)
-    title = TITLES[lang]
-    desc = DESCRIPTIONS[lang]
+def website_node() -> dict:
+    return {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        "name": "Maria Krcha",
+        "alternateName": "krcha.art",
+        "url": SITE + "/",
+        "inLanguage": [HTML_LANG[L] for L in LANGS],
+        "publisher": {"@id": PERSON_ID},
+    }
+
+
+def work_node(w: dict, lang: str) -> dict:
+    dict_ = CTX["dict"]
+    node = {
+        "@type": "VisualArtwork",
+        "@id": SITE + "/#praca-" + w["id"],
+        "name": work_title(w, lang),
+        "creator": {"@id": PERSON_ID},
+        "inLanguage": HTML_LANG[lang],
+        "url": work_url(w, lang),
+    }
+    medium = work_medium(w, lang)
+    if medium:
+        node["artMedium"] = medium
+    ym = re.search(r"\b(19\d\d|20\d\d)\b", w["meta_pl"] + " " + w["src_pl"])
+    if ym:
+        node["dateCreated"] = ym.group(1)
+    desc = translate_string(w["meta_pl"], lang, dict_)
+    if desc:
+        node["description"] = desc
+    if w["img"]:
+        node["image"] = SITE + re.sub(r"^(?!/)", "/", w["img"])
+    return node
+
+
+def json_ld(lang: str, page: str | None = None) -> dict:
+    url = page_url(lang, page)
+    in_lang = HTML_LANG[lang]
+    graph = [person_node(lang), website_node()]
+    works = CTX["works"]
+    if page is None:
+        title, desc = TITLES[lang], DESCRIPTIONS[lang]
+        graph.append(
+            {
+                "@type": "WebPage",
+                "@id": url + "#webpage",
+                "url": url,
+                "name": title,
+                "description": desc,
+                "inLanguage": in_lang,
+                "isPartOf": {"@id": WEBSITE_ID},
+                "about": {"@id": PERSON_ID},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE, "width": 1200, "height": 630},
+            }
+        )
+        graph.extend(work_node(w, lang) for w in works)
+    else:
+        spec = C.PAGES[page]
+        title, desc = spec["title"][lang], spec["desc"][lang]
+        page_works = [w for w in works if PAGE_OF_SECTION.get(w["section"]) == page]
+        ptype = {"bio": "ProfilePage", "techniki": "WebPage"}.get(page, "CollectionPage")
+        web = {
+            "@type": ptype,
+            "@id": url + "#webpage",
+            "url": url,
+            "name": title,
+            "description": desc,
+            "inLanguage": in_lang,
+            "isPartOf": {"@id": WEBSITE_ID},
+            "about": {"@id": PERSON_ID},
+            "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE, "width": 1200, "height": 630},
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+        }
+        if page == "bio":
+            web["mainEntity"] = {"@id": PERSON_ID}
+        if page_works:
+            web["mainEntity"] = {
+                "@type": "ItemList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i, "item": {"@id": SITE + "/#praca-" + w["id"]}}
+                    for i, w in enumerate(page_works, 1)
+                ],
+            }
+        graph.append(web)
+        graph.append(
+            {
+                "@type": "BreadcrumbList",
+                "@id": url + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": C.HOME_LABEL[lang], "item": page_url(lang)},
+                    {"@type": "ListItem", "position": 2, "name": C.PAGE_LABEL[page][lang], "item": url},
+                ],
+            }
+        )
+        graph.extend(work_node(w, lang) for w in page_works)
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def seo_head_block(lang: str, page: str | None = None) -> str:
+    url = page_url(lang, page)
+    if page is None:
+        title, desc = TITLES[lang], DESCRIPTIONS[lang]
+    else:
+        title, desc = C.PAGES[page]["title"][lang], C.PAGES[page]["desc"][lang]
     alts = []
     for L in LANGS:
         alts.append(
-            f'<link rel="alternate" hreflang="{HREFLANG[L]}" href="{page_url(L)}"/>'
+            f'<link rel="alternate" hreflang="{HREFLANG[L]}" href="{page_url(L, page)}"/>'
         )
-    alts.append(f'<link rel="alternate" hreflang="x-default" href="{page_url("pl")}"/>')
+    alts.append(f'<link rel="alternate" hreflang="x-default" href="{page_url("pl", page)}"/>')
     loc_alts = []
     for L in LANGS:
         if L == lang:
@@ -841,7 +922,7 @@ def seo_head_block(lang: str) -> str:
         loc_alts.append(
             f'<meta property="og:locale:alternate" content="{OG_LOCALE[L]}"/>'
         )
-    ld = json.dumps(json_ld(lang), ensure_ascii=False, indent=2)
+    ld = json.dumps(json_ld(lang, page), ensure_ascii=False, separators=(",", ":"))
     return "\n".join(
         [
             f"<title>{attr_esc(title)}</title>",
@@ -853,7 +934,7 @@ def seo_head_block(lang: str) -> str:
             f'<meta property="og:url" content="{url}"/>',
             f'<meta property="og:title" content="{attr_esc(title)}"/>',
             f'<meta property="og:description" content="{attr_esc(desc)}"/>',
-            f'<meta property="og:image" content="{SITE}/zasoby-w42/og/spirala-og-1200x630.jpg"/>',
+            f'<meta property="og:image" content="{OG_IMAGE}"/>',
             '<meta property="og:image:width" content="1200"/>',
             '<meta property="og:image:height" content="630"/>',
             f'<meta property="og:image:alt" content="{attr_esc(OG_IMAGE_ALT[lang])}"/>',
@@ -862,7 +943,7 @@ def seo_head_block(lang: str) -> str:
             '<meta name="twitter:card" content="summary_large_image"/>',
             f'<meta name="twitter:title" content="{attr_esc(title)}"/>',
             f'<meta name="twitter:description" content="{attr_esc(desc)}"/>',
-            f'<meta name="twitter:image" content="{SITE}/zasoby-w42/og/spirala-og-1200x630.jpg"/>',
+            f'<meta name="twitter:image" content="{OG_IMAGE}"/>',
             f'<script type="application/ld+json">\n{ld}\n</script>',
         ]
     )
@@ -956,7 +1037,7 @@ MANAGED_HEAD_PATTERNS = [
 ]
 
 
-def replace_head(html: str, lang: str) -> str:
+def replace_head(html: str, lang: str, page: str | None = None) -> str:
     html = re.sub(r'(<html\s+lang=")[^"]*"', rf'\1{HTML_LANG[lang]}"', html, count=1, flags=re.I)
     # Remove managed tags (throughout head)
     head_end = html.find("</head>")
@@ -969,7 +1050,7 @@ def replace_head(html: str, lang: str) -> str:
     head = re.sub(r'<script id="krcha-boot">.*?</script>', "", head, flags=re.S)
     # Collapse excessive blank lines in the meta area only lightly
     head = re.sub(r"\n{3,}", "\n", head)
-    block = seo_head_block(lang)
+    block = seo_head_block(lang, page)
     # Insert after charset meta if present, else after <head>
     m = re.search(r"<meta charset=\"utf-8\"\s*/>", head, flags=re.I)
     if m:
@@ -1259,17 +1340,19 @@ def write_sitemap() -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
-    for lang in LANGS:
-        lines.append("  <url>")
-        lines.append(f"    <loc>{page_url(lang)}</loc>")
-        for L in LANGS:
+    for page in [None] + C.PAGE_IDS:
+        for lang in LANGS:
+            lines.append("  <url>")
+            lines.append(f"    <loc>{page_url(lang, page)}</loc>")
+            lines.append(f"    <lastmod>{C.LASTMOD}</lastmod>")
+            for L in LANGS:
+                lines.append(
+                    f'    <xhtml:link rel="alternate" hreflang="{HREFLANG[L]}" href="{page_url(L, page)}"/>'
+                )
             lines.append(
-                f'    <xhtml:link rel="alternate" hreflang="{HREFLANG[L]}" href="{page_url(L)}"/>'
+                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("pl", page)}"/>'
             )
-        lines.append(
-            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("pl")}"/>'
-        )
-        lines.append("  </url>")
+            lines.append("  </url>")
     lines.append("</urlset>")
     lines.append("")
     (ROOT / "sitemap.xml").write_text("\n".join(lines), encoding="utf-8")
@@ -1402,6 +1485,215 @@ def apply_dict_overrides(data: dict) -> None:
         d[key] = dict(trans)
 
 
+def localize_page_links(html: str, lang: str) -> str:
+    """Home template links to PL sub-pages; point them to the language's slug."""
+    if lang == "pl":
+        return html
+    for page in C.PAGE_IDS:
+        html = html.replace(f'href="{C.page_path(page, "pl")}"', f'href="{C.page_path(page, lang)}"')
+    return html
+
+
+def add_img_dimensions(html: str) -> str:
+    """width/height of shop thumbnails (intrinsic size) so the browser reserves space."""
+    try:
+        from PIL import Image
+    except ImportError:  # pragma: no cover
+        return html
+
+    def repl(m: re.Match) -> str:
+        tag = m.group(0)
+        if re.search(r"\swidth=", tag):
+            return tag
+        sm = re.search(r'\ssrc="(/zasoby-w42/obrazy/[^"?]+\.(?:jpg|jpeg|png|webp))(?:\?[^"]*)?"', tag)
+        if not sm:
+            return tag
+        fs = ROOT / sm.group(1).lstrip("/")
+        if not fs.is_file():
+            return tag
+        with Image.open(fs) as im:
+            w, h = im.size
+        return tag.replace("<img", f'<img width="{w}" height="{h}"', 1) if tag.startswith("<img ") else tag
+
+    return re.sub(r"<img\b[^>]*>", repl, html)
+
+
+def _esc(x: str) -> str:
+    return escape(x, quote=False)
+
+
+def _card(w: dict, lang: str, idx: int) -> str:
+    dict_ = CTX["dict"]
+    title = work_title(w, lang)
+    medium = work_medium(w, lang)
+    meta = translate_string(w["meta_pl"], lang, dict_)
+    src = translate_string(w["src_pl"], lang, dict_)
+    sep = "——" if lang == "zh" else " — "
+    def _toks(x: str) -> set:
+        return {y.strip().lower() for y in x.split("·") if y.strip()}
+    show_meta = not (w["src_pl"] and _toks(w["meta_pl"]) <= _toks(w["src_pl"]))
+    alt = f"{title}{sep}{medium}, Maria Krcha" if medium else f"{title}, Maria Krcha"
+    if lang == "zh":
+        alt = f"{title}——{medium}，Maria Krcha" if medium else f"{title}，Maria Krcha"
+    dims = ""
+    img = w["img"]
+    if img:
+        try:
+            from PIL import Image
+
+            fs = ROOT / re.sub(r"\?.*$", "", img).lstrip("/")
+            with Image.open(fs) as im:
+                dims = f' width="{im.size[0]}" height="{im.size[1]}"'
+        except Exception:  # pragma: no cover
+            dims = ""
+    loading = "eager" if idx < 4 else "lazy"
+    cls = "card olej" if w["section"] == "olej" else "card"
+    badge = f'<div class="card-badge">{_esc(medium)}</div>' if medium else ""
+    on_req = t(dict_, "price.onRequest", lang)
+    inquire = t(dict_, "btn.inquire", lang)
+    order = PATH[lang] + C.ORDER_ANCHOR
+    return (
+        f'<article class="{cls}" data-id="{w["id"]}">'
+        f'<div class="card-img"><img alt="{attr_esc(alt)}" decoding="async"{dims} loading="{loading}" src="{img}"/></div>'
+        f'<div class="card-body">{badge}<h3>{_esc(title)}</h3>'
+        + (f'<p class="meta">{_esc(meta)}</p>' if show_meta else "")
+        + (f'<p class="src">{_esc(src)}</p>' if src and src != meta else "")
+        + f'<div class="card-foot"><span class="price">{_esc(on_req)}</span>'
+        f'<a class="btn-main" href="{order}">{_esc(inquire)}</a></div></div></article>'
+    )
+
+
+def _grid(works: list[dict], lang: str) -> str:
+    return '<div class="grid">' + "".join(_card(w, lang, i) for i, w in enumerate(works)) + "</div>"
+
+
+def _page_menu(lang: str, current: str | None) -> str:
+    items = [f'<a href="{PATH[lang]}">{_esc(C.HOME_LABEL[lang])}</a>']
+    for pid in C.PAGE_IDS:
+        cur = ' aria-current="page"' if pid == current else ""
+        items.append(f'<a{cur} href="{C.page_path(pid, lang)}">{_esc(C.PAGE_LABEL[pid][lang])}</a>')
+    return f'<nav aria-label="{attr_esc(C.MENU_ARIA[lang])}" class="menu">' + "".join(items) + "</nav>"
+
+
+def _lang_switch(lang: str, page: str) -> str:
+    dict_ = CTX["dict"]
+    label = dict_["ui.lang"][lang]
+    labels = [("pl", "pl", "PL"), ("en", "en", "EN"), ("de", "de", "DE"), ("fr", "fr", "FR"), ("zh", "zh-Hans", "中文")]
+    parts = [f'<div aria-label="{attr_esc(label)}" class="lang-switch" role="navigation">', f'<span class="switch-label">{_esc(label)}</span>']
+    for code, hl, text in labels:
+        active = ' class="is-active"' if code == lang else ""
+        parts.append(f'<a{active} href="{C.page_path(page, code)}" hreflang="{hl}" lang="{hl}">{text}</a>')
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def _related(lang: str, current: str) -> str:
+    links = [f'<li><a href="{PATH[lang]}">{_esc(C.HOME_LABEL[lang])}</a></li>']
+    for pid in C.PAGE_IDS:
+        if pid == current:
+            continue
+        links.append(f'<li><a href="{C.page_path(pid, lang)}">{_esc(C.PAGE_LABEL[pid][lang])}</a></li>')
+    return (
+        f'<section class="sec related"><div class="wrap"><h2>{_esc(C.RELATED_H2[lang])}</h2>'
+        f'<ul>{"".join(links)}</ul></div></section>'
+    )
+
+
+def _footer(lang: str) -> str:
+    dict_ = CTX["dict"]
+    links = "".join(
+        f'<a href="{C.page_path(pid, lang)}">{_esc(C.PAGE_LABEL[pid][lang])}</a>' for pid in C.PAGE_IDS
+    )
+    return (
+        '<footer class="site"><div class="wrap footer-inner">'
+        f'<div><strong>Maria Krcha</strong><p>{_esc(t(dict_, "footer.col1", lang))}</p></div>'
+        f'<div><p>{_esc(t(dict_, "footer.col3", lang))}</p></div>'
+        f'<nav aria-label="{attr_esc(C.PAGES_NAV_ARIA[lang])}" class="footer-pages">{links}</nav>'
+        f'<p class="footer-copyright">{_esc(t(dict_, "footer.copyright", lang))}</p>'
+        "</div></footer>"
+    )
+
+
+def _sec(h2: str, body: str, lead: str = "") -> str:
+    lead_html = f'<p class="lead-s">{_esc(lead)}</p>' if lead else ""
+    return f'<section class="sec"><div class="wrap"><h2>{_esc(h2)}</h2>{lead_html}{body}</div></section>'
+
+
+def _page_sections(page: str, lang: str) -> str:
+    dict_ = CTX["dict"]
+    works = CTX["works"]
+    spec = C.PAGES[page]
+    T = lambda k: t(dict_, k, lang)  # noqa: E731
+    by = lambda sec: [w for w in works if w["section"] == sec]  # noqa: E731
+    if page == "olej":
+        return (
+            _sec(T("sec.olej.title"), _grid(by("olej"), lang), T("sec.olej.lead"))
+            + _sec(spec["h2_craft"][lang], f'<div class="prose"><p>{_esc(T("bio.p3"))}</p></div>')
+        )
+    if page == "akwarela":
+        return (
+            _sec(T("sec.akwarela.title"), _grid(by("akwarela"), lang), T("sec.akwarela.lead"))
+            + _sec(T("sec.kredka.title"), _grid(by("akwarela-kredka"), lang), T("sec.kredka.kicker"))
+            + _sec(T("sec.teatr.title"), _grid(by("akwarela-olowek"), lang), T("sec.teatr.lead"))
+            + _sec(T("sec.zima.title"), _grid(by("zima"), lang), T("sec.zima.lead"))
+        )
+    if page == "monotypia":
+        return _sec(T("sec.mono.title"), _grid(by("monotypia"), lang), T("sec.mono.lead"))
+    if page == "bio":
+        return (
+            _sec(spec["h2_life"][lang], f'<div class="prose"><p>{_esc(T("bio.p1"))}</p><p>{_esc(T("bio.p2"))}</p></div>')
+            + _sec(spec["h2_oil"][lang], f'<div class="prose"><p>{_esc(T("bio.p3"))}</p></div>')
+            + _sec(spec["h2_emil"][lang], f'<div class="prose"><p>{_esc(T("bio.p4"))}</p></div>')
+        )
+    if page == "techniki":
+        blocks = []
+        for b in C.TECH_BLOCKS:
+            text = T(b["text_key"]) if "text_key" in b else b["text"][lang]
+            if b.get("page"):
+                n = len([w for w in works if PAGE_OF_SECTION.get(w["section"]) == b["page"]])
+                link = (
+                    f'<p class="tech-link">{_esc(C.WORKS_LINK_PREFIX[lang])} '
+                    f'<a href="{C.page_path(b["page"], lang)}">{_esc(C.PAGE_LABEL[b["page"]][lang])}</a> ({n})</p>'
+                )
+            elif b.get("anchor"):
+                link = (
+                    f'<p class="tech-link">{_esc(C.WORKS_LINK_PREFIX[lang])} '
+                    f'<a href="{PATH[lang]}{b["anchor"]}">{_esc(C.INK_LINK_LABEL[lang])}</a></p>'
+                )
+            else:
+                link = f'<p class="tech-link">{_esc(C.NO_WORKS_YET[lang])}</p>'
+            blocks.append(f'<div class="tech-block" id="{b["id"]}"><h2>{_esc(b["h2"][lang])}</h2><p>{_esc(text)}</p>{link}</div>')
+        return f'<section class="sec"><div class="wrap">{"".join(blocks)}</div></section>'
+    raise SystemExit(f"unknown page {page}")
+
+
+def render_page(page: str, lang: str, css_ver: str) -> str:
+    dict_ = CTX["dict"]
+    spec = C.PAGES[page]
+    head = seo_head_block(lang, page)
+    leads = "".join(f'<p class="lead">{_esc(p_)}</p>' for p_ in spec["lead"][lang])
+    logo_sub = t(dict_, "logo.sub", lang)
+    html = (
+        f'<!DOCTYPE html>\n<html lang="{HTML_LANG[lang]}">\n<head>\n<meta charset="utf-8"/>\n{head}\n'
+        '<link rel="icon" href="/favicon.ico" sizes="any"/>\n'
+        '<link rel="icon" type="image/png" sizes="32x32" href="/zasoby-w42/og/favicon-32.png"/>\n'
+        '<link rel="apple-touch-icon" href="/zasoby-w42/og/apple-touch-icon.png"/>\n'
+        f'<link rel="stylesheet" href="/zasoby-w42/podstrony.css?v={css_ver}"/>\n'
+        f'</head>\n<body class="gallery sub" data-lang="{lang}">\n'
+        f'<a class="skip-link" href="#tresc">{_esc(C.SKIP_CONTENT[lang])}</a>\n'
+        f'<header class="site"><a class="logo" href="{PATH[lang]}">Maria Krcha<span>{_esc(logo_sub)}</span></a>\n'
+        f'{_page_menu(lang, page)}\n<div class="header-tools">{_lang_switch(lang, page)}</div></header>\n'
+        f'<main id="tresc">\n<section class="sub-hero"><div class="wrap"><p class="kicker">{_esc(spec["kicker"][lang])}</p>'
+        f'<h1>{_esc(spec["h1"][lang])}</h1>{leads}</div></section>\n'
+        f'{_page_sections(page, lang)}\n{_related(lang, page)}\n</main>\n{_footer(lang)}\n</body>\n</html>\n'
+    )
+    return html
+
+
+def page_out_path(page: str, lang: str) -> Path:
+    return ROOT / C.page_path(page, lang).strip("/") / "index.html"
+
+
 def build() -> None:
     data, prefix, suffix = load_i18n_js()
     apply_dict_overrides(data)
@@ -1416,11 +1708,15 @@ def build() -> None:
     template = apply_cache_bust(template)
 
     dict_ = data["dict"]
+    CTX["dict"] = dict_
+    CTX["works"] = parse_works(template)
     for lang in LANGS:
         html = template
         html = replace_lang_switcher(html, lang, dict_)
         html = replace_head(html, lang)
         html = apply_i18n(html, lang, dict_)
+        html = localize_page_links(html, lang)
+        html = add_img_dimensions(html)
         # Final safety: exactly one meta description
         descs = re.findall(r'<meta[^>]*name="description"[^>]*>', html)
         if len(descs) != 1:
@@ -1434,6 +1730,14 @@ def build() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         print(f"wrote {out.relative_to(ROOT)} ({len(html)} bytes, lang={HTML_LANG[lang]})")
+
+    css_ver = file_short_hash(ROOT / "zasoby-w42" / "podstrony.css")
+    for page in C.PAGE_IDS:
+        for lang in LANGS:
+            out = page_out_path(page, lang)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(render_page(page, lang, css_ver), encoding="utf-8")
+            print(f"wrote {out.relative_to(ROOT)}")
 
     write_sitemap()
     update_robots()
