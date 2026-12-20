@@ -560,6 +560,7 @@ BODY_OVERRIDES.update(
         "pages.monotypia": C.PAGE_LABEL["monotypia"],
         "pages.techniki": C.PAGE_LABEL["techniki"],
         "pages.bio": C.PAGE_LABEL["bio"],
+        "pages.emil": C.PAGE_LABEL["emil"],
         "pages.nav": C.PAGES_NAV_ARIA,
     }
 )
@@ -688,6 +689,7 @@ CTX: dict = {"dict": None, "works": []}
 
 OG_IMAGE = SITE + "/zasoby-w42/og/spirala-og-1200x630.jpg"
 PERSON_ID = SITE + "/#maria-krcha"
+EMIL_ID = SITE + "/#emil-krcha"
 WEBSITE_ID = SITE + "/#website"
 
 # Sections of the shop -> sub-page that lists them.
@@ -798,9 +800,29 @@ def person_node(lang: str) -> dict:
         "homeLocation": place,
         "workLocation": place,
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in C.ALUMNI],
-        "relatedTo": {"@type": "Person", "name": "Emil Krcha", "birthDate": "1894", "deathDate": "1972"},
+        "relatedTo": {"@type": "Person", "@id": EMIL_ID, "name": "Emil Krcha", "birthDate": "1894", "deathDate": "1972", "url": page_url(lang, "emil")},
         "sameAs": list(C.PERSON_SAMEAS),
         "knowsAbout": KNOWS_ABOUT[lang],
+    }
+
+
+
+
+def emil_person_node(lang: str) -> dict:
+    return {
+        "@type": "Person",
+        "@id": EMIL_ID,
+        "name": "Emil Krcha",
+        "jobTitle": C.EMIL_JOB[lang],
+        "description": C.PAGES["emil"]["desc"][lang],
+        "url": page_url(lang, "emil"),
+        "birthDate": "1894",
+        "deathDate": "1972",
+        "birthPlace": {"@type": "Place", "name": "Kałusz"},
+        "deathPlace": {"@type": "Place", "name": C.PLACE_NAME[lang], "address": {"@type": "PostalAddress", "addressLocality": C.PLACE_NAME[lang], "addressCountry": "PL"}},
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Akademia Sztuk Pięknych w Krakowie"}],
+        "relatedTo": {"@id": PERSON_ID},
+        "sameAs": list(C.EMIL_SAMEAS),
     }
 
 
@@ -865,7 +887,7 @@ def json_ld(lang: str, page: str | None = None) -> dict:
         spec = C.PAGES[page]
         title, desc = spec["title"][lang], spec["desc"][lang]
         page_works = [w for w in works if PAGE_OF_SECTION.get(w["section"]) == page]
-        ptype = {"bio": "ProfilePage", "techniki": "WebPage"}.get(page, "CollectionPage")
+        ptype = {"bio": "ProfilePage", "emil": "ProfilePage", "techniki": "WebPage"}.get(page, "CollectionPage")
         web = {
             "@type": ptype,
             "@id": url + "#webpage",
@@ -880,6 +902,10 @@ def json_ld(lang: str, page: str | None = None) -> dict:
         }
         if page == "bio":
             web["mainEntity"] = {"@id": PERSON_ID}
+        if page == "emil":
+            graph.append(emil_person_node(lang))
+            web["about"] = {"@id": EMIL_ID}
+            web["mainEntity"] = {"@id": EMIL_ID}
         if page_works:
             web["mainEntity"] = {
                 "@type": "ItemList",
@@ -1640,10 +1666,45 @@ def _page_sections(page: str, lang: str) -> str:
     if page == "monotypia":
         return _sec(T("sec.mono.title"), _grid(by("monotypia"), lang), T("sec.mono.lead"))
     if page == "bio":
+        emil_link = f'<p><a href="{C.page_path("emil", lang)}">Emil Krcha</a> — {_esc(C.EMIL_BIO_LINK_DESC[lang])}</p>'
         return (
             _sec(spec["h2_life"][lang], f'<div class="prose"><p>{_esc(T("bio.p1"))}</p><p>{_esc(T("bio.p2"))}</p></div>')
             + _sec(spec["h2_oil"][lang], f'<div class="prose"><p>{_esc(T("bio.p3"))}</p></div>')
-            + _sec(spec["h2_emil"][lang], f'<div class="prose"><p>{_esc(T("bio.p4"))}</p></div>')
+            + _sec(spec["h2_emil"][lang], f'<div class="prose"><p>{_esc(T("bio.p4"))}</p>{emil_link}</div>')
+        )
+    if page == "emil":
+        bio_html = '<div class="prose">' + "".join(f"<p>{_esc(p)}</p>" for p in C.EMIL_BIO_PARAS[lang]) + "</div>"
+        work_html = '<div class="prose">' + "".join(f"<p>{_esc(p)}</p>" for p in C.EMIL_WORK_PARAS[lang]) + "</div>"
+        fam_html = '<div class="prose">' + "".join(f"<p>{_esc(p)}</p>" for p in C.EMIL_FAMILY_PARAS[lang]) + "</div>"
+        combo_cards = []
+        for idx, cb in enumerate(C.EMIL_COMBOS):
+            dims = ""
+            try:
+                from PIL import Image
+                fs = ROOT / cb["img"].lstrip("/")
+                with Image.open(fs) as im:
+                    dims = f' width="{im.size[0]}" height="{im.size[1]}"'
+            except Exception:
+                dims = ""
+            loading = "eager" if idx < 2 else "lazy"
+            combo_cards.append(
+                f'<figure class="emil-card">'
+                f'<img alt="{attr_esc(cb["alt"][lang])}" decoding="async"{dims} loading="{loading}" src="{cb["img"]}"/>'
+                f'<figcaption><h3>{_esc(cb["title"][lang])}</h3><p>{_esc(cb["cap"][lang])}</p></figcaption>'
+                f'</figure>'
+            )
+        combos_html = '<div class="emil-grid">' + "".join(combo_cards) + "</div>"
+        src_items = "".join(
+            f'<li><a href="{attr_esc(u)}" rel="noopener noreferrer" target="_blank">{_esc(lbl)}</a></li>'
+            for lbl, u in C.EMIL_SOURCES
+        )
+        sources_html = f'<ul class="source-list">{src_items}</ul>'
+        return (
+            _sec(spec["h2_bio"][lang], bio_html)
+            + _sec(spec["h2_work"][lang], work_html)
+            + _sec(spec["h2_family"][lang], fam_html)
+            + _sec(spec["h2_combos"][lang], combos_html, spec["combos_lead"][lang])
+            + _sec(spec["h2_sources"][lang], sources_html)
         )
     if page == "techniki":
         blocks = []

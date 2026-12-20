@@ -10,13 +10,14 @@ from __future__ import annotations
 LANGS = ["pl", "en", "de", "fr", "zh"]
 
 # Page ids -> slug per language (path without leading/trailing slash).
-PAGE_IDS = ["olej", "akwarela", "monotypia", "techniki", "bio"]
+PAGE_IDS = ["olej", "akwarela", "monotypia", "techniki", "bio", "emil"]
 PAGE_SLUG = {
     "olej": {"pl": "obrazy-olejne", "en": "oil-paintings", "de": "oelgemaelde", "fr": "peintures-a-l-huile", "zh": "youhua"},
     "akwarela": {"pl": "akwarela", "en": "watercolours", "de": "aquarelle", "fr": "aquarelles", "zh": "shuicai"},
     "monotypia": {"pl": "monotypia", "en": "monotype", "de": "monotypie", "fr": "monotype", "zh": "danbanhua"},
     "techniki": {"pl": "techniki", "en": "techniques", "de": "techniken", "fr": "techniques", "zh": "jifa"},
     "bio": {"pl": "o-artystce", "en": "about-the-artist", "de": "ueber-die-kuenstlerin", "fr": "a-propos-de-l-artiste", "zh": "guanyu-yishujia"},
+    "emil": {"pl": "emil-krcha", "en": "emil-krcha", "de": "emil-krcha", "fr": "emil-krcha", "zh": "emil-krcha"},
 }
 LANG_PREFIX = {"pl": "", "en": "/en", "de": "/de", "fr": "/fr", "zh": "/zh"}
 
@@ -26,7 +27,7 @@ def page_path(page: str, lang: str) -> str:
 
 
 # Sitemap lastmod (bump when content changes).
-LASTMOD = "2026-12-02"
+LASTMOD = "2026-12-20"
 
 # Link/label texts for the footer, section links and sub-page menus.
 PAGE_LABEL = {
@@ -64,6 +65,13 @@ PAGE_LABEL = {
         "de": "Über die Künstlerin: Maria Krcha-Radecka",
         "fr": "À propos de l’artiste : Maria Krcha-Radecka",
         "zh": "关于艺术家：Maria Krcha-Radecka",
+    },
+    "emil": {
+        "pl": "Emil Krcha",
+        "en": "Emil Krcha",
+        "de": "Emil Krcha",
+        "fr": "Emil Krcha",
+        "zh": "Emil Krcha",
     },
 }
 HOME_LABEL = {
@@ -419,6 +427,100 @@ PAGES = {
             "zh": "Emil Krcha",
         },
     },
+    "emil": {
+        "title": {
+            "pl": "Emil Krcha (1894–1972) — malarz | krcha.art",
+            "en": "Emil Krcha (1894–1972) – Polish painter | krcha.art",
+            "de": "Emil Krcha (1894–1972) – polnischer Maler | krcha.art",
+            "fr": "Emil Krcha (1894–1972) – peintre polonais | krcha.art",
+            "zh": "Emil Krcha (1894–1972) — 波兰画家 | krcha.art",
+        },
+        "desc": {
+            "pl": "Emil Krcha (1894–1972) — polski malarz postimpresjonista, profesor ASP w Krakowie i PWSSP we Wrocławiu, dziadek stryjeczny Marii Krcha. Biogram i kontekst rodzinny.",
+            "en": "Emil Krcha (1894–1972) – Polish post-impressionist painter, professor at the Academy of Fine Arts in Kraków and Wrocław, great-uncle of Maria Krcha. Biography and family context.",
+            "de": "Emil Krcha (1894–1972) – polnischer postimpressionistischer Maler, Professor an den Kunstakademien in Krakau und Breslau, Großonkel von Maria Krcha. Biografie.",
+            "fr": "Emil Krcha (1894–1972) – peintre post-impressionniste polonais, professeur aux Beaux-Arts de Cracovie et Wrocław, grand-oncle de Maria Krcha. Biographie.",
+            "zh": "Emil Krcha（1894–1972）——波兰后印象派画家，克拉科夫与弗罗茨瓦夫美术学院教授，Maria Krcha 的叔祖父。生平简介与家族背景。",
+        },
+        "kicker": {
+            "pl": "Historia rodziny artystów · 1894–1972",
+            "en": "Family of artists · 1894–1972",
+            "de": "Künstlerfamilie · 1894–1972",
+            "fr": "Famille d’artistes · 1894–1972",
+            "zh": "艺术世家 · 1894–1972",
+        },
+        "h1": {
+            "pl": "Emil Krcha (1894–1972) — malarz",
+            "en": "Emil Krcha (1894–1972) – painter",
+            "de": "Emil Krcha (1894–1972) – Maler",
+            "fr": "Emil Krcha (1894–1972) – peintre",
+            "zh": "Emil Krcha (1894–1972) — 画家",
+        },
+        "lead": {
+            "pl": [
+                "Emil Krcha (ur. 1894 w Kałuszu, zm. 1972 w Krakowie) — polski malarz postimpresjonista, pedagog, współzałożyciel Zrzeszenia Artystów Plastyków «Zwornik», profesor PWSSP we Wrocławiu i ASP w Krakowie.",
+                "Brat dziadka Marii Krcha-Radeckiej, czyli jej dziadek stryjeczny. Ta strona ma charakter wyłącznie informacyjny — obrazy Emila Krcha nie są przedmiotem sprzedaży w galerii krcha.art.",
+            ],
+            "en": [
+                "Emil Krcha (b. 1894 in Kałusz, d. 1972 in Kraków) – Polish post-impressionist painter, educator, co-founder of the «Zwornik» artists’ group, professor in Wrocław and at the Academy of Fine Arts in Kraków.",
+                "Brother of Maria Krcha-Radecka’s grandfather (her great-uncle). This page is purely informational — paintings by Emil Krcha are not for sale at krcha.art.",
+            ],
+            "de": [
+                "Emil Krcha (geb. 1894 in Kałusz, gest. 1972 in Krakau) – polnischer postimpressionistischer Maler, Pädagoge, Mitbegründer der Künstlergruppe «Zwornik», Professor in Breslau und an der Kunstakademie in Krakau.",
+                "Bruder des Großvaters von Maria Krcha-Radecka (ihr Großonkel). Diese Seite dient ausschließlich der Information — Gemälde von Emil Krcha stehen auf krcha.art nicht zum Verkauf.",
+            ],
+            "fr": [
+                "Emil Krcha (né en 1894 à Kałusz, mort en 1972 à Cracovie) – peintre post-impressionniste polonais, pédagogue, cofondateur du groupe «Zwornik», professeur à Wrocław et à l’Académie des Beaux-Arts de Cracovie.",
+                "Frère du grand-père de Maria Krcha-Radecka (son grand-oncle). Cette page est purement informative — les tableaux d’Emil Krcha ne sont pas à vendre sur krcha.art.",
+            ],
+            "zh": [
+                "Emil Krcha（1894年生于卡卢什，1972年卒于克拉科夫）——波兰后印象派画家、教育家、「Zwornik」艺术团体联合创始人，弗罗茨瓦夫与克拉科夫美术学院教授。",
+                "他是 Maria Krcha-Radecka 祖父的兄弟（叔祖父）。本页仅供资料介绍，krcha.art 不出售 Emil Krcha 的画作。",
+            ],
+        },
+        "h2_bio": {
+            "pl": "Życiorys",
+            "en": "Biography",
+            "de": "Biografie",
+            "fr": "Biographie",
+            "zh": "生平",
+        },
+        "h2_work": {
+            "pl": "Twórczość i wystawy",
+            "en": "Work and exhibitions",
+            "de": "Werk und Ausstellungen",
+            "fr": "Œuvre et expositions",
+            "zh": "创作与展览",
+        },
+        "h2_family": {
+            "pl": "Pokrewieństwo z Marią Krcha i informacja o ofercie",
+            "en": "Family connection to Maria Krcha and offer notice",
+            "de": "Verwandtschaft mit Maria Krcha und Hinweis zum Angebot",
+            "fr": "Lien familial avec Maria Krcha et mention sur l’offre",
+            "zh": "与 Maria Krcha 的亲属关系及说明",
+        },
+        "h2_combos": {
+            "pl": "Kompozycje z kadrami obrazów Emila Krcha i Marii Krcha",
+            "en": "Compositions pairing frames by Emil Krcha and Maria Krcha",
+            "de": "Kompositionen aus Bildausschnitten von Emil Krcha und Maria Krcha",
+            "fr": "Compositions mêlant des cadres d’Emil Krcha et de Maria Krcha",
+            "zh": "Emil Krcha 与 Maria Krcha 画作画面组合",
+        },
+        "combos_lead": {
+            "pl": "Poniższe zestawienia to graficzne inspiracje (dyptyki i przenikanie) złożone z prawdziwych kadrów obrazów Emila Krcha i prac Marii Krcha. Nie są wspólną ofertą ani nowymi dziełami podszywającymi się pod oryginał.",
+            "en": "The pairings below are graphic inspirations (diptychs and an overlay) combining frames from paintings by Emil Krcha and works by Maria Krcha. They are not a joint offer or original works for sale.",
+            "de": "Die folgenden Zusammenstellungen sind grafische Inspirationen (Diptychen und Überblendung) aus Bildausschnitten von Emil Krcha und Maria Krcha. Sie sind kein gemeinsames Angebot.",
+            "fr": "Les compositions ci-dessous sont des inspirations graphiques (diptyques et fondu) associant des cadres d’Emil Krcha et de Maria Krcha. Elles ne constituent pas une offre commune.",
+            "zh": "以下图像是将 Emil Krcha 与 Maria Krcha 画作真实画面并置或叠映的视觉灵感，并非联合出售或原作。",
+        },
+        "h2_sources": {
+            "pl": "Źródła i katalogi",
+            "en": "Sources and catalogues",
+            "de": "Quellen und Kataloge",
+            "fr": "Sources et catalogues",
+            "zh": "资料来源与目录",
+        },
+    },
 }
 
 # /techniki/ — one block per technique. "page" = sub-page with works (or None),
@@ -546,3 +648,208 @@ PERSON_SAMEAS = [
     "https://encyklopediateatru.pl/osoby/63515/maria-krcha",
 ]
 ALUMNI = ["Politechnika Krakowska", "Akademia Sztuk Pięknych w Krakowie"]
+
+
+# ---------------------------------------------------------------- Emil Krcha (/emil-krcha/)
+EMIL_SAMEAS = [
+    "https://pl.wikipedia.org/wiki/Emil_Krcha",
+    "https://desa.pl/pl/artysci/emil-krcha/",
+    "https://artinfo.pl/artysci/emil-krcha",
+    "https://viaf.org/viaf/26894306",
+    "https://isni.org/isni/0000000051029947",
+    "https://dbn.bn.org.pl/descriptor-details/9810537394205606",
+]
+EMIL_JOB = {
+    "pl": "Malarz postimpresjonista, profesor ASP w Krakowie i PWSSP we Wrocławiu",
+    "en": "Post-impressionist painter, professor of fine arts",
+    "de": "Postimpressionistischer Maler, Professor für Bildende Kunst",
+    "fr": "Peintre post-impressionniste, professeur aux Beaux-Arts",
+    "zh": "后印象派画家、美术学院教授",
+}
+EMIL_BIO_LINK_DESC = {
+    "pl": "zobacz pełny biogram malarza (1894–1972) i źródła.",
+    "en": "read the full biography of the painter (1894–1972) and sources.",
+    "de": "zur vollständigen Biografie des Malers (1894–1972) und Quellen.",
+    "fr": "voir la biographie complète du peintre (1894–1972) et les sources.",
+    "zh": "查看画家完整生平（1894–1972）与资料来源。",
+}
+EMIL_BIO_PARAS = {
+    "pl": [
+        "Emil Krcha urodził się w 1894 roku w Kałuszu, a zmarł w 1972 roku w Krakowie. W sierpniu 1914 roku wstąpił do I Brygady Legionów Polskich (nosił pseudonim «Korsak»); od 1916 roku służył w armii austriackiej, pod koniec 1917 roku w Polskim Korpusie Posiłkowym, a w 1918 roku przeszedł do rezerwy.",
+        "W latach 1919–1925 studiował malarstwo w Akademii Sztuk Pięknych w Krakowie w pracowniach Teodora Axentowicza, Stanisława Kamockiego i Ignacego Pieńkowskiego. Dzięki stypendium rządowemu kontynuował naukę w Paryżu (1925 oraz 1927–1931) i odbył podróże artystyczne do Holandii oraz Belgii. W 1931 roku miał pierwszą wystawę indywidualną w paryskiej galerii Leopolda Zborowskiego.",
+        "Od 1922 roku należał do Związku Polskich Artystów Plastyków. Był współzałożycielem Zrzeszenia Artystów Plastyków «Zwornik» (1928), z którym wystawiał w latach 1929–1933. Przed wojną mieszkał w Krzemieńcu — uczył rysunku w miejscowym liceum i zorganizował Rysunkowe Ognisko Wakacyjne — a w 1943 roku przeniósł się do Krakowa.",
+        "W 1945 roku zamieszkał we Wrocławiu, gdzie obok Eugeniusza Gepperta współorganizował Państwową Wyższą Szkołę Sztuk Pięknych i objął w niej stanowisko profesora. W 1950 roku wrócił do Krakowa, gdzie wykładał na Akademii Sztuk Pięknych. Poza malarstwem zajmował się także muzyką — ukończył studia muzyczne u prof. Kazimierza Skarżyńskiego i był wiolonczelistą.",
+    ],
+    "en": [
+        "Emil Krcha was born in 1894 in Kałusz and died in 1972 in Kraków. During the First World War he served in the Polish Legions (under the pseudonym ‘Korsak’) before entering the reserve in 1918.",
+        "Between 1919 and 1925 he studied painting at the Academy of Fine Arts in Kraków under Teodor Axentowicz, Stanisław Kamocki and Ignacy Pieńkowski. Supported by a government scholarship, he continued his studies in Paris (1925 and 1927–1931) and travelled to the Netherlands and Belgium. In 1931 he held his first solo exhibition at Leopold Zborowski’s gallery in Paris.",
+        "He joined the Association of Polish Visual Artists in 1922 and co-founded the ‘Zwornik’ artists’ group (1928), exhibiting with it between 1929 and 1933. Before the Second World War he lived in Krzemieniec, teaching drawing at the local lyceum and organizing a summer drawing centre; in 1943 he moved to Kraków.",
+        "In 1945 he settled in Wrocław, where alongside Eugeniusz Geppert he co-organized the State Higher School of Fine Arts and served as professor. In 1950 he returned to Kraków to lecture at the Academy of Fine Arts. Beyond painting, he was an accomplished cellist who completed music studies under Prof. Kazimierz Skarżyński.",
+    ],
+    "de": [
+        "Emil Krcha wurde 1894 in Kałusz geboren und starb 1972 in Krakau. Von 1919 bis 1925 studierte er Malerei an der Akademie der Bildenden Künste in Krakau bei Teodor Axentowicz, Stanisław Kamocki und Ignacy Pieńkowski.",
+        "Dank eines Regierungsstipendiums setzte er sein Studium in Paris fort (1925 sowie 1927–1931) und reiste in die Niederlande und nach Belgien. 1931 fand seine erste Einzelausstellung in der Pariser Galerie von Leopold Zborowski statt.",
+        "Er war Mitbegründer der Künstlergruppe «Zwornik» (1928) und lehrte vor dem Zweiten Weltkrieg Zeichnen in Krzemieniec. 1943 zog er nach Krakau.",
+        "1945 ging er nach Breslau, wo er neben Eugeniusz Geppert die Staatliche Hochschule für Bildende Künste mitaufbaute und als Professor wirkte. 1950 kehrte er nach Krakau zurück und lehrte an der Kunstakademie. Neben der Malerei war er ausgebildeter Cellist.",
+    ],
+    "fr": [
+        "Emil Krcha est né en 1894 à Kałusz et mort en 1972 à Cracovie. De 1919 à 1925, il étudia la peinture à l’Académie des Beaux-Arts de Cracovie dans les ateliers de Teodor Axentowicz, Stanisław Kamocki et Ignacy Pieńkowski.",
+        "Grâce à une bourse gouvernementale, il poursuivit ses études à Paris (1925 et 1927–1931) et voyagea aux Pays-Bas et en Belgique. En 1931, il présenta sa première exposition personnelle à la galerie de Léopold Zborowski à Paris.",
+        "Cofondateur du groupe d’artistes «Zwornik» (1928), il enseigna le dessin à Krzemieniec avant la Seconde Guerre mondiale, puis s’installa à Cracovie en 1943.",
+        "En 1945, il participa avec Eugeniusz Geppert à la fondation de l’École supérieure des Beaux-Arts de Wrocław, où il fut professeur. En 1950, il revint enseigner à l’Académie des Beaux-Arts de Cracovie. Il était également violoncelliste diplômé.",
+    ],
+    "zh": [
+        "Emil Krcha 于1894年生于卡卢什，1972年卒于克拉科夫。1919至1925年间，他在克拉科夫美术学院师从 Teodor Axentowicz、Stanisław Kamocki 和 Ignacy Pieńkowski 研习绘画。",
+        "凭借政府奖学金，他于1925年及1927至1931年赴巴黎深造，并游历荷兰与比利时。1931年，他在巴黎 Leopold Zborowski 画廊举办首次个展。",
+        "他是「Zwornik」艺术团体（1928年）的联合创始人，战前曾在克热梅涅茨任教，1943年移居克拉科夫。",
+        "1945年，他与 Eugeniusz Geppert 在弗罗茨瓦夫共同筹建国立高等美术学院并担任教授；1950年返回克拉科夫美术学院执教。绘画之外，他亦是一位训练有素的大提琴手。",
+    ],
+}
+EMIL_WORK_PARAS = {
+    "pl": [
+        "Tworzył techniką olejną i akwarelą — przede wszystkim pejzaże, sceny rodzajowe oraz martwe natury. Jego obrazy wyróżnia ściszony, harmonijny koloryt w ciepłych tonacjach, zróżnicowana faktura malarska i uproszczone, niekiedy prymitywizowane formy. Krytycy wskazują w twórczości Emila Krcha wpływy malarstwa holenderskiego i flamandzkiego oraz polskiej sztuki ludowej (w tym huculskiej).",
+        "Swoje prace prezentował na wystawach zbiorowych i indywidualnych, m.in. w Towarzystwie Przyjaciół Sztuk Pięknych w Krakowie (1932, 1949), we Lwowie (1933), w poznańskim Salonie 33 (1934, 1937), we Wrocławiu (1960) i w Olsztynie (1961). Po śmierci artysty odbyły się wystawy jego dorobku m.in. w Bydgoszczy (1978), Wrocławiu (1979) i Sanoku (1985).",
+    ],
+    "en": [
+        "He painted in oil and watercolour, focusing on landscapes, genre scenes and still lifes characterized by muted, harmonious warm tones, varied painterly texture and simplified forms. Critics note influences from Dutch and Flemish painting as well as Polish folk art.",
+        "He exhibited widely in Poland and abroad, including at the Society of Friends of Fine Arts in Kraków (1932, 1949), Lwów (1933), Poznań (1934, 1937), Wrocław (1960) and Olsztyn (1961), with posthumous retrospectives in Bydgoszcz (1978), Wrocław (1979) and Sanok (1985).",
+    ],
+    "de": [
+        "Er malte in Öl und Aquarell — vor allem Landschaften, Genreszenen und Stillleben in gedämpfter, harmonischer warmer Farbigkeit mit differenzierter Faktur und vereinfachten Formen, inspiriert von der niederländischen Malerei und polnischer Volkskunst.",
+        "Seine Werke wurden u. a. in Krakau (1932, 1949), Lemberg (1933), Posen (1934, 1937), Breslau (1960) und Allenstein (1961) gezeigt, sowie postum in Bromberg (1978), Breslau (1979) und Sanok (1985).",
+    ],
+    "fr": [
+        "Il peignit à l’huile et à l’aquarelle des paysages, scènes de genre et natures mortes aux teintes chaudes et harmonieuses, marqués par l’art néerlandais et l’art populaire polonais.",
+        "Ses œuvres furent exposées à Cracovie (1932, 1949), Lwów (1933), Poznań (1934, 1937), Wrocław (1960) et Olsztyn (1961), ainsi que lors de rétrospectives posthumes à Bydgoszcz (1978), Wrocław (1979) et Sanok (1985).",
+    ],
+    "zh": [
+        "他以油画与水彩创作风景、风俗画与静物，色调柔和温暖、笔触层次丰富、造型简练，融合了尼德兰绘画与波兰民间艺术的影响。",
+        "他的作品曾在克拉科夫（1932、1949）、利沃夫（1933）、波兹南（1934、1937）、弗罗茨瓦夫（1960）及奥尔什丁（1961）展出，逝世后亦在比得哥什（1978）、弗罗茨瓦夫（1979）和萨诺克（1985）举办回顾展。",
+    ],
+}
+EMIL_FAMILY_PARAS = {
+    "pl": [
+        "Emil Krcha (1894–1972) był bratem dziadka krakowskiej malarki i scenografki Marii Krcha-Radeckiej, czyli jej dziadkiem stryjecznym. Obie postacie łączy tradycja rodzinna i krakowskie środowisko Akademii Sztuk Pięknych.",
+        "W ofercie galerii krcha.art znajdują się wyłącznie reprodukcje prac Marii Krcha (podpis «M. Krcha»). Obrazy Emila Krcha nie są przedmiotem sprzedaży.",
+    ],
+    "en": [
+        "Emil Krcha (1894–1972) was the brother of Kraków painter and stage designer Maria Krcha-Radecka’s grandfather (her great-uncle). Both share the family artistic tradition and the Kraków Academy of Fine Arts.",
+        "The krcha.art gallery offers exclusively reproductions of works by Maria Krcha (signed ‘M. Krcha’). Paintings by Emil Krcha are not for sale.",
+    ],
+    "de": [
+        "Emil Krcha (1894–1972) war der Bruder des Großvaters der Krakauer Malerin und Bühnenbildnerin Maria Krcha-Radecka (ihr Großonkel).",
+        "Im Angebot von krcha.art befinden sich ausschließlich Reproduktionen von Werken Maria Krchas (Signatur «M. Krcha»). Gemälde von Emil Krcha stehen nicht zum Verkauf.",
+    ],
+    "fr": [
+        "Emil Krcha (1894–1972) était le frère du grand-père de la peintre et scénographe cracovienne Maria Krcha-Radecka (son grand-oncle).",
+        "La galerie krcha.art propose uniquement des reproductions d’œuvres de Maria Krcha (signature «M. Krcha»). Les tableaux d’Emil Krcha ne sont pas à vendre.",
+    ],
+    "zh": [
+        "Emil Krcha（1894–1972）是克拉科夫画家与舞台美术家 Maria Krcha-Radecka 祖父的兄弟（叔祖父）。",
+        "krcha.art 画廊仅提供 Maria Krcha 作品的复制品（署名「M. Krcha」），Emil Krcha 的画作不予出售。",
+    ],
+}
+EMIL_COMBOS = [
+    {
+        "img": "/zasoby-w42/inspiracje/combo-dyptyk-strypa-rzeka.jpg",
+        "title": {
+            "pl": "Dyptyk: Strypa i Rzeka",
+            "en": "Diptych: Strypa and River",
+            "de": "Diptychon: Strypa und Fluss",
+            "fr": "Diptyque : Strypa et Rivière",
+            "zh": "双联画：斯特雷帕河与河流",
+        },
+        "alt": {
+            "pl": "Kompozycja dyptykowa: po lewej kadr z obrazu «Pejzaż znad Strypy» Emila Krcha (1894–1972), po prawej «Rzeka» Marii Krcha",
+            "en": "Diptych composition: left frame from ‘Landscape by the Strypa’ by Emil Krcha (1894–1972), right ‘River’ by Maria Krcha",
+            "de": "Diptychon-Komposition: links Ausschnitt aus «Landschaft an der Strypa» von Emil Krcha (1894–1972), rechts «Fluss» von Maria Krcha",
+            "fr": "Composition en diptyque : à gauche cadre de «Paysage de la Strypa» d’Emil Krcha (1894–1972), à droite «Rivière» de Maria Krcha",
+            "zh": "双联画组合：左为 Emil Krcha（1894–1972）《斯特雷帕河风景》画面，右为 Maria Krcha《河流》",
+        },
+        "cap": {
+            "pl": "Po lewej kadr z obrazu «Pejzaż znad Strypy» Emila Krcha (1894–1972); po prawej «Rzeka» Marii Krcha. Inspiracja graficzna, nie oferta sprzedaży.",
+            "en": "Left: frame from ‘Landscape by the Strypa’ by Emil Krcha (1894–1972); right: ‘River’ by Maria Krcha. Graphic inspiration, not for sale.",
+            "de": "Links: Ausschnitt aus «Landschaft an der Strypa» von Emil Krcha (1894–1972); rechts: «Fluss» von Maria Krcha. Grafische Inspiration.",
+            "fr": "À gauche : cadre de «Paysage de la Strypa» d’Emil Krcha (1894–1972) ; à droite : «Rivière» de Maria Krcha. Inspiration graphique.",
+            "zh": "左：Emil Krcha（1894–1972）《斯特雷帕河风景》画面；右：Maria Krcha《河流》。视觉灵感，非售品。",
+        },
+    },
+    {
+        "img": "/zasoby-w42/inspiracje/combo-dyptyk-kazimierz-sukiennice.jpg",
+        "title": {
+            "pl": "Dyptyk: Kazimierz i Sukiennice",
+            "en": "Diptych: Kazimierz and the Cloth Hall",
+            "de": "Diptychon: Kazimierz und Tuchhallen",
+            "fr": "Diptyque : Kazimierz et la Halle aux Draps",
+            "zh": "双联画：卡齐米日与纺织会馆",
+        },
+        "alt": {
+            "pl": "Kompozycja dyptykowa: po lewej kadr z pejzażu Kazimierza Dolnego Emila Krcha (1894–1972), po prawej «Sukiennice» Marii Krcha",
+            "en": "Diptych composition: left frame from Kazimierz Dolny landscape by Emil Krcha (1894–1972), right ‘Cloth Hall’ by Maria Krcha",
+            "de": "Diptychon-Komposition: links Ausschnitt einer Landschaft aus Kazimierz Dolny von Emil Krcha (1894–1972), rechts «Tuchhallen» von Maria Krcha",
+            "fr": "Composition en diptyque : à gauche paysage de Kazimierz Dolny d’Emil Krcha (1894–1972), à droite «Halle aux Draps» de Maria Krcha",
+            "zh": "双联画组合：左为 Emil Krcha（1894–1972）卡齐米日风景画面，右为 Maria Krcha《纺织会馆》",
+        },
+        "cap": {
+            "pl": "Po lewej kadr z pejzażu Kazimierza Dolnego Emila Krcha (1894–1972); po prawej «Sukiennice» Marii Krcha. Inspiracja graficzna, nie oferta sprzedaży.",
+            "en": "Left: frame from Kazimierz Dolny landscape by Emil Krcha (1894–1972); right: ‘Cloth Hall’ by Maria Krcha. Graphic inspiration, not for sale.",
+            "de": "Links: Ausschnitt aus Kazimierz Dolny von Emil Krcha (1894–1972); rechts: «Tuchhallen» von Maria Krcha. Grafische Inspiration.",
+            "fr": "À gauche : paysage de Kazimierz Dolny d’Emil Krcha (1894–1972) ; à droite : «Halle aux Draps» de Maria Krcha. Inspiration graphique.",
+            "zh": "左：Emil Krcha（1894–1972）卡齐米日风景画面；右：Maria Krcha《纺织会馆》。视觉灵感，非售品。",
+        },
+    },
+    {
+        "img": "/zasoby-w42/inspiracje/combo-dyptyk-kwiaty-maki.jpg",
+        "title": {
+            "pl": "Dyptyk: kwiaty Emila i Maki Marii",
+            "en": "Diptych: Emil’s flowers and Maria’s Poppies",
+            "de": "Diptychon: Blumen von Emil und Mohn von Maria",
+            "fr": "Diptyque : Fleurs d’Emil et Coquelicots de Maria",
+            "zh": "双联画：Emil 的花卉与 Maria 的虞美人",
+        },
+        "alt": {
+            "pl": "Kompozycja dyptykowa: po lewej kadr kwiatów w glinianym dzbanku Emila Krcha (1894–1972), po prawej monotypia «Maki» Marii Krcha",
+            "en": "Diptych composition: left flowers in a clay jug by Emil Krcha (1894–1972), right monotype ‘Poppies’ by Maria Krcha",
+            "de": "Diptychon-Komposition: links Blumen im Tonkrug von Emil Krcha (1894–1972), rechts Monotypie «Mohn» von Maria Krcha",
+            "fr": "Composition en diptyque : à gauche fleurs dans un pichet d’Emil Krcha (1894–1972), à droite monotype «Coquelicots» de Maria Krcha",
+            "zh": "双联画组合：左为 Emil Krcha（1894–1972）陶罐花卉画面，右为 Maria Krcha 单版画《虞美人》",
+        },
+        "cap": {
+            "pl": "Po lewej kwiaty w glinianym dzbanku Emila Krcha (1894–1972); po prawej monotypia «Maki» Marii Krcha. Inspiracja graficzna, nie oferta sprzedaży.",
+            "en": "Left: flowers in a clay jug by Emil Krcha (1894–1972); right: monotype ‘Poppies’ by Maria Krcha. Graphic inspiration, not for sale.",
+            "de": "Links: Blumen im Tonkrug von Emil Krcha (1894–1972); rechts: Monotypie «Mohn» von Maria Krcha. Grafische Inspiration.",
+            "fr": "À gauche : fleurs dans un pichet d’Emil Krcha (1894–1972) ; à droite : monotype «Coquelicots» de Maria Krcha. Inspiration graphique.",
+            "zh": "左：Emil Krcha（1894–1972）陶罐花卉画面；右：Maria Krcha 单版画《虞美人》。视觉灵感，非售品。",
+        },
+    },
+    {
+        "img": "/zasoby-w42/inspiracje/combo-przenikanie-jesien-krokusy.jpg",
+        "title": {
+            "pl": "Przenikanie: Jesień i krokusy",
+            "en": "Overlay: Autumn and Crocuses",
+            "de": "Überblendung: Herbst und Krokusse",
+            "fr": "Fondu : Automne et Crocus",
+            "zh": "叠映：秋色与番红花",
+        },
+        "alt": {
+            "pl": "Graficzne przenikanie kadrów: «Jesień» Emila Krcha (1894–1972) i «Pejzaż z krokusami» Marii Krcha",
+            "en": "Graphic overlay combining ‘Autumn’ by Emil Krcha (1894–1972) and ‘Landscape with Crocuses’ by Maria Krcha",
+            "de": "Grafische Überblendung von «Herbst» von Emil Krcha (1894–1972) und «Landschaft mit Krokussen» von Maria Krcha",
+            "fr": "Fondu graphique de «Automne» d’Emil Krcha (1894–1972) et «Paysage aux crocus» de Maria Krcha",
+            "zh": "画面叠映：Emil Krcha（1894–1972）《秋》与 Maria Krcha《番红花风景》",
+        },
+        "cap": {
+            "pl": "Graficzne przenikanie dwóch oryginałów: «Jesień» Emila Krcha (1894–1972) i «Pejzaż z krokusami» Marii Krcha. Inspiracja, nie oferta sprzedaży.",
+            "en": "Graphic overlay of ‘Autumn’ by Emil Krcha (1894–1972) and ‘Landscape with Crocuses’ by Maria Krcha. Inspiration, not for sale.",
+            "de": "Grafische Überblendung von «Herbst» von Emil Krcha (1894–1972) und «Landschaft mit Krokussen» von Maria Krcha.",
+            "fr": "Fondu graphique de «Automne» d’Emil Krcha (1894–1972) et «Paysage aux crocus» de Maria Krcha.",
+            "zh": "画面叠映：Emil Krcha（1894–1972）《秋》与 Maria Krcha《番红花风景》。灵感展示，非售品。",
+        },
+    },
+]
+EMIL_SOURCES = [
+    ("Wikipedia — Emil Krcha", "https://pl.wikipedia.org/wiki/Emil_Krcha"),
+    ("DESA Unicum — Emil Krcha", "https://desa.pl/pl/artysci/emil-krcha/"),
+    ("Artinfo.pl — Emil Krcha", "https://artinfo.pl/artysci/emil-krcha"),
+    ("Biblioteka Narodowa (DBN) — Emil Krcha", "https://dbn.bn.org.pl/descriptor-details/9810537394205606"),
+]
